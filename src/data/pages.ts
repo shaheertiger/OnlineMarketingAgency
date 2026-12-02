@@ -1,0 +1,330 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Page registry: the single source of truth for every page's URL, <title>,
+// meta description, breadcrumb label, section, target query and lastmod.
+// The layout, sitemap, OG images, llms.txt, IndexNow and the build checks all
+// read from here.
+//
+// RULES
+// - title ≤ 60 characters, with the price or the answer in it.
+// - description 140–158 characters, with a number in it.
+// - `updated` is the real date the page content last changed (YYYY-MM-DD).
+//   Bump it whenever you edit a page: it drives sitemap lastmod and IndexNow.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type Section = 'home' | 'services' | 'pricing' | 'tools' | 'guides' | 'trust';
+
+export interface PageMeta {
+  path: string;
+  title: string;
+  description: string;
+  /** Short label used in breadcrumbs, nav and the OG image kicker. */
+  crumb: string;
+  section: Section;
+  /** Main query the page targets (for the report / what-works.md). */
+  target: string;
+  updated: string;
+  /** Money pages must contain the lead form (checked at build). */
+  money?: boolean;
+  noindex?: boolean;
+  /** Breadcrumb parent path when it isn't implied by the URL (cost guides → /pricing/). */
+  parent?: string;
+}
+
+import { hasCaseStudies } from '../config/owner';
+
+const D = '2026-12-02';
+
+export const PAGES: PageMeta[] = [
+  // ── Home ──────────────────────────────────────────────────────────────────
+  {
+    path: '/',
+    title: 'Online Marketing Agency in Canada: Plans from $499/Month',
+    description:
+      'Online marketing services for Canadian small businesses: Google Ads, social media, SEO, Facebook ads and websites. Plans from $499/month. Free audit.',
+    crumb: 'Home',
+    section: 'home',
+    target: 'online marketing agency / online marketing services',
+    updated: D,
+    money: true,
+  },
+
+  // ── Services (money pages) ────────────────────────────────────────────────
+  {
+    path: '/google-ads-management/',
+    title: 'Google Ads Management for Small Business: From $499/Month',
+    description:
+      'PPC ad management services for Canadian small businesses: Google Ads setup, tracking and monthly optimisation from $499/month CAD. Get a free audit.',
+    crumb: 'Google Ads management',
+    section: 'services',
+    target: 'ppc ad management (880) / ppc ad management services (590)',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/social-media-management/',
+    title: 'Social Media Marketing for Small Business: From $499/Month',
+    description:
+      'Social media marketing for small businesses across Canada: planning, posting and reporting, with plans from $499/month CAD. Ask for a free audit today.',
+    crumb: 'Social media marketing',
+    section: 'services',
+    target: 'social media marketing for small business (2,900)',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/seo-services/',
+    title: 'SEO Services for Small Business: From $499/Month',
+    description:
+      'SEO services for Canadian small businesses: technical fixes, pages that answer real searches and monthly reporting. Plans from $499/month. Free audit.',
+    crumb: 'SEO services',
+    section: 'services',
+    target: 'seo services for small business',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/facebook-ads-management/',
+    title: 'Facebook Ads Management for Small Business: From $499/Month',
+    description:
+      'Facebook and Instagram ads management for Canadian small businesses: targeting, creative testing and lead tracking from $499/month CAD. Free audit.',
+    crumb: 'Facebook ads management',
+    section: 'services',
+    target: 'facebook ads management for small business',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/website-design/',
+    title: 'Website Design for Small Business in Canada: Fixed Quote',
+    description:
+      'Website design for Canadian small businesses: fast, mobile-first sites built to turn visits into calls. Send 1 link for a free audit and a fixed quote.',
+    crumb: 'Website design',
+    section: 'services',
+    target: 'website design for small business',
+    updated: D,
+    money: true,
+  },
+
+  // ── Pricing hub + cost guides ─────────────────────────────────────────────
+  {
+    path: '/pricing/',
+    title: 'Marketing Pricing: Plans from $499/Month (CAD)',
+    description:
+      'Our pricing in one table: Google Ads, social media, SEO and Facebook ads plans start at $499/month CAD. See what affects price and get a fixed quote.',
+    crumb: 'Pricing',
+    section: 'pricing',
+    target: 'online marketing pricing',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/marketing-agency-cost-canada/',
+    parent: '/pricing/',
+    title: 'Marketing Agency Cost in Canada: US$1,000–$20,000+/Month',
+    description:
+      'What a marketing agency costs in Canada: US$1,000–$20,000+ a month by service, provider and tier, from named, dated sources. Our plans start at $499/month.',
+    crumb: 'Marketing agency cost',
+    section: 'pricing',
+    target: 'how much does a marketing agency cost',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/social-media-marketing-cost-canada/',
+    parent: '/pricing/',
+    title: 'Social Media Marketing Cost in Canada: US$500–$5,000/Month',
+    description:
+      'Social media marketing costs US$500–$5,000 a month from agencies or freelancers; in-house in Canada, a median CA$36.42/hour. Our plans start at $499/month.',
+    crumb: 'Social media marketing cost',
+    section: 'pricing',
+    target: 'social media marketing cost (390) / how much does social media marketing cost (260)',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/social-media-marketing-packages/',
+    parent: '/pricing/',
+    title: 'Social Media Marketing Packages: US$500–$5,000/mo Compared',
+    description:
+      'What social media marketing packages include, typical tiers and what they cost (US$500–$5,000 a month), plus 5 questions to ask. Our plans: $499/month.',
+    crumb: 'Social media packages',
+    section: 'pricing',
+    target: 'social media marketing packages (1,600)',
+    updated: D,
+    money: true,
+  },
+
+  // ── Free tools ────────────────────────────────────────────────────────────
+  {
+    path: '/tools/',
+    title: 'Free Marketing Tools: Ad Copy Generator and Social Plan',
+    description:
+      '2 free marketing tools for small businesses: a Google Ads copy generator with live character counts and a 1-page social media plan with a 4-week calendar.',
+    crumb: 'Free tools',
+    section: 'tools',
+    target: 'free marketing tools for small business',
+    updated: D,
+  },
+  {
+    path: '/tools/google-ads-copy-generator/',
+    title: 'Free Google Ads Copy Generator with Ad Preview',
+    description:
+      'Generate 5 Google Ads headlines (30 characters) and 3 descriptions (90 characters) with live counters and a search ad preview. Free, no sign-up needed.',
+    crumb: 'Google Ads copy generator',
+    section: 'tools',
+    target: 'ppc ad generator (140) / ppc ad preview tool (140)',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/tools/social-media-marketing-plan/',
+    title: 'Free Social Media Marketing Plan Template (1 Page)',
+    description:
+      'Fill in 8 answers and get a printable one-page social media marketing plan plus a 4-week posting calendar. Free template for small businesses, no sign-up.',
+    crumb: 'Social media plan template',
+    section: 'tools',
+    target: 'social media marketing plan template (720)',
+    updated: D,
+    money: true,
+  },
+
+  // ── Guides ────────────────────────────────────────────────────────────────
+  {
+    path: '/guides/',
+    title: 'Marketing Guides for Small Businesses in Canada',
+    description:
+      'Plain-English marketing guides for Canadian small businesses: 2 step-by-step guides on social media planning and organic reach, with tables and templates.',
+    crumb: 'Guides',
+    section: 'guides',
+    target: 'small business marketing guides',
+    updated: D,
+  },
+  {
+    path: '/guides/social-media-marketing-plan/',
+    title: 'Social Media Marketing Plan: 7 Steps (with Free Template)',
+    description:
+      'How to write a social media marketing plan in 7 steps: goals, audience, platforms, content pillars, a posting calendar, budget and the 5 numbers to track.',
+    crumb: 'Social media marketing plan',
+    section: 'guides',
+    target: 'social media marketing plan (2,900)',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/guides/organic-social-media-marketing/',
+    title: 'Organic Social Media Marketing: 9 Steps for Small Businesses',
+    description:
+      'Organic social media marketing explained: what it is, how it differs from paid social, and 9 steps a small business can follow to grow reach without ads.',
+    crumb: 'Organic social media marketing',
+    section: 'guides',
+    target: 'organic social media marketing (590)',
+    updated: D,
+    money: true,
+  },
+
+  // ── Trust ────────────────────────────────────────────────────────────────
+  {
+    path: '/free-audit/',
+    title: 'Free Marketing Audit: Written Review and a Fixed Quote',
+    description:
+      'Send your website and what you sell. Get a free written marketing review and a fixed monthly quote, with plans from $499/month CAD. No obligation.',
+    crumb: 'Free audit',
+    section: 'trust',
+    target: 'free marketing audit',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/about/',
+    title: 'About Us: Online Marketing from $499/Month, Canada-Wide',
+    description:
+      'Who we are and how we work: online marketing for Canadian small businesses, plans from $499/month, fixed quotes and only real, permissioned results.',
+    crumb: 'About',
+    section: 'trust',
+    target: 'about',
+    updated: D,
+  },
+  {
+    path: '/case-studies/',
+    title: 'Case Studies: Real Client Results Only',
+    description:
+      'Case studies from real Canadian clients, published only with permission and real numbers. Ask for a free audit and a fixed quote from $499/month CAD.',
+    crumb: 'Case studies',
+    section: 'trust',
+    target: 'case studies',
+    updated: D,
+    // Thin while empty: noindex + out of the sitemap until a real case exists.
+    noindex: !hasCaseStudies(),
+  },
+  {
+    path: '/contact/',
+    title: 'Contact Us: Call 905-626-9919 or Send a Message',
+    description:
+      'Contact our online marketing team: call 905-626-9919, email us or send the form. Serving small businesses across Canada with plans from $499/month.',
+    crumb: 'Contact',
+    section: 'trust',
+    target: 'contact',
+    updated: D,
+    money: true,
+  },
+  {
+    path: '/methodology/',
+    title: 'Methodology: Where Our Price Ranges Come From',
+    description:
+      'How we build the price ranges and benchmarks on this site: every number comes from one of 18 named, dated sources listed here, with the date we checked it.',
+    crumb: 'Methodology',
+    section: 'trust',
+    target: 'methodology',
+    updated: D,
+  },
+  {
+    path: '/editorial-policy/',
+    title: 'Editorial Policy: How We Write and Update Guides',
+    description:
+      'Our editorial policy: the 6 rules for how we write guides and cost pages, source every number, label our own prices and correct errors when you report them.',
+    crumb: 'Editorial policy',
+    section: 'trust',
+    target: 'editorial policy',
+    updated: D,
+  },
+  {
+    path: '/privacy/',
+    title: 'Privacy Policy: How We Handle Your Form Data',
+    description:
+      'Our privacy policy: what the 7 form fields collect, how form data reaches us by email via formsubmit.co, analytics without cookies, and why we never sell it.',
+    crumb: 'Privacy',
+    section: 'trust',
+    target: 'privacy policy',
+    updated: D,
+  },
+  {
+    path: '/terms/',
+    title: 'Terms of Use for This Website and Its Free Tools',
+    description:
+      'Terms of use for this website: free tools give estimates, prices start at $499/month CAD and are confirmed in a written quote, and content may change.',
+    crumb: 'Terms',
+    section: 'trust',
+    target: 'terms',
+    updated: D,
+  },
+  {
+    path: '/thank-you/',
+    title: 'Thank You: We Have Your Message',
+    description:
+      'Thanks for getting in touch. We have your message and will reply soon. Need us sooner? Call 905-626-9919. Meanwhile, try our 2 free marketing tools.',
+    crumb: 'Thank you',
+    section: 'trust',
+    target: '(noindex)',
+    updated: D,
+    noindex: true,
+  },
+];
+
+export const pageByPath = (path: string): PageMeta => {
+  const p = PAGES.find((x) => x.path === path);
+  if (!p) throw new Error(`Page not in registry: ${path}`);
+  return p;
+};
+
+export const ogSlug = (path: string) =>
+  path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '--');

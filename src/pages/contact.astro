@@ -1,0 +1,43 @@
+---
+import Article from '../layouts/Article.astro';
+import Email from '../components/Email.astro';
+import { PHONE } from '../config/site';
+import { OWNER } from '../config/owner';
+import { organization } from '../lib/schema';
+const where = OWNER.baseTown ? `Based in ${OWNER.baseTown}, serving businesses across Canada` : 'Serving businesses across Canada';
+---
+<Article
+  path="/contact/"
+  h1="Contact Us"
+  kicker="Contact"
+  lead={`Call <a href="${PHONE.href}" data-track="phone"><strong>${PHONE.display}</strong></a>, email us, or send the form below. We work with small and medium businesses across Canada, with plans from $499/month (CAD).`}
+  formName="Contact"
+  formHeading="Send us a message"
+  formIntro={OWNER.replyTime ? `We reply ${OWNER.replyTime}.` : "Tell us about your business. We'll reply soon."}
+  schema={[organization()]}
+>
+  <div class="not-prose my-6 grid gap-4 sm:grid-cols-2">
+    <div class="card">
+      <p class="text-sm font-bold uppercase tracking-widest text-ink-soft">Phone</p>
+      <p class="mt-1 text-2xl font-extrabold"><a href={PHONE.href} class="text-ink no-underline" data-track="phone">{PHONE.display}</a></p>
+      <p class="mt-1 text-sm text-ink-soft">Tap to call on mobile.</p>
+    </div>
+    <div class="card">
+      <p class="text-sm font-bold uppercase tracking-widest text-ink-soft">Email</p>
+      <p class="mt-1 text-lg font-bold"><Email showFallback class="text-ink" /></p>
+      <p class="mt-1 text-sm text-ink-soft">Shown as text if JavaScript is off: replace (at) with @ and (dot) with a full stop.</p>
+    </div>
+    <div class="card">
+      <p class="text-sm font-bold uppercase tracking-widest text-ink-soft">Area served</p>
+      <p class="mt-1 text-lg font-bold">{where}</p>
+      {OWNER.address && <p class="mt-1 text-ink-soft">{OWNER.address.streetAddress}, {OWNER.address.addressLocality}, {OWNER.address.addressRegion} {OWNER.address.postalCode}</p>}
+    </div>
+    {OWNER.bookingUrl && (
+      <div class="card">
+        <p class="text-sm font-bold uppercase tracking-widest text-ink-soft">Book a call</p>
+        <p class="mt-2"><a href={OWNER.bookingUrl} class="btn-primary" data-track="booking" rel="noopener">Pick a time</a></p>
+      </div>
+    )}
+  </div>
+  <p>Looking for prices first? See <a href="/pricing/">pricing</a>. Want a review of your marketing? Ask for the <a href="/free-audit/">free audit</a>.</p>
+</Article>

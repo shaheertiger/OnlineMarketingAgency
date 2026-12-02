@@ -1,0 +1,104 @@
+---
+import Article from '../layouts/Article.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { OWNER } from '../config/owner';
+import { service } from '../lib/schema';
+
+const rows = [
+  { name: 'Google Ads management', href: '/google-ads-management/', price: 'From $499/month', inc: OWNER.inclusions.googleAds },
+  { name: 'Social media marketing', href: '/social-media-management/', price: 'From $499/month', inc: OWNER.inclusions.socialMedia },
+  { name: 'SEO services', href: '/seo-services/', price: 'From $499/month', inc: OWNER.inclusions.seo },
+  { name: 'Facebook ads management', href: '/facebook-ads-management/', price: 'From $499/month', inc: OWNER.inclusions.facebookAds },
+];
+const adSpendText =
+  OWNER.adSpend === 'separate' ? 'Separate: paid to Google or Meta' : OWNER.adSpend === 'included' ? 'Included as set out in your quote' : 'Stated in your quote';
+
+const faqs = [
+  {
+    q: 'What do I get for $499/month?',
+    a: '$499/month (CAD) is our starting price for one monthly service. Larger scopes (more campaigns, platforms, content or locations) are quoted individually, in writing.',
+  },
+  {
+    q: 'Can I combine services?',
+    a: 'Yes. Each monthly service starts at $499/month. If you combine services, your quote shows each one separately so you can see what you pay for.',
+  },
+  {
+    q: 'Are prices in Canadian dollars?',
+    a: 'Yes. Our prices are in Canadian dollars (CAD). Market figures quoted from US sources on our cost guides are marked US$.',
+  },
+  {
+    q: 'Is there a contract?',
+    a: OWNER.minimumTerm ? `${OWNER.minimumTerm}. The term is also written into your quote.` : 'The term is written into your quote before you agree to anything.',
+  },
+  {
+    q: 'How do I get an exact price?',
+    a: 'Ask for the <a href="/free-audit/">free audit</a>. You get a written review and one fixed monthly price.',
+  },
+];
+---
+<Article
+  path="/pricing/"
+  h1="Pricing: Online Marketing Plans from $499 a Month"
+  kicker="Prices in CAD"
+  lead="Our monthly services (Google Ads management, social media marketing, SEO and Facebook ads management) each start at <strong>$499/month (CAD)</strong>; website design is a fixed quote. Every client gets one fixed monthly price in writing after a free audit."
+  faqs={faqs}
+  formName="Pricing"
+  formHeading="Get your fixed monthly quote"
+  wide
+  schema={rows.map((r) => service({ name: r.name, serviceType: r.name, path: r.href, description: `${r.name} for Canadian small businesses from $499/month CAD.` }))}
+>
+  <h2 id="table">All monthly services in one table</h2>
+  <div class="tbl">
+    <table>
+      <caption>Starting prices in Canadian dollars. Higher tiers are a custom quote.</caption>
+      <thead><tr><th>Service</th><th>Price</th><th>What's included</th>{OWNER.adSpend && <th>Ad spend</th>}</tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td><a href={r.href}>{r.name}</a></td>
+            <td class="whitespace-nowrap font-bold text-ink">{r.price}</td>
+            <td>{r.inc ? <ul class="!my-0">{r.inc.rows.map(([a, b]) => <li><strong>{a}:</strong> {b}</li>)}</ul> : 'Scope set out in your fixed quote'}</td>
+            {OWNER.adSpend && <td>{r.name.includes('ads') || r.name.includes('Ads') ? adSpendText : 'n/a'}</td>}
+          </tr>
+        ))}
+        <tr>
+          <td><a href="/website-design/">Website design</a></td>
+          <td class="whitespace-nowrap font-bold text-ink">{OWNER.websitePrice?.label ?? 'Fixed quote'}</td>
+          <td>Pages, features and timeline listed in your quote</td>
+          {OWNER.adSpend && <td>n/a</td>}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="affects">What affects the price</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Factor</th><th>Why it changes the price</th></tr></thead>
+      <tbody>
+        <tr><td>Number of services</td><td>Each monthly service is priced separately, from $499/month.</td></tr>
+        <tr><td>Number of campaigns, platforms or locations</td><td>More campaigns or platforms means more setup, monitoring and reporting.</td></tr>
+        <tr><td>Content volume</td><td>More posts, videos, ad variations or web pages take more time.</td></tr>
+        <tr><td>Starting point</td><td>Fixing a broken ad account or website before growing it adds work up front.</td></tr>
+        <tr><td>Industry rules</td><td>Regulated industries (legal, health, finance) need extra checks on ads and claims.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="how">How quotes work</h2>
+  <ol>
+    <li>You send your website and what you sell through the <a href="/free-audit/">free audit</a> form, or call us.</li>
+    <li>We review your marketing and write up what we would do.</li>
+    <li>You get one fixed monthly price, starting at $499/month, with the scope written down.</li>
+  </ol>
+
+  <h2 id="market">How our prices compare</h2>
+  <p>We publish what other providers charge, using only named, dated sources. Read the cost guides:</p>
+  <ul>
+    <li><a href="/marketing-agency-cost-canada/">How much does a marketing agency cost in Canada?</a></li>
+    <li><a href="/social-media-marketing-cost-canada/">How much does social media marketing cost in Canada?</a></li>
+    <li><a href="/social-media-marketing-packages/">Social media marketing packages compared</a></li>
+  </ul>
+  <p>Every market figure comes from a source listed on our <a href="/methodology/">methodology</a> page.</p>
+  <CtaBand title="Get your exact price" text="Free audit, then one fixed monthly quote from $499/month (CAD)." />
+</Article>

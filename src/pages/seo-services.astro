@@ -1,0 +1,88 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import Cite from '../components/Cite.astro';
+import { OWNER } from '../config/owner';
+
+const faqs = [
+  {
+    q: 'How much do SEO services cost for a small business?',
+    a: 'Our SEO plans start at $499/month (CAD). In Ahrefs’ survey of SEO providers, US$501–$1,000 a month was the most popular retainer, and agencies averaged US$3,209 a month. Sources and dates are on our <a href="/methodology/">methodology</a> page.',
+  },
+  {
+    q: 'How long does SEO take to work?',
+    a: 'Technical fixes and Google Business Profile improvements can show up within weeks. New pages usually take a few months to rank, and competitive searches take longer. Anyone who guarantees a #1 ranking by a date is guessing.',
+  },
+  {
+    q: 'What is the difference between SEO and Google Ads?',
+    a: 'Google Ads puts you at the top of the results today, and you pay for every click. SEO earns free clicks, but takes months to build. Many small businesses run ads while SEO grows, then lower ad spend as organic traffic rises. See <a href="/google-ads-management/">Google Ads management</a>.',
+  },
+  {
+    q: 'Do you do local SEO?',
+    a: 'Yes. For businesses that serve an area, local SEO (Google Business Profile, reviews, consistent business details and location-relevant pages) is usually where we start.',
+  },
+  {
+    q: 'Do you guarantee rankings?',
+    a: 'No. Google does not sell rankings, and no agency controls them. We commit to the work in your quote and report on rankings, traffic and leads every month.',
+  },
+  {
+    q: 'Will you write content for my website?',
+    a: 'Yes, where it helps you rank: service pages, answers to common customer questions and pages that match how people search. How much content is included in your plan is set out in your quote.',
+  },
+  {
+    q: 'Do I need a new website for SEO?',
+    a: 'Usually not. Most sites can be fixed. If your site is very slow, hard to edit or not mobile-friendly, we will say so in the audit and quote <a href="/website-design/">website design</a> separately.',
+  },
+];
+---
+<ServiceLayout
+  path="/seo-services/"
+  h1="SEO Services for Small Businesses in Canada"
+  lead="We help small businesses across Canada get found on Google without paying per click: technical fixes, pages that answer what your customers search, and a complete Google Business Profile, with plans from <strong>$499/month (CAD)</strong>. Start with a free SEO audit."
+  serviceName="SEO services"
+  serviceType="Search engine optimisation (SEO)"
+  short="SEO"
+  inclusions={OWNER.inclusions.seo}
+  faqs={faqs}
+  related={[
+    { label: 'Google Ads management', href: '/google-ads-management/' },
+    { label: 'Website design', href: '/website-design/' },
+    { label: 'Marketing agency cost in Canada', href: '/marketing-agency-cost-canada/' },
+    { label: 'Free marketing audit', href: '/free-audit/' },
+  ]}
+>
+  <h2 id="what">What SEO services for a small business include</h2>
+  <p>SEO (search engine optimisation) is the work that helps Google understand your site and show it for the right searches. For a small business, it usually comes down to four areas:</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Area</th><th>What it means</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Technical</strong></td><td>Google can crawl, load and understand every page.</td><td>Fixing slow pages, broken links, missing titles, duplicate pages.</td></tr>
+        <tr><td><strong>On-page</strong></td><td>Each page targets one clear search and answers it.</td><td>A page for “furnace repair Calgary” that leads with price and availability.</td></tr>
+        <tr><td><strong>Local</strong></td><td>You show up in Google Maps and “near me” searches.</td><td>A complete Google Business Profile, reviews, consistent business details.</td></tr>
+        <tr><td><strong>Authority</strong></td><td>Other sites mention and link to you.</td><td>Industry associations, suppliers, local news, partners.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="how">How our SEO process works</h2>
+  <ol>
+    <li><strong>Audit:</strong> a crawl of your site, a look at what you rank for today, and the searches you should rank for.</li>
+    <li><strong>Plan and fixed price:</strong> the fixes and pages in priority order, with one monthly price from $499.</li>
+    <li><strong>Fix first:</strong> technical and Google Business Profile issues, because they are the quickest wins.</li>
+    <li><strong>Build:</strong> new and improved pages that match real searches.</li>
+    <li><strong>Report:</strong> monthly rankings, Search Console clicks and leads from organic search.</li>
+  </ol>
+
+  <h2 id="cost">What SEO costs on the market</h2>
+  <p>In Ahrefs' survey of SEO providers, $501–$1,000 per month was the most popular monthly retainer (20.4% of respondents), agencies averaged US$3,209 a month and freelancers US$1,348 <Cite id="ahrefs-seo" />. Clutch reports an average monthly cost of US$3,199 for SEO projects reviewed on its site <Cite id="clutch-seo" />. Our plans start at $499/month (CAD).</p>
+
+  <h2 id="local">Local SEO for businesses that serve an area</h2>
+  <p>If your customers find you on Google Maps, your Google Business Profile matters as much as your website. Complete every field, choose the right primary category, add real photos, post updates, and ask happy customers for reviews. Hootsuite recommends posting on your Google Business Profile at least once a week <Cite id="hootsuite-freq" />.</p>
+
+  <h2 id="honest">What we won't do</h2>
+  <ul>
+    <li>Guarantee a #1 ranking.</li>
+    <li>Buy links or use private blog networks.</li>
+    <li>Create near-identical pages for every city you serve.</li>
+  </ul>
+</ServiceLayout>

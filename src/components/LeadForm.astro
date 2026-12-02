@@ -1,0 +1,91 @@
+---
+// Plain HTML POST to formsubmit.co: works with JavaScript turned off.
+// JS (scripts/site.ts) only adds inline validation and the form_submit event.
+import { FORM_ENDPOINT, THANK_YOU_URL, SITE_URL, PHONE } from '../config/site';
+import TrustStrip from './TrustStrip.astro';
+interface Props {
+  /** Used in the email subject: "New lead: {pageName}". */
+  pageName: string;
+  /** Page path, e.g. '/pricing/'. Sent as the hidden "page" field. */
+  path: string;
+  heading?: string;
+  intro?: string;
+  id?: string;
+}
+const {
+  pageName,
+  path,
+  heading = 'Get your free marketing audit',
+  intro = 'Send your website and what you sell. You get a written review and a fixed monthly quote. Plans start at $499/month.',
+  id = 'audit-form',
+} = Astro.props;
+const needs = ['Google Ads', 'Social media', 'SEO', 'Facebook ads', 'Website'];
+const budgets = ['Under $499', '$499–$1,000', '$1,000–$2,500', '$2,500+'];
+const fid = (n: string) => `${id}-${n}`;
+---
+<section id={id} class="scroll-mt-20 bg-sand py-14" aria-labelledby={fid('h')}>
+  <div class="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+    <div>
+      <p class="kicker">Free audit · no obligation</p>
+      <h2 id={fid('h')} class="mt-2 text-3xl font-extrabold tracking-tight">{heading}</h2>
+      <p class="mt-3 text-lg text-ink-soft">{intro}</p>
+      <p class="mt-4">Prefer to talk? Call <a href={PHONE.href} class="font-bold text-ink" data-track="phone">{PHONE.display}</a>.</p>
+      <TrustStrip />
+    </div>
+    <form action={FORM_ENDPOINT} method="POST" class="lead-form card grid gap-4 sm:grid-cols-2" data-page={path}>
+      <input type="hidden" name="_subject" value={`New lead: ${pageName}`} />
+      <input type="hidden" name="_next" value={THANK_YOU_URL} />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="true" />
+      <input type="hidden" name="page" value={`${SITE_URL}${path}`} />
+      <div class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+        <label for={fid('honey')}>Leave this field empty</label>
+        <input type="text" id={fid('honey')} name="_honey" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for={fid('name')}>Name <span class="text-maple">*</span></label>
+        <input id={fid('name')} name="name" type="text" autocomplete="name" required />
+        <p class="err">Please enter your name.</p>
+      </div>
+      <div class="field">
+        <label for={fid('email')}>Email <span class="text-maple">*</span></label>
+        <input id={fid('email')} name="email" type="email" autocomplete="email" required />
+        <p class="err">Please enter a valid email address.</p>
+      </div>
+      <div class="field">
+        <label for={fid('phone')}>Phone</label>
+        <input id={fid('phone')} name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for={fid('website')}>Website</label>
+        <input id={fid('website')} name="website" type="text" inputmode="url" placeholder="yourbusiness.ca" autocomplete="url" />
+      </div>
+      <fieldset class="field sm:col-span-2">
+        <legend class="mb-1 text-sm font-semibold">What you need</legend>
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          {needs.map((n, i) => (
+            <label class="!mb-0 flex items-center gap-2 !font-normal" for={fid(`need${i}`)}>
+              <input type="checkbox" id={fid(`need${i}`)} name="what_you_need" value={n} class="!w-auto" /> {n}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field sm:col-span-2">
+        <label for={fid('budget')}>Monthly budget</label>
+        <select id={fid('budget')} name="monthly_budget">
+          <option value="">Choose one</option>
+          {budgets.map((b) => <option value={b}>{b}</option>)}
+        </select>
+      </div>
+      <div class="field sm:col-span-2">
+        <label for={fid('message')}>Message</label>
+        <textarea id={fid('message')} name="message" rows="4" placeholder="What do you sell, and who are your customers?"></textarea>
+      </div>
+      <div class="sm:col-span-2">
+        <button type="submit" class="btn-primary w-full text-lg">Send for my free audit</button>
+        <p class="mt-2 text-xs text-ink-soft">We use your details only to reply. See our <a href="/privacy/">privacy policy</a>.</p>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+import Article from '../layouts/Article.astro';
+import Email from '../components/Email.astro';
+import { PHONE } from '../config/site';
+import { BRAND } from '../config/owner';
+const updated = 'December 2, 2026';
+---
+<Article
+  path="/privacy/"
+  h1="Privacy Policy"
+  kicker={`Last updated ${updated}`}
+  lead={`This policy explains what ${BRAND} collects through this website, how it reaches us, and what we do with it. In short: form data comes to us by email through formsubmit.co, we use it only to reply to you, and <strong>we never sell it</strong>.`}
+>
+  <h2 id="forms">1. What our forms collect</h2>
+  <p>Our contact and audit forms ask for: name and email (required); phone, website, what you need, monthly budget and a message (optional). Each form also sends the address of the page you sent it from, so we know which page you used.</p>
+
+  <h2 id="formsubmit">2. How form data reaches us</h2>
+  <p>We don't run our own form server. When you press send, your browser sends the form to <a href="https://formsubmit.co/" rel="noopener">formsubmit.co</a>, a third-party form service, which emails the contents to us. formsubmit.co may show a captcha to block spam. Their handling of the data is covered by their own privacy policy.</p>
+
+  <h2 id="use">3. How we use your information</h2>
+  <ul>
+    <li>To reply to you and prepare your audit or quote.</li>
+    <li>To keep a record of our conversation if you become a client.</li>
+  </ul>
+  <p>We don't sell, rent or trade your information, and we don't add you to a mailing list unless you ask us to.</p>
+
+  <h2 id="analytics">4. Analytics</h2>
+  <p>We use Vercel Web Analytics to count page views and a few events (form submissions, phone, email and booking link clicks, and use of our free tools). Vercel Web Analytics does not use cookies; it reports aggregated numbers to us, not who you are.</p>
+
+  <h2 id="tools">5. Free tools</h2>
+  <p>Our free tools run in your browser. What you type into them is not sent to us.</p>
+
+  <h2 id="retention">6. How long we keep it</h2>
+  <p>We keep enquiries only as long as we need them to reply and, if you become a client, to run the work and meet our legal and accounting obligations.</p>
+
+  <h2 id="rights">7. Your rights</h2>
+  <p>Canada's privacy law (PIPEDA) gives you the right to ask what personal information we hold about you, to correct it, and to ask us to delete it. Contact us by phone at <a href={PHONE.href}>{PHONE.display}</a> or by <Email label="email" />.</p>
+
+  <h2 id="changes">8. Changes</h2>
+  <p>If we change this policy, we update the date at the top of this page.</p>
+</Article>

@@ -1,0 +1,25 @@
+---
+import Article from '../layouts/Article.astro';
+import { OWNER, BRAND } from '../config/owner';
+const who = OWNER.people.length ? OWNER.people.map((p) => `${p.name} (${p.role})`).join(', ') : `the ${BRAND} team`;
+---
+<Article
+  path="/editorial-policy/"
+  h1="Editorial Policy"
+  kicker="How we write"
+  lead={`Our guides, cost pages and tools are written by ${who} to help Canadian small businesses make marketing decisions; these 6 rules govern how we write, source and update them.`}
+>
+  <h2 id="rules">The rules</h2>
+  <ol>
+    <li><strong>Answer first.</strong> Each page answers its question in the first sentence, then explains.</li>
+    <li><strong>Named, dated sources.</strong> Market prices and statistics come only from sources listed on our <a href="/methodology/">methodology</a> page, linked where they are used.</li>
+    <li><strong>Our prices are labelled.</strong> Where we mention our own plans (from $499/month CAD), we say they are ours. Cost guides compare the market first.</li>
+    <li><strong>Real proof only.</strong> Case studies and testimonials appear only with the client's permission and real numbers. We do not publish invented reviews, client counts or “#1” claims.</li>
+    <li><strong>Examples are marked.</strong> Fictional businesses in examples are labelled as fictional; scenarios are labelled as illustrative.</li>
+    <li><strong>Dated updates.</strong> Each guide shows the date it was last updated. We update pages when sources change.</li>
+  </ol>
+  <h2 id="commercial">Commercial interest</h2>
+  <p>We sell the services we write about. Our guides link to our services and free audit. We do not accept payment to mention other companies, and links to sources are not paid.</p>
+  <h2 id="corrections">Corrections</h2>
+  <p>If you find an error, <a href="/contact/">contact us</a> with the page and the correction. Confirmed corrections are made on the page and the “Updated” date changes.</p>
+</Article>

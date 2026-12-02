@@ -1,0 +1,95 @@
+---
+import Article from '../layouts/Article.astro';
+import Cite from '../components/Cite.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Inclusions from '../components/Inclusions.astro';
+import { OWNER } from '../config/owner';
+
+const faqs = [
+  {
+    q: 'What is included in a social media marketing package?',
+    a: 'Usually: a set number of platforms and posts per week, content creation (captions, graphics, sometimes video), scheduling, some community management and a monthly report. Paid ads management is often an add-on.',
+  },
+  {
+    q: 'How much are social media marketing packages for small business?',
+    a: 'WebFX (2026) puts monthly social media services from an agency or freelancer at US$500–$5,000. Our plans start at $499/month (CAD). See the full <a href="/social-media-marketing-cost-canada/">cost guide</a>.',
+  },
+  {
+    q: 'Is a package or a custom plan better?',
+    a: 'Packages are easy to compare. A custom plan avoids paying for platforms or posts you do not need. Either way, ask for the scope in writing.',
+  },
+  {
+    q: 'How many posts per week should a package include?',
+    a: 'Quid’s 2026 benchmark found medians of 3.69 Instagram posts and just under three Facebook posts per week; Hootsuite recommends 3–5 Instagram posts per week. A small business usually does better with fewer, better posts it can sustain.',
+  },
+  {
+    q: 'Do packages include Facebook and Instagram ads?',
+    a: 'Many do not, or include only ads management, not the ad spend itself. Check both. See <a href="/facebook-ads-management/">Facebook ads management</a>.',
+  },
+  {
+    q: 'What should I ask before buying a package?',
+    a: 'Who writes the posts, who approves them, what happens to the content if you leave, the contract term, and what the monthly report shows.',
+  },
+];
+---
+<Article
+  path="/social-media-marketing-packages/"
+  h1="Social Media Marketing Packages: What's Included and What They Cost"
+  kicker="Packages compared · 2026"
+  lead={`Social media marketing packages usually bundle a set number of platforms, posts per week, content creation and a monthly report for <strong>US$500 to US$5,000 a month</strong> (WebFX, 2026); our plans for small businesses start at <strong>$499/month (CAD)</strong>, scoped to what you need.`}
+  faqs={faqs}
+  formName="Social media marketing packages"
+  formHeading="Get a social media plan priced for you"
+  isArticle
+>
+  <h2 id="contents">1. What goes into a social media marketing package</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Component</th><th>What to look for</th></tr></thead>
+      <tbody>
+        <tr><td>Platforms</td><td>Which ones, and whether content is adapted for each.</td></tr>
+        <tr><td>Posts per week</td><td>A pace you can keep all year, not a big first month.</td></tr>
+        <tr><td>Content creation</td><td>Captions, graphics, video; who supplies photos.</td></tr>
+        <tr><td>Approval</td><td>How and when you see posts before they go live.</td></tr>
+        <tr><td>Community management</td><td>Who answers comments and messages, and how fast.</td></tr>
+        <tr><td>Paid ads</td><td>Included, add-on, or not offered; ad spend separate or not.</td></tr>
+        <tr><td>Reporting</td><td>Clicks, messages and leads, not just likes.</td></tr>
+        <tr><td>Term</td><td>Month to month or a minimum commitment.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="tiers">2. Typical package tiers</h2>
+  <div class="tbl">
+    <table>
+      <caption>How packages are commonly structured. The overall price band (US$500–$5,000/month) is from WebFX, 2026.</caption>
+      <thead><tr><th>Tier</th><th>Platforms</th><th>Content</th><th>Extras</th><th>Price position</th></tr></thead>
+      <tbody>
+        <tr><td>Starter</td><td>1–2</td><td>Graphics and captions, a few posts a week</td><td>Monthly report</td><td>Lower end</td></tr>
+        <tr><td>Growth</td><td>2–3</td><td>More posts, short videos</td><td>Comment monitoring</td><td>Middle</td></tr>
+        <tr><td>Full service</td><td>3+</td><td>Regular video and stories</td><td>Community management, ads management, strategy calls</td><td>Upper end</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Source for the price band: <Cite id="webfx-smm" />. Clutch reports US$5,107/month as the average for social media projects on its platform <Cite id="clutch-smm" />.</p>
+
+  <h2 id="small-business">3. Social media marketing packages for small business</h2>
+  <p>For most small businesses, a starter-level scope is enough to begin: one or two platforms where your customers already are, a steady weekly pace and a clear call to action in every post (call, book or ask for a quote). Add platforms and video only when the first ones are working.</p>
+  <p>On frequency: Quid's 2026 benchmark found a median of 3.69 posts per week on Instagram and just under three on Facebook <Cite id="quid-bench" />. Hootsuite recommends 3–5 Instagram posts a week <Cite id="hootsuite-freq" />.</p>
+
+  <h2 id="ours">4. Our plan: from $499/month</h2>
+  <p>We don't sell one-size packages. We build a plan from the audit and price it, starting at <strong>$499/month (CAD)</strong>.</p>
+  <Inclusions data={OWNER.inclusions.socialMedia} service="social media marketing" />
+  <p>More on the service: <a href="/social-media-management/">social media marketing for small business</a>.</p>
+
+  <h2 id="questions">5. Questions to ask before you buy</h2>
+  <ol>
+    <li>Who writes the posts, and do I approve them first?</li>
+    <li>Is the price per platform or for all platforms?</li>
+    <li>Are ads included? Is ad spend included?</li>
+    <li>What does the monthly report show?</li>
+    <li>What is the term, and what happens to my content if I leave?</li>
+  </ol>
+  <p>Planning it yourself? Use our free <a href="/tools/social-media-marketing-plan/">social media marketing plan template</a>.</p>
+  <CtaBand title="Get a plan priced for your business" text="Free audit, then a fixed monthly quote from $499/month (CAD)." />
+</Article>

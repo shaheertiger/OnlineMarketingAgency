@@ -1,0 +1,21 @@
+---
+import JsonLd from './JsonLd.astro';
+import { faqPage } from '../lib/schema';
+interface Props { faqs: { q: string; a: string }[]; heading?: string; id?: string }
+const { faqs, heading = 'Frequently asked questions', id = 'faq' } = Astro.props;
+---
+<section id={id} class="narrow py-12" aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`} class="text-3xl font-extrabold tracking-tight">{heading}</h2>
+  <div class="mt-6 divide-y divide-line rounded-xl border border-line bg-white">
+    {faqs.map((f) => (
+      <details class="group p-5">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-4 font-bold text-ink">
+          <h3 class="text-lg">{f.q}</h3>
+          <span aria-hidden="true" class="mt-1 text-maple group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <div class="prose mt-3 text-base" set:html={f.a} />
+      </details>
+    ))}
+  </div>
+  <JsonLd data={faqPage(faqs)} />
+</section>

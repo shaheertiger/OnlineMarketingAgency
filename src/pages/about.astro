@@ -1,0 +1,62 @@
+---
+import Article from '../layouts/Article.astro';
+import { OWNER, BRAND } from '../config/owner';
+import { SITE_URL } from '../config/site';
+const people = OWNER.people;
+const schema = people.map((p) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  jobTitle: p.role,
+  ...(p.photo ? { image: `${SITE_URL}${p.photo}` } : {}),
+  ...(p.linkedin ? { sameAs: [p.linkedin] } : {}),
+  worksFor: { '@id': `${SITE_URL}/#organization`, name: BRAND },
+}));
+---
+<Article
+  path="/about/"
+  h1="About Us: Online Marketing for Canadian Small Businesses"
+  kicker="About"
+  lead={`${BRAND} runs Google Ads, social media, SEO and Facebook ads, and builds websites, for small and medium businesses across Canada, with monthly plans from <strong>$499/month (CAD)</strong> and a fixed quote in writing before any work starts.`}
+  formName="About"
+  schema={schema}
+>
+  {people.length > 0 && (
+    <>
+      <h2 id="people">Who you work with</h2>
+      {people.map((p) => (
+        <div class="not-prose card my-4 flex gap-4">
+          {p.photo && <img src={p.photo} alt={p.name} width="96" height="96" class="h-24 w-24 rounded-full object-cover" />}
+          <div>
+            <p class="text-xl font-bold text-ink">{p.name}</p>
+            <p class="text-ink-soft">{p.role}</p>
+            {p.bio && <p class="mt-2 text-ink-soft">{p.bio}</p>}
+            {p.linkedin && <p class="mt-2"><a href={p.linkedin} rel="noopener" class="font-semibold text-maple">LinkedIn</a></p>}
+          </div>
+        </div>
+      ))}
+    </>
+  )}
+  {OWNER.foundedByShaheerAliKhan && <p>Founded by <a href="https://shaheeralikhan.com/" rel="noopener">Shaheer Ali Khan</a>.</p>}
+
+  <h2 id="what">What we do</h2>
+  <ul>
+    <li><a href="/google-ads-management/">Google Ads management</a>, from $499/month</li>
+    <li><a href="/social-media-management/">Social media marketing</a>, from $499/month</li>
+    <li><a href="/seo-services/">SEO services</a>, from $499/month</li>
+    <li><a href="/facebook-ads-management/">Facebook ads management</a>, from $499/month</li>
+    <li><a href="/website-design/">Website design</a>, fixed quote</li>
+  </ul>
+
+  <h2 id="how">How we work</h2>
+  <ul>
+    <li><strong>Prices up front.</strong> Our starting price is on every service page. You get one fixed monthly price in writing before you agree to anything.</li>
+    <li><strong>Audit first.</strong> Every engagement starts with a free written review, so you see our thinking before you pay.</li>
+    <li><strong>Leads, not vanity numbers.</strong> Our monthly reports focus on calls, forms and bookings.</li>
+    <li><strong>Only real proof.</strong> We publish case studies only from real clients, with permission, real numbers and dates. No invented reviews, no stock “team” photos, no “#1” claims.</li>
+    <li><strong>Sourced numbers.</strong> Market prices on this site come from named, dated sources listed on our <a href="/methodology/">methodology</a> page.</li>
+  </ul>
+
+  <h2 id="where">Where we work</h2>
+  <p>We work with businesses across Canada{OWNER.baseTown ? `, based in ${OWNER.baseTown}` : ''}. Everything is done online and by phone. See <a href="/contact/">contact</a>.</p>
+</Article>

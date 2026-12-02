@@ -1,0 +1,29 @@
+---
+import Article from '../../layouts/Article.astro';
+import { PAGES } from '../../data/pages';
+const guides = PAGES.filter((p) => p.section === 'guides' && p.path !== '/guides/');
+---
+<Article
+  path="/guides/"
+  h1="Marketing Guides for Canadian Small Businesses"
+  kicker="Guides"
+  lead="Plain-English, answer-first guides for small businesses in Canada, each with tables, sources and a free tool to put it into practice. Every figure comes from a named, dated source listed on our <a href='/methodology/'>methodology</a> page."
+  wide
+>
+  <div class="not-prose mt-6 grid gap-6 md:grid-cols-2">
+    {guides.map((g) => (
+      <a href={g.path} class="card block no-underline hover:border-ink">
+        <h2 class="text-2xl font-extrabold text-ink">{g.title}</h2>
+        <p class="mt-2 text-ink-soft">{g.description}</p>
+        <p class="mt-4 font-semibold text-maple">Read the guide →</p>
+      </a>
+    ))}
+  </div>
+  <h2 id="more">Cost guides</h2>
+  <ul>
+    <li><a href="/marketing-agency-cost-canada/">How much does a marketing agency cost in Canada?</a></li>
+    <li><a href="/social-media-marketing-cost-canada/">How much does social media marketing cost in Canada?</a></li>
+    <li><a href="/social-media-marketing-packages/">Social media marketing packages compared</a></li>
+  </ul>
+  <p>How we write these: see our <a href="/editorial-policy/">editorial policy</a>.</p>
+</Article>

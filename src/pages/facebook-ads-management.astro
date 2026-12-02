@@ -1,0 +1,90 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import { OWNER } from '../config/owner';
+
+const faqs = [
+  {
+    q: 'How much does Facebook ads management cost?',
+    a: 'Our Facebook and Instagram ads management starts at $499/month (CAD). Market fees for paid social vary widely; see our <a href="/marketing-agency-cost-canada/">agency cost guide</a> for named, dated sources.',
+  },
+  {
+    q: 'How much should I spend on Facebook ads?',
+    a: 'Enough to get a meaningful number of results to learn from each month. Start from your goal (for example 20 leads) and a realistic cost per lead for your industry, and test before you scale. We estimate this in the free audit.',
+  },
+  {
+    q: 'Do Facebook ads also run on Instagram?',
+    a: 'Yes. Facebook and Instagram ads are both managed in Meta Ads Manager, and one campaign can run on both. We choose placements based on where your results come from.',
+  },
+  {
+    q: 'Facebook ads or Google Ads: which is better for a small business?',
+    a: 'Google Ads catches people already searching for what you sell. Facebook ads reach people who are not searching yet, based on who they are and what they like. If people search for your service, start with <a href="/google-ads-management/">Google Ads</a>; if they need to discover it, Facebook ads are often better.',
+  },
+  {
+    q: 'Do you create the ad images and videos?',
+    a: 'We write the ads and prepare simple creative from your photos and clips. How much creative is included is set out in your quote.',
+  },
+  {
+    q: 'What are Facebook lead ads?',
+    a: 'Lead ads show a form inside Facebook or Instagram, pre-filled with the person’s details, so they can ask for a quote without leaving the app. They are quick to fill in; following up fast matters, because the person has not visited your website.',
+  },
+  {
+    q: 'Is ad spend included?',
+    a: OWNER.adSpend === 'separate'
+      ? 'No. Our fee covers the management. Ad spend is separate and is paid to Meta.'
+      : OWNER.adSpend === 'included'
+        ? 'Yes, the ad spend set out in your quote is included in the plan.'
+        : 'Your written quote states exactly how ad spend is handled before you agree to anything.',
+  },
+];
+---
+<ServiceLayout
+  path="/facebook-ads-management/"
+  h1="Facebook Ads Management for Canadian Small Businesses"
+  lead="We plan, build and manage Facebook and Instagram ads that reach the people most likely to buy from you, and track the leads they bring, with management from <strong>$499/month (CAD)</strong> for small businesses across Canada. Start with a free audit."
+  serviceName="Facebook ads management"
+  serviceType="Facebook and Instagram advertising management"
+  short="Facebook ads"
+  inclusions={OWNER.inclusions.facebookAds}
+  ads
+  faqs={faqs}
+  related={[
+    { label: 'Google Ads management', href: '/google-ads-management/' },
+    { label: 'Social media marketing', href: '/social-media-management/' },
+    { label: 'Guide: organic social media marketing', href: '/guides/organic-social-media-marketing/' },
+    { label: 'Free marketing audit', href: '/free-audit/' },
+  ]}
+>
+  <h2 id="what">What Facebook ads management includes</h2>
+  <ul>
+    <li><strong>Tracking first:</strong> the Meta pixel and conversions set up so leads and purchases are counted correctly.</li>
+    <li><strong>Audiences:</strong> location, age and interests, plus people who visited your site or engaged with your page.</li>
+    <li><strong>Offer and creative:</strong> a clear reason to act now, shown with images or short videos.</li>
+    <li><strong>Campaign setup:</strong> objectives, budgets and placements on Facebook and Instagram.</li>
+    <li><strong>Testing:</strong> new ads tested against the current best, so results improve over time.</li>
+    <li><strong>Reporting:</strong> spend, leads and cost per lead each month.</li>
+  </ul>
+
+  <h2 id="how">How it works</h2>
+  <ol>
+    <li><strong>Audit:</strong> your offer, your website or landing page, and any past campaigns.</li>
+    <li><strong>Plan and fixed price:</strong> audiences, offer, creative and budget, with management from $499/month.</li>
+    <li><strong>Launch:</strong> tracking, then a small test to find the best audience and ad.</li>
+    <li><strong>Scale what works:</strong> budget moves to the ads with the lowest cost per lead.</li>
+    <li><strong>Monthly report</strong> in plain English.</li>
+  </ol>
+
+  <h2 id="fit">When Facebook ads work best</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Good fit</th><th>Weaker fit</th></tr></thead>
+      <tbody>
+        <tr><td>Products people buy on impulse or by seeing them (food, fitness, beauty, home)</td><td>Emergency services people only search for when needed</td></tr>
+        <tr><td>Offers with a clear hook (a first-visit price, a free estimate, an event)</td><td>Vague “brand awareness” with no next step</td></tr>
+        <tr><td>Businesses with photos or short videos of real work</td><td>Businesses that can't follow up quickly on leads</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="rules">Rules to know before you advertise</h2>
+  <p>Meta restricts targeting for ads about housing, employment, credit and social or political issues, and some industries (health, finance, alcohol) have extra rules. Canada's Anti-Spam Legislation (CASL) applies when you email people who came from a lead form, so you need their consent. We check these during setup.</p>
+</ServiceLayout>

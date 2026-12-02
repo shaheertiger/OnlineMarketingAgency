@@ -1,0 +1,97 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import Cite from '../components/Cite.astro';
+import { OWNER } from '../config/owner';
+
+const faqs = [
+  {
+    q: 'How much does social media marketing for a small business cost?',
+    a: 'Our social media marketing plans start at $499/month (CAD). Published market ranges run from about US$500 to US$5,000 a month for agency or freelancer packages (WebFX, 2026). See our <a href="/social-media-marketing-cost-canada/">social media marketing cost guide</a> for more sources, including Canadian in-house wages.',
+  },
+  {
+    q: 'What are your social media marketing packages?',
+    a: 'Every plan starts at $499/month and is scoped to your business: which platforms, how many posts, whether ads are included and how we report. Compare typical package structures on our <a href="/social-media-marketing-packages/">social media marketing packages</a> page.',
+  },
+  {
+    q: 'Which platforms should a small business be on?',
+    a: 'The ones your customers use and you can keep up with. For most local businesses that means a Google Business Profile plus one or two of Facebook, Instagram or LinkedIn. Being consistent on two platforms beats being absent on five.',
+  },
+  {
+    q: 'How often should a small business post on social media?',
+    a: 'Published benchmarks differ. Quid’s 2026 report found a median of 3.69 Instagram posts and just under three Facebook posts per week across industries; Hootsuite recommends 3–5 Instagram posts per week. Pick a pace you can sustain for a year.',
+  },
+  {
+    q: 'Is cheap social media marketing worth it?',
+    a: 'Cheap social media marketing usually means generic posts that could be about any business. It is worth it only if the posts are about your actual products, people and customers, and someone checks the results. Ask any provider for a sample month of posts before you sign.',
+  },
+  {
+    q: 'Do you create the content, or do I?',
+    a: 'We plan and write the posts. You send photos and news from the business (or approve the visuals we prepare). The split for your plan is set out in your quote.',
+  },
+  {
+    q: 'Can social media bring leads, not just likes?',
+    a: 'Yes, when posts point somewhere: a booking link, a quote form, a phone number or a message. We track clicks and messages so the report shows leads, not only reach.',
+  },
+];
+---
+<ServiceLayout
+  path="/social-media-management/"
+  h1="Social Media Marketing for Small Businesses in Canada"
+  lead="We plan, write, post and report on your social media so your business shows up consistently where your customers scroll, with plans from <strong>$499/month (CAD)</strong> for small businesses across Canada. Start with a free audit of your current accounts."
+  serviceName="Social media marketing"
+  serviceType="Social media marketing and management"
+  short="social media"
+  inclusions={OWNER.inclusions.socialMedia}
+  faqs={faqs}
+  related={[
+    { label: 'Free social media marketing plan template', href: '/tools/social-media-marketing-plan/' },
+    { label: 'Social media marketing packages', href: '/social-media-marketing-packages/' },
+    { label: 'Social media marketing cost in Canada', href: '/social-media-marketing-cost-canada/' },
+    { label: 'Guide: organic social media marketing', href: '/guides/organic-social-media-marketing/' },
+    { label: 'Facebook ads management', href: '/facebook-ads-management/' },
+  ]}
+>
+  <h2 id="what">What small business social media marketing includes</h2>
+  <p>Small business social media marketing is less about going viral and more about being there, every week, with posts that show what you do and make it easy to get in touch. The work behind that usually covers:</p>
+  <ul>
+    <li><strong>A plan:</strong> goals, audience, platforms and 3–5 content themes (we call them pillars).</li>
+    <li><strong>A calendar:</strong> what goes out each week, on which platform.</li>
+    <li><strong>Writing and design:</strong> captions, simple graphics, short videos from your photos and clips.</li>
+    <li><strong>Scheduling and posting:</strong> at a steady pace you can keep up.</li>
+    <li><strong>Community basics:</strong> watching comments and messages so leads are not missed.</li>
+    <li><strong>Reporting:</strong> reach, engagement, clicks and the messages or calls that came from social.</li>
+  </ul>
+
+  <h2 id="why">Why it matters in Canada</h2>
+  <p>Social media is where many Canadians now look for information. Statistics Canada reports that 54% of Canadians got news or information from social media platforms, and 78% of Canadians under 35 named social media as their most common source <Cite id="statcan-news" />. Even among Canadians aged 65 and over, 43.5% used social networking sites or apps <Cite id="statcan-seniors" />.</p>
+
+  <h2 id="how">How our social media management works</h2>
+  <ol>
+    <li><strong>Audit:</strong> we review your current profiles, what you have posted and what your competitors do.</li>
+    <li><strong>Plan and fixed price:</strong> platforms, posting pace and content pillars, with one monthly price from $499.</li>
+    <li><strong>Monthly content:</strong> we prepare the month's posts for your approval, then schedule them.</li>
+    <li><strong>Report:</strong> each month, what was posted, what performed, and what we change next.</li>
+  </ol>
+
+  <h2 id="frequency">How often to post: what the data says</h2>
+  <div class="tbl">
+    <table>
+      <caption>Posting frequency per week. Quid figures are medians across 18 industries (2026); Hootsuite figures are recommendations (2025).</caption>
+      <thead><tr><th>Platform</th><th>Quid median (2026)</th><th>Hootsuite recommends</th></tr></thead>
+      <tbody>
+        <tr><td>Instagram</td><td>3.69 posts</td><td>3–5 posts</td></tr>
+        <tr><td>Facebook</td><td>Just under 3 posts</td><td>1–2 a day</td></tr>
+        <tr><td>TikTok</td><td>1.98 videos</td><td>3–5 posts</td></tr>
+        <tr><td>LinkedIn</td><td>Not covered</td><td>1–2 a day</td></tr>
+        <tr><td>Google Business Profile</td><td>Not covered</td><td>At least 1 post</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Sources: <Cite id="quid-bench" /> <Cite id="hootsuite-freq" />. For a small business, the right number is the one you can keep up all year.</p>
+
+  <h2 id="packages">Social media marketing packages vs a custom plan</h2>
+  <p>Many agencies sell fixed social media marketing packages (for example “12 posts a month on 2 platforms”). Packages are easy to compare, but they can pay for posts you don't need. We start from the plan, then price it, beginning at $499/month. See how packages are usually built on our <a href="/social-media-marketing-packages/">packages page</a>.</p>
+
+  <h2 id="diy">Want to do it yourself first?</h2>
+  <p>Use our free <a href="/tools/social-media-marketing-plan/">social media marketing plan template</a> to build a one-page plan and 4-week calendar, and read the <a href="/guides/social-media-marketing-plan/">7-step planning guide</a>.</p>
+</ServiceLayout>

@@ -1,0 +1,25 @@
+---
+import Article from '../layouts/Article.astro';
+import { BRAND } from '../config/owner';
+---
+<Article
+  path="/terms/"
+  h1="Terms of Use"
+  kicker="Last updated December 2, 2026"
+  lead={`These terms apply to your use of this website and its free tools, operated by ${BRAND}. Using the site means you accept them.`}
+>
+  <h2 id="info">1. Information on this site</h2>
+  <p>Guides, cost pages and examples are general information, not professional advice for your specific situation. Market figures come from the third-party sources listed on our <a href="/methodology/">methodology</a> page and may change after we check them.</p>
+  <h2 id="prices">2. Our prices</h2>
+  <p>Prices on this site are starting prices in Canadian dollars. Monthly services start at $499/month. The price, scope and term for your business are set out in a written quote, and only that quote (and any agreement you sign) is binding.</p>
+  <h2 id="tools">3. Free tools</h2>
+  <p>The free tools give drafts and estimates. Check any ad copy against the platform's current policies before you use it. You are responsible for how you use the output.</p>
+  <h2 id="results">4. No guaranteed results</h2>
+  <p>Marketing results depend on many things outside anyone's control, including the platforms' algorithms. We don't guarantee rankings, traffic or sales.</p>
+  <h2 id="links">5. Links to other sites</h2>
+  <p>We link to sources and other websites. We are not responsible for their content.</p>
+  <h2 id="ip">6. Content</h2>
+  <p>The text and design of this site belong to {BRAND}. You may quote short passages with a link back to the page.</p>
+  <h2 id="contact">7. Contact</h2>
+  <p>Questions about these terms: <a href="/contact/">contact us</a>.</p>
+</Article>
