@@ -201,7 +201,7 @@ const faqs = [
       const c = document.querySelector<HTMLElement>(`.cnt[data-for="${el.id}"]`)!;
       c.textContent = `${n}/${max}`;
       c.style.color = n > max ? '#a00d25' : '#33415c';
-      el.style.borderColor = n > max ? '#c8102e' : '';
+      el.style.borderColor = n > max ? '#d52b1e' : '';
     });
     const get = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value.trim() || '';
     const url = val('g-url').replace(/^https?:\/\//, '').replace(/\/.*$/, '');

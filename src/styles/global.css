@@ -1,20 +1,29 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/600.css";
+@import "@fontsource/figtree/700.css";
 
 @theme {
-  --color-ink: #0f1b2d;
-  --color-ink-soft: #33415c;
-  --color-paper: #fbfaf7;
-  --color-sand: #f2efe8;
-  --color-line: #e3ded3;
-  --color-maple: #c8102e;
-  --color-maple-dark: #a00d25;
-  --color-pine: #0d5c4a;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Lake-and-maple: cool lake navy for text, flag red only for actions and prices. */
+  --color-ink: #13233a;
+  --color-ink-soft: #46546a;
+  --color-paper: #ffffff;
+  --color-sand: #eef2f6;   /* cool mist, used for alternating bands */
+  --color-line: #d9e0e8;
+  --color-maple: #d52b1e;  /* Canadian flag red */
+  --color-maple-dark: #a81f15;
+  --color-pine: #1d5b52;
+  --color-lake: #1c4f7c;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
-  body { @apply bg-paper text-ink antialiased; }
+  body { @apply bg-paper text-ink antialiased; font-size: 1.0625rem; }
+  h1, h2, h3, .display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; }
+  h1 { font-weight: 800; font-stretch: 92%; }
   a { @apply underline-offset-2; }
   :focus-visible { outline: 3px solid var(--color-maple); outline-offset: 2px; }
 }
@@ -23,14 +32,19 @@
   .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
   .narrow { @apply mx-auto w-full max-w-3xl px-4 sm:px-6; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold no-underline transition-colors; }
-  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold no-underline transition-colors bg-maple text-white hover:bg-maple-dark; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold no-underline transition-colors border border-ink/20 bg-white text-ink hover:border-ink; }
-  .kicker { @apply text-xs font-bold uppercase tracking-widest text-maple; }
-  .card { @apply rounded-xl border border-line bg-white p-5; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-bold no-underline transition-colors bg-maple text-white hover:bg-maple-dark; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-bold no-underline transition-colors border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white; }
+  .kicker { @apply text-sm font-semibold text-maple; }
+  .card { @apply rounded-lg border border-line bg-white p-5; }
+
+  /* Price list with dotted leaders: the signature element. */
+  .price-list li { @apply flex items-baseline gap-3; }
+  .price-list .leader { @apply min-w-6 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-ink/30; }
+  .price-list .amt { font-family: var(--font-display); @apply whitespace-nowrap font-extrabold text-ink; font-variant-numeric: tabular-nums; }
 
   /* Long-form content */
   .prose { @apply text-[1.05rem] leading-relaxed text-ink-soft; }
-  .prose h2 { @apply mt-12 mb-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl; }
+  .prose h2 { @apply mt-12 mb-4 text-2xl font-extrabold text-ink sm:text-3xl; }
   .prose h3 { @apply mt-8 mb-2 text-xl font-bold text-ink; }
   .prose p { @apply my-4; }
   .prose ul { @apply my-4 list-disc space-y-2 pl-6; }
@@ -39,7 +53,7 @@
   .prose strong { @apply text-ink; }
   .prose .note { @apply my-6 rounded-lg border-l-4 border-pine bg-white p-4 text-base; }
 
-  .tbl { @apply my-6 w-full overflow-x-auto rounded-xl border border-line bg-white; }
+  .tbl { @apply my-6 w-full overflow-x-auto rounded-lg border border-line bg-white; }
   .tbl table { @apply w-full border-collapse text-left text-sm sm:text-base; }
   .tbl th { @apply bg-sand px-4 py-3 font-bold text-ink; }
   .tbl td { @apply border-t border-line px-4 py-3 align-top; }
@@ -47,12 +61,14 @@
 
   .field label { @apply mb-1 block text-sm font-semibold text-ink; }
   .field input, .field select, .field textarea {
-    @apply w-full rounded-lg border border-ink/25 bg-white px-3 py-2.5 text-base text-ink;
+    @apply w-full rounded-md border border-ink/25 bg-white px-3 py-2.5 text-base text-ink;
   }
   .field input:focus, .field select:focus, .field textarea:focus { @apply border-ink outline-none ring-2 ring-maple/40; }
   .field .err { @apply mt-1 hidden text-sm font-medium text-maple-dark; }
   .field.invalid .err { @apply block; }
   .field.invalid input { @apply border-maple; }
+  .form-status[data-kind="error"] { @apply bg-maple/10 text-maple-dark; }
+  .form-status[data-kind="info"] { @apply bg-pine/10 text-pine; }
 }
 
 @media print {

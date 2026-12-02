@@ -14,9 +14,9 @@ export const GET: APIRoute = async ({ props }) => {
   const { page } = props as { page: (typeof PAGES)[number] };
   const kicker = page.section === 'tools' && page.path === '/tools/' ? 'Free tools' : LABEL[page.section];
   const title = page.title.length > 70 ? page.title.slice(0, 67) + '…' : page.title;
-  const node = h('div', { width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', background: '#0f1b2d', padding: 72, fontFamily: 'Inter', color: '#fff' },
+  const node = h('div', { width: 1200, height: 630, boxSizing: 'border-box', flexDirection: 'column', justifyContent: 'space-between', background: '#13233a', padding: 72, fontFamily: 'Inter', color: '#fff' },
     h('div', { alignItems: 'center', gap: 18 },
-      h('div', { width: 56, height: 56, borderRadius: 12, background: '#c8102e' }),
+      h('div', { width: 56, height: 56, borderRadius: 12, background: '#d52b1e' }),
       h('div', { fontSize: 30, fontWeight: 800 }, BRAND)),
     h('div', { flexDirection: 'column', gap: 20 },
       h('div', { fontSize: 28, fontWeight: 800, color: '#ff8a9b', textTransform: 'uppercase', letterSpacing: 3 }, kicker),

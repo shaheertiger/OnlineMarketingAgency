@@ -3,19 +3,32 @@
 // Unconfirmed facts live in src/config/owner.ts (and docs/owner-inputs.md).
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** Canonical host: https, non-www, trailing slash on every page URL. */
-export const SITE_URL = 'https://onlinemarketingagency.ca';
+/** Canonical host: https, www (matches the Vercel domain setup), trailing slash on every page URL. */
+export const SITE_URL = 'https://www.onlinemarketingagency.ca';
 
 /**
- * Where every lead form posts. ONE value for the whole site.
- * After the first test submission, formsubmit.co emails an activation link.
- * Once activated, replace this with the random alias formsubmit gives you,
- * e.g. 'https://formsubmit.co/abc123def456...'. The build check verifies that
- * every <form> on the site posts here.
+ * Lead forms. Two providers are supported:
+ *
+ * 1. Web3Forms (recommended: answers in under a second). Get a free access key
+ *    at https://web3forms.com (enter the inbox email; the key arrives by email)
+ *    and paste it into WEB3FORMS_KEY. The key is designed to be public.
+ * 2. formsubmit.co (fallback while WEB3FORMS_KEY is null). It is slow (we
+ *    measured 55–66 seconds per submission), so with JavaScript on the form
+ *    sends in the background and shows the thank-you page straight away.
+ *    It must be activated once from the email formsubmit sends.
+ *
+ * The build check verifies every <form> posts to FORM_ENDPOINT.
  */
-export const FORM_ENDPOINT = 'https://formsubmit.co/shaheertiger1@gmail.com';
+export const WEB3FORMS_KEY: string | null = null;
+export const FORMSUBMIT_URL = 'https://formsubmit.co/shaheertiger1@gmail.com';
+export const FORM_PROVIDER: 'web3forms' | 'formsubmit' = WEB3FORMS_KEY ? 'web3forms' : 'formsubmit';
+export const FORM_ENDPOINT = WEB3FORMS_KEY ? 'https://api.web3forms.com/submit' : FORMSUBMIT_URL;
+/** JSON endpoint used by the JavaScript submit. */
+export const FORM_AJAX_ENDPOINT = WEB3FORMS_KEY
+  ? 'https://api.web3forms.com/submit'
+  : FORMSUBMIT_URL.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
-/** Where formsubmit sends people after a successful submission. */
+/** Where people land after a successful submission. */
 export const THANK_YOU_URL = `${SITE_URL}/thank-you/`;
 
 export const PHONE = {
