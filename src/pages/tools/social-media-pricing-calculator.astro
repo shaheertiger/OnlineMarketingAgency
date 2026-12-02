@@ -1,0 +1,111 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { webApplication } from '../../lib/schema';
+import { pageByPath } from '../../data/pages';
+
+const path = '/tools/social-media-pricing-calculator/';
+const meta = pageByPath(path);
+const faqs = [
+  { q: 'How does this social media pricing calculator work?', a: 'It shows three published or derived market figures for your scope: an agency/package range (US$500–$5,000 per platform per month, WebFX 2026), a freelancer estimate (your hours × US$35–$150/hour, WebFX 2026), and an in-house estimate (your hours × CA$36.42/hour median, Job Bank). Our own price is shown separately.' },
+  { q: 'Where do the hours come from?', a: 'From your inputs. The default minutes per post and per week are our assumptions for a simple small-business setup; change them to match your situation.' },
+  { q: 'Why is the agency range so wide?', a: 'Published package prices cover everything from a few graphics a week to daily video and community management. Your scope decides where you land; the calculator marks whether your inputs point to the lower, middle or upper part of the range.' },
+  { q: 'Does this include ad spend?', a: 'No. Ad spend is paid to the platform. Ads management is included in the scope estimate only as extra hours.' },
+  { q: 'What does your plan cost?', a: 'Our social media plans start at $499/month (CAD). The exact scope is in a fixed quote after a free audit.' },
+];
+---
+<Article
+  path={path}
+  h1="Social Media Pricing Calculator: What Should Your Plan Cost?"
+  kicker="Free tool · runs in your browser"
+  lead="Choose your platforms, posts per week, ads and reporting, and this calculator estimates a <strong>market cost range</strong> for social media marketing (agency, freelancer and in-house, from named sources) next to <strong>our plans from $499/month (CAD)</strong>."
+  faqs={faqs}
+  formName="Social media pricing calculator"
+  formHeading="Want a fixed social media price?"
+  formIntro="From $499/month (CAD). Send your accounts for a free audit and a fixed monthly quote."
+  schema={[webApplication({ name: 'Social Media Pricing Calculator', path, description: meta.description, category: 'FinanceApplication' })]}
+  wide
+>
+  <noscript><p class="note">This calculator needs JavaScript. See the published ranges in our <a href="/social-media-marketing-cost-canada/">social media marketing cost guide</a>.</p></noscript>
+  <div class="not-prose grid gap-8 lg:grid-cols-2">
+    <div class="card grid gap-4 self-start">
+      <h2 class="!m-0 text-xl font-extrabold text-ink">Your scope</h2>
+      <div class="field"><label for="s-plat">Number of platforms</label><input id="s-plat" type="number" min="1" max="6" value="2" /></div>
+      <div class="field"><label for="s-posts">Posts per week (all platforms)</label><input id="s-posts" type="number" min="1" max="30" value="4" /></div>
+      <div class="field"><label for="s-video">Share of posts that are video (%)</label><input id="s-video" type="number" min="0" max="100" step="10" value="25" /></div>
+      <label class="flex items-center gap-2 text-sm font-semibold"><input id="s-comm" type="checkbox" checked /> Community management (replies to comments and messages)</label>
+      <label class="flex items-center gap-2 text-sm font-semibold"><input id="s-ads" type="checkbox" /> Paid ads management (Facebook/Instagram)</label>
+      <div class="field"><label for="s-rep">Reporting</label><select id="s-rep"><option value="1">Basic monthly numbers</option><option value="3">Detailed report + monthly call</option></select></div>
+      <details class="text-sm">
+        <summary class="cursor-pointer font-semibold">Time assumptions (edit)</summary>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2">
+          <div class="field"><label for="a-post">Minutes per graphic post</label><input id="a-post" type="number" min="5" value="45" /></div>
+          <div class="field"><label for="a-video">Minutes per video post</label><input id="a-video" type="number" min="5" value="120" /></div>
+          <div class="field"><label for="a-comm">Community hours per week</label><input id="a-comm" type="number" min="0" step="0.5" value="2" /></div>
+          <div class="field"><label for="a-ads">Ads hours per month</label><input id="a-ads" type="number" min="0" value="8" /></div>
+        </div>
+        <p class="mt-2 text-xs text-ink-soft">Defaults are our assumptions for a simple small-business setup, not published figures.</p>
+      </details>
+    </div>
+    <div class="card self-start" aria-live="polite">
+      <h2 class="!m-0 text-xl font-extrabold text-ink">Estimated monthly cost</h2>
+      <p class="mt-2 text-sm text-ink-soft">Your scope ≈ <strong id="r-hours" class="text-ink"></strong> hours a month.</p>
+      <dl class="mt-4 grid gap-4">
+        <div><dt class="text-sm font-bold uppercase tracking-widest text-ink-soft">Agency or package (market, US$)</dt><dd id="r-agency" class="text-2xl font-extrabold"></dd><dd id="r-pos" class="text-sm text-ink-soft"></dd></div>
+        <div><dt class="text-sm font-bold uppercase tracking-widest text-ink-soft">Freelancer (market, US$)</dt><dd id="r-free" class="text-2xl font-extrabold"></dd></div>
+        <div><dt class="text-sm font-bold uppercase tracking-widest text-ink-soft">In-house wages (Canada, CA$)</dt><dd id="r-inhouse" class="text-2xl font-extrabold"></dd></div>
+        <div class="rounded-lg bg-sand p-3"><dt class="text-sm font-bold uppercase tracking-widest text-maple">Our plans (ours, CA$)</dt><dd class="text-2xl font-extrabold">From $499/month</dd><dd class="text-sm text-ink-soft">Exact scope in a fixed quote after a free audit.</dd></div>
+      </dl>
+      <p class="mt-4 text-xs text-ink-soft">Sources: agency range US$500–$5,000 per platform per month and freelancer US$35–$150/hour (WebFX, Feb 2026); in-house CA$36.42/hour median (Job Bank, NOC 11202). Ad spend not included.</p>
+    </div>
+  </div>
+
+  <CtaBand title="Want us to do it?" text="From $499/mo, free audit →" />
+
+  <h2 id="how">How the estimate is built</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Figure</th><th>Calculation</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly hours</td><td>Posts × 4.33 weeks × minutes per post + community + ads + reporting hours</td><td>Your inputs (defaults are our assumptions)</td></tr>
+        <tr><td>Agency / package range</td><td>Platforms × US$500–$5,000</td><td><Cite id="webfx-smm" /></td></tr>
+        <tr><td>Freelancer</td><td>Hours × US$35–$150</td><td><Cite id="webfx-smm" /></td></tr>
+        <tr><td>In-house wages</td><td>Hours × CA$36.42 median</td><td><Cite id="jobbank-11202" /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>For context, Clutch reports US$5,107/month as the average for social media projects on its platform <Cite id="clutch-smm" />. Full details: <a href="/social-media-marketing-cost-canada/">social media marketing cost in Canada</a> and <a href="/social-media-marketing-packages/">packages compared</a>.</p>
+  <p>Planning the content too? Use the free <a href="/tools/social-media-marketing-plan/">social media marketing plan template</a>.</p>
+</Article>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const n = (id: string) => parseFloat($(id).value) || 0;
+  const usd = (x: number) => 'US$' + Math.round(x).toLocaleString('en-CA');
+  const cad = (x: number) => 'CA$' + Math.round(x).toLocaleString('en-CA');
+  let used = false, sent = false;
+  function calc() {
+    const plat = Math.max(1, n('s-plat')), posts = n('s-posts'), video = n('s-video') / 100;
+    const perMonth = posts * 4.33;
+    const postHours = (perMonth * ((1 - video) * n('a-post') + video * n('a-video'))) / 60;
+    const comm = $('s-comm').checked ? n('a-comm') * 4.33 : 0;
+    const ads = $('s-ads').checked ? n('a-ads') : 0;
+    const rep = parseFloat($('s-rep').value);
+    const hours = postHours + comm + ads + rep;
+    $('r-hours').textContent = hours.toFixed(0);
+    $('r-agency').textContent = `${usd(500 * plat)} – ${usd(5000 * plat)}`;
+    // Rough position marker (our heuristic): scope intensity per platform.
+    const intensity = hours / plat;
+    $('r-pos').textContent = `Your scope points to the ${intensity < 10 ? 'lower' : intensity < 25 ? 'middle' : 'upper'} part of this range (our rough guide: under 10, 10–25 or over 25 hours per platform a month).`;
+    $('r-free').textContent = `${usd(hours * 35)} – ${usd(hours * 150)}`;
+    $('r-inhouse').textContent = `≈ ${cad(hours * 36.42)}`;
+    if (used && !sent) { sent = true; (window as any).omaTrack?.('tool_used', { tool: 'social-media-pricing-calculator' }); }
+  }
+  document.querySelectorAll('input, select').forEach((el) => {
+    if (el.closest('form.lead-form')) return;
+    el.addEventListener('input', () => { used = true; calc(); });
+    el.addEventListener('change', () => { used = true; calc(); });
+  });
+  calc();
+</script>

@@ -194,9 +194,9 @@ export const PAGES: PageMeta[] = [
   // ── Free tools ────────────────────────────────────────────────────────────
   {
     path: '/tools/',
-    title: 'Free Marketing Tools: Ad Copy Generator and Social Plan',
+    title: 'Free Marketing Tools: Ad Copy, Budgets and Social Plans',
     description:
-      '2 free marketing tools for small businesses: a Google Ads copy generator with live character counts and a 1-page social media plan with a 4-week calendar.',
+      '4 free marketing tools for small businesses: a Google Ads copy generator, a PPC ad spend calculator, a social media pricing calculator and a plan template.',
     crumb: 'Free tools',
     section: 'tools',
     target: 'free marketing tools for small business',
@@ -222,6 +222,29 @@ export const PAGES: PageMeta[] = [
     section: 'tools',
     target: 'social media marketing plan template (720)',
     updated: D,
+    money: true,
+  },
+
+  {
+    path: '/tools/ppc-ad-spend-calculator/',
+    title: 'PPC Ad Spend Calculator: Google Ads Budget in 3 Inputs',
+    description:
+      'Work out your monthly PPC ad spend from 3 inputs: leads wanted, cost per click and conversion rate, with LocaliQ 2026 industry presets. Free, no sign-up.',
+    crumb: 'PPC ad spend calculator',
+    section: 'tools',
+    target: 'ppc ad spend (260) / google ads budget calculator',
+    updated: '2026-12-02',
+    money: true,
+  },
+  {
+    path: '/tools/social-media-pricing-calculator/',
+    title: 'Social Media Pricing Calculator: Estimate Your Monthly Cost',
+    description:
+      'Estimate social media marketing cost from platforms, posts per week, video, ads and reporting: agency, freelancer and in-house ranges. Ours: from $499/month.',
+    crumb: 'Social media pricing calculator',
+    section: 'tools',
+    target: 'social media pricing calculator / social media marketing pricing',
+    updated: '2026-12-02',
     money: true,
   },
 
