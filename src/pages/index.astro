@@ -5,6 +5,7 @@ import Faq from '../components/Faq.astro';
 import { PHONE } from '../config/site';
 import { OWNER, hasCaseStudies } from '../config/owner';
 import { organization } from '../lib/schema';
+import { PAGES } from '../data/pages';
 
 const services = [
   { name: 'Google Ads management', href: '/google-ads-management/', price: 'From $499/mo', text: 'Search ads that show when people in your area look for what you sell. We set up tracking so you can see which ads bring calls and forms.' },
@@ -133,14 +134,12 @@ const faqs = [
     <h2 id="tools-h" class="text-3xl font-extrabold tracking-tight">Free tools for online business promotion</h2>
     <p class="mt-2 max-w-2xl text-ink-soft">Do it yourself first. These run in your browser, with no sign-up.</p>
     <div class="mt-8 grid gap-5 md:grid-cols-2">
-      <a href="/tools/google-ads-copy-generator/" class="card block no-underline hover:border-ink">
-        <h3 class="text-xl font-bold">Google Ads copy generator</h3>
-        <p class="mt-2 text-ink-soft">5 headlines and 3 descriptions within Google's character limits, with live counters and an ad preview.</p>
-      </a>
-      <a href="/tools/social-media-marketing-plan/" class="card block no-underline hover:border-ink">
-        <h3 class="text-xl font-bold">Social media marketing plan template</h3>
-        <p class="mt-2 text-ink-soft">Answer 8 questions and print a one-page plan with a 4-week posting calendar.</p>
-      </a>
+      {PAGES.filter((p) => p.section === 'tools' && p.path !== '/tools/').map((t) => (
+        <a href={t.path} class="card block no-underline hover:border-ink">
+          <h3 class="text-xl font-bold">{t.crumb.charAt(0).toUpperCase() + t.crumb.slice(1)}</h3>
+          <p class="mt-2 text-ink-soft">{t.description}</p>
+        </a>
+      ))}
     </div>
     <p class="mt-6"><a href="/guides/" class="font-semibold text-maple">Read our marketing guides →</a></p>
   </section>

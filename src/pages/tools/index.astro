@@ -1,15 +1,13 @@
 ---
 import Article from '../../layouts/Article.astro';
-const tools = [
-  { href: '/tools/google-ads-copy-generator/', name: 'Google Ads copy generator', text: 'Draft 5 headlines (30 characters) and 3 descriptions (90 characters) for a responsive search ad, with live counters and a search-ad preview.', for: 'Anyone writing or rewriting Google Ads' },
-  { href: '/tools/social-media-marketing-plan/', name: 'Social media marketing plan template', text: 'Answer 8 questions and get a printable one-page plan with goals, platforms, content pillars, KPIs and a 4-week posting calendar.', for: 'Small businesses planning their social media' },
-];
+import { PAGES } from '../../data/pages';
+const tools = PAGES.filter((p) => p.section === 'tools' && p.path !== '/tools/').map((p) => ({ href: p.path, name: p.crumb.charAt(0).toUpperCase() + p.crumb.slice(1), text: p.description }));
 ---
 <Article
   path="/tools/"
   h1="Free Marketing Tools for Small Businesses"
   kicker="Free · no sign-up"
-  lead="Two free tools that run in your browser: a <strong>Google Ads copy generator</strong> with live character counts and an ad preview, and a <strong>social media marketing plan template</strong> that prints a one-page plan and 4-week calendar. Nothing you type is sent to us."
+  lead="Four free tools that run in your browser: a <strong>Google Ads copy generator</strong>, a <strong>PPC ad spend calculator</strong>, a <strong>social media pricing calculator</strong> and a <strong>social media marketing plan template</strong>. Nothing you type is sent to us."
   formName="Free tools hub"
   formHeading="Want us to do it? From $499/mo"
   formIntro="Send your website and what you sell for a free audit and a fixed monthly quote."
@@ -20,7 +18,6 @@ const tools = [
       <a href={t.href} class="card block no-underline hover:border-ink">
         <h2 class="text-2xl font-extrabold text-ink">{t.name}</h2>
         <p class="mt-2 text-ink-soft">{t.text}</p>
-        <p class="mt-3 text-sm"><strong class="text-ink">Best for:</strong> {t.for}</p>
         <p class="mt-4 font-semibold text-maple">Open the tool →</p>
       </a>
     ))}

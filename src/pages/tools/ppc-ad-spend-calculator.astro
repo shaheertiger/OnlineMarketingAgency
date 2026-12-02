@@ -1,0 +1,124 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { webApplication } from '../../lib/schema';
+import { pageByPath } from '../../data/pages';
+import { OWNER } from '../../config/owner';
+
+const path = '/tools/ppc-ad-spend-calculator/';
+const meta = pageByPath(path);
+// LocaliQ 2026 benchmarks (US$). Conversion rate per industry is implied: CPC ÷ cost per lead.
+const industries = [
+  ['All industries (average)', 5.42, 8.18],
+  ['Attorneys & legal', 9.87, +(9.87 / 131.63 * 100).toFixed(1)],
+  ['Home & home improvement', 8.33, +(8.33 / 90.92 * 100).toFixed(1)],
+  ['Dentists', 8.0, +(8.0 / 72.97 * 100).toFixed(1)],
+  ['Health & fitness', 6.17, +(6.17 / 67.36 * 100).toFixed(1)],
+  ['Business services', 5.87, +(5.87 / 93.69 * 100).toFixed(1)],
+  ['Physicians & surgeons', 4.76, +(4.76 / 40.04 * 100).toFixed(1)],
+  ['Finance & insurance', 3.39, +(3.39 / 74.44 * 100).toFixed(1)],
+  ['Real estate', 3.22, +(3.22 / 102.51 * 100).toFixed(1)],
+  ['Restaurants & food', 2.05, +(2.05 / 30.57 * 100).toFixed(1)],
+] as const;
+const adSpendNote =
+  OWNER.adSpend === 'included' ? 'Our plan includes the ad spend set out in your quote.'
+  : OWNER.adSpend === 'separate' ? 'Ad spend is paid separately to Google.'
+  : 'Your written quote states how ad spend is handled.';
+const faqs = [
+  { q: 'How do you calculate PPC ad spend?', a: 'Monthly ad spend = leads you want ÷ conversion rate × cost per click. For 20 leads at a 5% conversion rate and a $3 CPC: 20 ÷ 0.05 = 400 clicks × $3 = $1,200.' },
+  { q: 'What is a good conversion rate for Google Ads?', a: 'LocaliQ’s 2026 benchmarks report an average of 8.18% across industries. Your rate depends mostly on your landing page, your offer and whether calls are tracked.' },
+  { q: 'Where do the industry presets come from?', a: 'Average cost per click and cost per lead from LocaliQ’s 2026 search advertising benchmarks (US$). The conversion rate for each industry is our arithmetic: CPC ÷ cost per lead.' },
+  { q: 'Does the $499 include ad spend?', a: `$499/month (CAD) is where our Google Ads management starts. ${adSpendNote}` },
+  { q: 'Is a smaller budget worth it?', a: 'Yes, if you target tightly (a small area, high-intent keywords) and track leads. Very small budgets give fewer results to learn from, so improvements take longer.' },
+];
+---
+<Article
+  path={path}
+  h1="PPC Ad Spend Calculator: How Much Should You Spend on Google Ads?"
+  kicker="Free tool · runs in your browser"
+  lead="Enter the leads you want, your cost per click and your conversion rate, and this calculator shows your <strong>monthly PPC ad spend</strong> (leads ÷ conversion rate × CPC) plus our <strong>$499/month management fee</strong>; industry presets come from LocaliQ's 2026 benchmarks."
+  faqs={faqs}
+  formName="PPC ad spend calculator"
+  formHeading="Want us to run your Google Ads?"
+  formIntro="From $499/month (CAD). Send your website for a free audit and a fixed monthly quote."
+  schema={[webApplication({ name: 'PPC Ad Spend Calculator', path, description: meta.description, category: 'FinanceApplication' })]}
+  wide
+>
+  <noscript><p class="note">This calculator needs JavaScript. The formula: ad spend = leads ÷ conversion rate × cost per click.</p></noscript>
+  <div class="not-prose grid gap-8 lg:grid-cols-2">
+    <div class="card grid gap-4 self-start">
+      <h2 class="!m-0 text-xl font-extrabold text-ink">Your numbers</h2>
+      <div class="field"><label for="c-ind">Industry preset (LocaliQ 2026, US$)</label>
+        <select id="c-ind">{industries.map(([n, cpc, cr]) => <option value={`${cpc}|${cr}`}>{n}: CPC ${cpc.toFixed(2)}, conv. {cr}%</option>)}</select>
+      </div>
+      <div class="field"><label for="c-leads">Leads you want per month</label><input id="c-leads" type="number" min="1" value="20" /></div>
+      <div class="field"><label for="c-cpc">Cost per click ($)</label><input id="c-cpc" type="number" min="0.1" step="0.01" value="5.42" /></div>
+      <div class="field"><label for="c-cr">Conversion rate (%)</label><input id="c-cr" type="number" min="0.1" max="100" step="0.1" value="8.18" /></div>
+      <div class="field"><label for="c-val">Value of one lead to you ($, optional)</label><input id="c-val" type="number" min="0" step="1" value="" placeholder="e.g. 150" /></div>
+    </div>
+    <div class="card self-start" aria-live="polite">
+      <h2 class="!m-0 text-xl font-extrabold text-ink">Your estimate</h2>
+      <dl class="mt-4 grid grid-cols-[1fr_auto] gap-y-3 text-lg">
+        <dt>Clicks needed</dt><dd id="o-clicks" class="text-right font-bold"></dd>
+        <dt>Monthly ad spend</dt><dd id="o-spend" class="text-right font-bold"></dd>
+        <dt>Cost per lead</dt><dd id="o-cpl" class="text-right font-bold"></dd>
+        <dt>Our management (ours, CAD)</dt><dd class="text-right font-bold">from $499</dd>
+        <dt class="border-t border-line pt-3 font-bold">Ad spend + management</dt><dd id="o-total" class="border-t border-line pt-3 text-right text-2xl font-extrabold text-maple"></dd>
+      </dl>
+      <p id="o-roi" class="mt-4 rounded-lg bg-sand p-3 text-sm empty:hidden"></p>
+      <p class="mt-4 text-xs text-ink-soft">Estimate only. Presets are US averages; Canadian CPCs vary by city and industry. {adSpendNote}</p>
+    </div>
+  </div>
+
+  <CtaBand title="Want us to do it?" text="From $499/mo, free audit →" />
+
+  <h2 id="formula">The PPC ad spend formula</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Step</th><th>Formula</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Clicks needed</td><td>Leads ÷ conversion rate</td><td>20 ÷ 8.18% = 245 clicks</td></tr>
+        <tr><td>Ad spend</td><td>Clicks × CPC</td><td>245 × $5.42 = $1,328</td></tr>
+        <tr><td>Cost per lead</td><td>Ad spend ÷ leads</td><td>$1,328 ÷ 20 = $66</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Benchmarks: <Cite id="localiq-bench" />. Market management fees (typically 10–20% of ad spend) are in our <a href="/google-ads-management-cost-canada/">Google Ads management cost guide</a>.</p>
+
+  <h2 id="lower">5 ways to lower your cost per lead</h2>
+  <ol>
+    <li><strong>Track calls and forms</strong> so you optimise for leads, not clicks.</li>
+    <li><strong>Add negative keywords</strong> to stop paying for irrelevant searches.</li>
+    <li><strong>Tighten location targeting</strong> to areas you actually serve.</li>
+    <li><strong>Send ads to a matching landing page</strong>, not your home page.</li>
+    <li><strong>Test ad copy:</strong> try our <a href="/tools/google-ads-copy-generator/">Google Ads copy generator</a>.</li>
+  </ol>
+  <p>More: <a href="/google-ads-management/">Google Ads management</a>.</p>
+</Article>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const num = (id: string) => parseFloat($(id).value);
+  const money = (n: number) => '$' + Math.round(n).toLocaleString('en-CA');
+  let used = false, sent = false;
+  function calc() {
+    const leads = num('c-leads'), cpc = num('c-cpc'), cr = num('c-cr') / 100, val = num('c-val');
+    if (!(leads > 0 && cpc > 0 && cr > 0)) return;
+    const clicks = Math.ceil(leads / cr), spend = clicks * cpc;
+    $('o-clicks').textContent = clicks.toLocaleString('en-CA');
+    $('o-spend').textContent = money(spend);
+    $('o-cpl').textContent = money(spend / leads);
+    $('o-total').textContent = money(spend + 499);
+    $('o-roi').textContent = val > 0
+      ? `At ${money(val)} per lead, ${leads} leads are worth ${money(val * leads)} a month, against ${money(spend + 499)} in spend and management.`
+      : '';
+    if (used && !sent) { sent = true; (window as any).omaTrack?.('tool_used', { tool: 'ppc-ad-spend-calculator' }); }
+  }
+  $('c-ind').addEventListener('change', () => {
+    const [cpc, cr] = $('c-ind').value.split('|');
+    $('c-cpc').value = cpc; $('c-cr').value = cr; used = true; calc();
+  });
+  ['c-leads', 'c-cpc', 'c-cr', 'c-val'].forEach((id) => $(id).addEventListener('input', () => { used = true; calc(); }));
+  calc();
+</script>

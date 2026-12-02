@@ -35,7 +35,7 @@
   .prose p { @apply my-4; }
   .prose ul { @apply my-4 list-disc space-y-2 pl-6; }
   .prose ol { @apply my-4 list-decimal space-y-2 pl-6; }
-  .prose a { @apply font-medium text-maple underline; }
+  .prose a:not([class*="btn"]):not(.not-prose a) { @apply font-medium text-maple underline; }
   .prose strong { @apply text-ink; }
   .prose .note { @apply my-6 rounded-lg border-l-4 border-pine bg-white p-4 text-base; }
 
