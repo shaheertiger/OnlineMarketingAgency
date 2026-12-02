@@ -7,12 +7,18 @@ import { OWNER, hasCaseStudies } from '../config/owner';
 import { organization } from '../lib/schema';
 import { PAGES } from '../data/pages';
 
+const steps = [
+  { h: 'Free audit', p: 'You send your website and what you sell. We review your site, your Google presence, your ads and your social accounts, and write up what we find.' },
+  { h: 'Plan and fixed price', p: "You get a plan and one fixed monthly price, starting at $499/month. You see what's included before you agree to anything." },
+  { h: 'We run it, you get a monthly report', p: 'We do the work each month and send a plain-English report: what we did, what it cost, and the calls and forms it brought in.' },
+];
+
 const services = [
-  { name: 'Google Ads management', href: '/google-ads-management/', price: 'From $499/mo', text: 'Search ads that show when people in your area look for what you sell. We set up tracking so you can see which ads bring calls and forms.' },
-  { name: 'Social media marketing', href: '/social-media-management/', price: 'From $499/mo', text: 'A monthly plan, posts written and scheduled for you, and a short report on what is working.' },
-  { name: 'SEO services', href: '/seo-services/', price: 'From $499/mo', text: 'Technical fixes, pages that answer the searches your customers make, and a Google Business Profile that is complete.' },
-  { name: 'Facebook ads management', href: '/facebook-ads-management/', price: 'From $499/mo', text: 'Facebook and Instagram ads aimed at the people most likely to buy, with lead forms or calls tracked.' },
-  { name: 'Website design', href: '/website-design/', price: OWNER.websitePrice?.label ?? 'Fixed quote', text: 'A fast, mobile-first website that makes it easy to call you or ask for a quote.' },
+  { name: 'Google Ads management', href: '/google-ads-management/', price: 'From $499/mo', amount: '$499/mo', text: 'Search ads that show when people in your area look for what you sell. We set up tracking so you can see which ads bring calls and forms.' },
+  { name: 'Social media marketing', href: '/social-media-management/', price: 'From $499/mo', amount: '$499/mo', text: 'A monthly plan, posts written and scheduled for you, and a short report on what is working.' },
+  { name: 'SEO services', href: '/seo-services/', price: 'From $499/mo', amount: '$499/mo', text: 'Technical fixes, pages that answer the searches your customers make, and a Google Business Profile that is complete.' },
+  { name: 'Facebook ads management', href: '/facebook-ads-management/', price: 'From $499/mo', amount: '$499/mo', text: 'Facebook and Instagram ads aimed at the people most likely to buy, with lead forms or calls tracked.' },
+  { name: 'Website design', href: '/website-design/', price: OWNER.websitePrice?.label ?? 'Fixed quote', amount: OWNER.websitePrice ? '$' + OWNER.websitePrice.from.toLocaleString('en-CA') : 'Quote', text: 'A fast, mobile-first website that makes it easy to call you or ask for a quote.' },
 ];
 
 const faqs = [
@@ -47,76 +53,75 @@ const faqs = [
 ];
 ---
 <Base path="/" schema={[organization()]} hideCrumbs>
-  <section class="border-b border-line bg-gradient-to-b from-white to-paper">
-    <div class="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+  <section class="border-b border-line">
+    <div class="wrap grid gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
       <div>
-        <p class="kicker">Canada-wide · plans from $499/month</p>
-        <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Online Marketing for Canadian Small Businesses: From $499 a Month</h1>
-        <p class="mt-5 text-lg leading-relaxed text-ink-soft sm:text-xl">
-          We run Google Ads, social media, SEO and Facebook ads, and build websites, for small and medium businesses across Canada, with monthly plans from $499 a month: start with a <a href="/free-audit/" class="font-semibold text-maple">free marketing audit</a> or call <a href={PHONE.href} class="font-semibold text-ink" data-track="phone">{PHONE.display}</a>.
+        <p class="kicker">Serving small businesses across Canada</p>
+        <h1 class="mt-3 text-[2.5rem] leading-[1.03] text-ink sm:text-6xl">Online marketing for Canadian small businesses, from $499 a month</h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
+          We run Google Ads, social media, SEO and Facebook ads, and build websites, for small and medium businesses across Canada. Start with a <a href="/free-audit/" class="font-semibold text-ink underline decoration-maple decoration-2 underline-offset-4">free marketing audit</a> or call <a href={PHONE.href} class="whitespace-nowrap font-semibold text-ink no-underline" data-track="phone">{PHONE.display}</a>.
         </p>
-        <div class="mt-7 flex flex-wrap gap-3">
+        <div class="mt-8 flex flex-wrap gap-3">
           <a href="#audit-form" class="btn-primary text-lg">Get a free audit</a>
-          <a href="/pricing/" class="btn-ghost text-lg">See pricing</a>
+          <a href={PHONE.href} class="btn-ghost text-lg" data-track="phone">Call {PHONE.display}</a>
         </div>
       </div>
-      <div class="card">
-        <p class="font-bold">The free marketing audit</p>
-        <p class="mt-2 text-ink-soft">Send your website and what you sell. You get a <strong class="text-ink">written review</strong> and a <strong class="text-ink">fixed monthly quote</strong>.</p>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li>✓ No obligation and no sales script</li>
-          <li>✓ Prices in Canadian dollars</li>
-          <li>✓ Google Ads, social, SEO, Facebook ads, websites</li>
+
+      <div class="rounded-lg border-2 border-ink bg-white p-5 shadow-[6px_6px_0_0_var(--color-ink)] sm:p-8 sm:shadow-[10px_10px_0_0_var(--color-ink)]">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b-2 border-ink pb-3">
+          <h2 class="text-2xl font-extrabold">Starting prices</h2>
+          <p class="text-sm font-semibold text-ink-soft">In Canadian dollars</p>
+        </div>
+        <ul class="price-list mt-5 space-y-4 sm:text-lg">
+          {services.map((s) => (
+            <li>
+              <a href={s.href} class="font-semibold text-ink no-underline hover:text-maple">{s.name}</a>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="amt">{s.amount}</span>
+            </li>
+          ))}
         </ul>
+        <p class="mt-6 text-sm text-ink-soft">Your exact scope goes in one fixed monthly quote after the free audit. <a href="/pricing/" class="font-semibold text-ink">Compare all prices</a></p>
       </div>
     </div>
   </section>
 
-  <section class="wrap py-16" aria-labelledby="services-h">
-    <h2 id="services-h" class="text-3xl font-extrabold tracking-tight">Online marketing services, priced up front</h2>
-    <p class="mt-2 max-w-2xl text-ink-soft">Pick one service or combine them. Each monthly service starts at $499/month (CAD).</p>
-    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {services.map((s) => (
-        <a href={s.href} class="card group block no-underline transition hover:border-ink">
-          <p class="text-sm font-bold text-maple">{s.price}</p>
-          <h3 class="mt-1 text-xl font-bold group-hover:underline">{s.name}</h3>
-          <p class="mt-2 text-ink-soft">{s.text}</p>
-        </a>
-      ))}
-      <a href="/pricing/" class="card group block bg-sand no-underline hover:border-ink">
-        <p class="text-sm font-bold text-maple">Compare</p>
-        <h3 class="mt-1 text-xl font-bold group-hover:underline">All prices in one table</h3>
-        <p class="mt-2 text-ink-soft">What each plan starts at, what changes the price, and how quotes work.</p>
-      </a>
+  <section class="wrap py-16 md:py-20" aria-labelledby="services-h">
+    <div class="max-w-2xl">
+      <h2 id="services-h" class="text-3xl font-extrabold sm:text-4xl">What each service does</h2>
+      <p class="mt-3 text-ink-soft">Pick one service or combine them. Each monthly service starts at $499/month (CAD).</p>
     </div>
+    <ul class="mt-10 border-t-2 border-ink">
+      {services.map((s) => (
+        <li class="border-b border-line">
+          <a href={s.href} class="group grid gap-2 py-6 no-underline md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_8rem] md:items-baseline md:gap-8">
+            <h3 class="text-xl font-extrabold text-ink group-hover:text-maple sm:text-2xl">{s.name}</h3>
+            <p class="text-ink-soft">{s.text}</p>
+            <span class="text-sm font-bold text-maple md:text-right">{s.price}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section class="bg-white py-16" aria-labelledby="how-h">
+  <section class="bg-sand py-16 md:py-20" aria-labelledby="how-h">
     <div class="wrap">
-      <h2 id="how-h" class="text-3xl font-extrabold tracking-tight">How it works: 3 steps</h2>
-      <ol class="mt-8 grid gap-6 md:grid-cols-3">
-        <li class="card">
-          <p class="text-4xl font-extrabold text-maple">1</p>
-          <h3 class="mt-2 text-xl font-bold">Free audit</h3>
-          <p class="mt-2 text-ink-soft">You send your website and what you sell. We review your site, your Google presence, your ads and your social accounts, and write up what we find.</p>
-        </li>
-        <li class="card">
-          <p class="text-4xl font-extrabold text-maple">2</p>
-          <h3 class="mt-2 text-xl font-bold">Plan and fixed price</h3>
-          <p class="mt-2 text-ink-soft">You get a plan and one fixed monthly price, starting at $499/month. You see what's included before you agree to anything.</p>
-        </li>
-        <li class="card">
-          <p class="text-4xl font-extrabold text-maple">3</p>
-          <h3 class="mt-2 text-xl font-bold">We run it, you get a monthly report</h3>
-          <p class="mt-2 text-ink-soft">We do the work each month and send a plain-English report: what we did, what it cost, and the calls and forms it brought in.</p>
-        </li>
+      <h2 id="how-h" class="text-3xl font-extrabold sm:text-4xl">How it works</h2>
+      <ol class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+        {steps.map((st, i) => (
+          <li class="border-t-4 border-ink pt-5">
+            <span class="display block text-5xl font-extrabold leading-none text-maple">{i + 1}</span>
+            <h3 class="mt-4 text-xl font-extrabold">{st.h}</h3>
+            <p class="mt-2 text-ink-soft">{st.p}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
 
   {hasCaseStudies() && (
     <section class="wrap py-16" aria-labelledby="cases-h">
-      <h2 id="cases-h" class="text-3xl font-extrabold tracking-tight">Case studies</h2>
+      <h2 id="cases-h" class="text-3xl font-extrabold sm:text-4xl">Case studies</h2>
       <div class="mt-8 grid gap-5 md:grid-cols-3">
         {OWNER.caseStudies.slice(0, 3).map((c) => (
           <a href={`/case-studies/${c.slug}/`} class="card block no-underline hover:border-ink">
@@ -126,22 +131,28 @@ const faqs = [
           </a>
         ))}
       </div>
-      <p class="mt-6"><a href="/case-studies/" class="font-semibold text-maple">All case studies →</a></p>
+      <p class="mt-6"><a href="/case-studies/" class="font-semibold text-maple">All case studies</a></p>
     </section>
   )}
 
-  <section class="wrap py-16" aria-labelledby="tools-h">
-    <h2 id="tools-h" class="text-3xl font-extrabold tracking-tight">Free tools for online business promotion</h2>
-    <p class="mt-2 max-w-2xl text-ink-soft">Do it yourself first. These run in your browser, with no sign-up.</p>
-    <div class="mt-8 grid gap-5 md:grid-cols-2">
-      {PAGES.filter((p) => p.section === 'tools' && p.path !== '/tools/').map((t) => (
-        <a href={t.path} class="card block no-underline hover:border-ink">
-          <h3 class="text-xl font-bold">{t.crumb.charAt(0).toUpperCase() + t.crumb.slice(1)}</h3>
-          <p class="mt-2 text-ink-soft">{t.description}</p>
-        </a>
-      ))}
+  <section class="wrap py-16 md:py-20" aria-labelledby="tools-h">
+    <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <h2 id="tools-h" class="text-3xl font-extrabold sm:text-4xl">Free tools for online business promotion</h2>
+        <p class="mt-3 text-ink-soft">Do it yourself first. These run in your browser, with no sign-up.</p>
+        <p class="mt-5"><a href="/guides/" class="font-semibold text-ink underline decoration-maple decoration-2 underline-offset-4">Read our marketing guides</a></p>
+      </div>
+      <ul class="grid gap-x-8 border-t-2 border-ink sm:grid-cols-2">
+        {PAGES.filter((p) => p.section === 'tools' && p.path !== '/tools/').map((t) => (
+          <li class="border-b border-line">
+            <a href={t.path} class="group block py-5 no-underline">
+              <h3 class="text-lg font-extrabold text-ink group-hover:text-maple">{t.crumb.charAt(0).toUpperCase() + t.crumb.slice(1)}</h3>
+              <p class="mt-1 text-[0.95rem] text-ink-soft">{t.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-    <p class="mt-6"><a href="/guides/" class="font-semibold text-maple">Read our marketing guides →</a></p>
   </section>
 
   <Faq faqs={faqs} heading="Online marketing company FAQ" />

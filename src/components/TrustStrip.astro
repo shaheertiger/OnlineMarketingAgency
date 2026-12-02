@@ -3,17 +3,17 @@ import { OWNER, hasCaseStudies } from '../config/owner';
 import { PRICE } from '../config/site';
 const person = OWNER.people[0];
 ---
-<div class="mt-6 rounded-xl border border-line bg-white p-4 text-sm">
+<div class="mt-8 border-t border-white/20 pt-5 text-sm">
   {person && (
     <div class="mb-3 flex items-center gap-3">
       {person.photo && <img src={person.photo} alt={person.name} width="48" height="48" class="h-12 w-12 rounded-full object-cover" loading="lazy" />}
       <p><strong>{person.name}</strong>, {person.role}{person.linkedin && <> · <a href={person.linkedin} rel="noopener">LinkedIn</a></>}</p>
     </div>
   )}
-  <ul class="space-y-1 text-ink-soft">
-    <li>✓ Plans from {PRICE.label} (CAD), fixed monthly quote</li>
-    <li>✓ Serving small businesses across Canada</li>
-    {OWNER.minimumTerm && <li>✓ {OWNER.minimumTerm}</li>}
-    {hasCaseStudies() && <li>✓ <a href="/case-studies/">Read our case studies</a></li>}
+  <ul class="space-y-2 text-white/80">
+    <li class="flex gap-2"><span aria-hidden="true" class="text-maple">✓</span> Plans from {PRICE.label} (CAD), fixed monthly quote</li>
+    <li class="flex gap-2"><span aria-hidden="true" class="text-maple">✓</span> Serving small businesses across Canada</li>
+    {OWNER.minimumTerm && <li class="flex gap-2"><span aria-hidden="true" class="text-maple">✓</span> {OWNER.minimumTerm}</li>}
+    {hasCaseStudies() && <li class="flex gap-2"><span aria-hidden="true" class="text-maple">✓</span> <a href="/case-studies/">Read our case studies</a></li>}
   </ul>
 </div>

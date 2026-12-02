@@ -6,7 +6,7 @@
 //   node scripts/indexnow.mjs --since 2026-12-01
 //   node scripts/indexnow.mjs --all           # every URL in the sitemap
 //   node scripts/indexnow.mjs --dry-run
-const HOST = 'onlinemarketingagency.ca';
+const HOST = 'www.onlinemarketingagency.ca';
 const KEY = '87e5a7420ea343ec86bbd7af3b39ada9';
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);

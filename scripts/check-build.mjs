@@ -9,16 +9,17 @@
 //   - every money page has the lead form; every POST form posts to FORM_ENDPOINT
 //   - every tel: link is tel:+19056269919
 //   - HTML < 150 KB; title ≤ 60 chars; description 140–158 chars with a number
-//   - canonical = https://onlinemarketingagency.ca + path; no inline executable JS (CSP)
+//   - canonical = https://www.onlinemarketingagency.ca + path; no inline executable JS (CSP)
 // It also writes dist/build-report.md: URL | title | H1 | first sentence | target | words.
 
 import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const DIST = 'dist';
-const SITE = 'https://onlinemarketingagency.ca';
+const SITE = 'https://www.onlinemarketingagency.ca';
 const siteTs = readFileSync('src/config/site.ts', 'utf8');
-const FORM_ENDPOINT = siteTs.match(/export const FORM_ENDPOINT = '([^']+)'/)[1];
+const w3 = siteTs.match(/export const WEB3FORMS_KEY: string \| null = '([^']+)'/);
+const FORM_ENDPOINT = w3 ? 'https://api.web3forms.com/submit' : siteTs.match(/export const FORMSUBMIT_URL = '([^']+)'/)[1];
 const TEL = 'tel:+19056269919';
 
 // Registry (parsed from source so this script needs no TS toolchain).

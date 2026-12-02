@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 // Static output: every page is prerendered to plain HTML at build time.
-// Host policy: https://onlinemarketingagency.ca (non-www), trailing slash ALWAYS.
+// Host policy: https://www.onlinemarketingagency.ca (www, matching Vercel), trailing slash ALWAYS.
 export default defineConfig({
-  site: 'https://onlinemarketingagency.ca',
+  site: 'https://www.onlinemarketingagency.ca',
   output: 'static',
   trailingSlash: 'always',
   build: {

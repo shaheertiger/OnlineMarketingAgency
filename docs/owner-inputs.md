@@ -25,9 +25,8 @@ The build fails if any rendered page contains the text `TODO:`, so never type pl
 
 ## One-time setup steps (manual)
 
-1. **Activate formsubmit:** submit one test form on the live site, then click the activation link formsubmit.co emails to shaheertiger1@gmail.com.
-2. **Swap to the random alias:** formsubmit then gives you a random alias. Change the one line in `src/config/site.ts`:
-   `export const FORM_ENDPOINT = 'https://formsubmit.co/<your-alias>';` The build check verifies every form uses it.
-3. **Google Search Console:** add/verify the `https://onlinemarketingagency.ca` property (or the Domain property), submit `https://onlinemarketingagency.ca/sitemap.xml`, and use URL Inspection on `/` → Request indexing.
+1. **Fast form (recommended): get a Web3Forms key.** Go to https://web3forms.com, enter the inbox that should receive leads, and copy the access key they email you. Paste it into `src/config/site.ts`: `export const WEB3FORMS_KEY: string | null = '<your-key>';`. Forms then deliver in under a second. (The key is meant to be public.)
+2. **Until then (formsubmit fallback):** formsubmit.co has sent an activation email to shaheertiger1@gmail.com; click "Activate Form" or no leads arrive. formsubmit is slow (55–66 s per submission when we tested), so the site sends in the background and shows the thank-you page immediately.
+3. **Google Search Console:** add/verify the `https://www.onlinemarketingagency.ca` property (or the Domain property), submit `https://www.onlinemarketingagency.ca/sitemap.xml`, and use URL Inspection on `/` → Request indexing.
 4. **Bing Webmaster Tools:** "Import from Google Search Console", then submit the sitemap.
-5. **Vercel:** make `onlinemarketingagency.ca` the primary domain and add `www.onlinemarketingagency.ca` (it 301s to non-www via `vercel.json`). Enable **Web Analytics** (custom events need a Pro plan).
+5. **Vercel:** keep `www.onlinemarketingagency.ca` as the primary domain with `onlinemarketingagency.ca` redirecting to it (as set up now). In Settings → Git, set the **Production Branch** to `main`. Enable **Web Analytics** (custom events need a Pro plan).

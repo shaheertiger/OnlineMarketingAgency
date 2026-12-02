@@ -17,7 +17,7 @@ npm run build     # astro build + build checks (fails on errors → blocks the V
 | Build checks + page report | `scripts/check-build.mjs` → `build-report.md` |
 | IndexNow | `scripts/indexnow.mjs`, run by `.github/workflows/indexnow.yml` after production deploys |
 | Old-site URLs → 410 Gone | `middleware.js` |
-| Headers, CSP, www → non-www | `vercel.json` |
+| Headers, CSP | `vercel.json` (the apex → www redirect is set in Vercel Domains) |
 | Weekly measurement | `docs/what-works.md` |
 
-Host policy: `https://onlinemarketingagency.ca`, non-www, trailing slash on every page URL.
+Host policy: `https://www.onlinemarketingagency.ca` (www, matching the Vercel domain setup), trailing slash on every page URL.
