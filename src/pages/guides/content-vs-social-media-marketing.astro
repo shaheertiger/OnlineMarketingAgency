@@ -1,0 +1,79 @@
+---
+import Article from '../../layouts/Article.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const faqs = [
+  { q: 'Is content marketing the same as social media marketing?', a: 'No. Content marketing is creating useful material (articles, guides, videos, tools) that attracts and helps customers, wherever it lives. Social media marketing is promoting your business on social platforms. Social is one place content gets shared.' },
+  { q: 'Which is better for SEO?', a: 'Content marketing on your own website, because those pages can rank on Google for years. Social posts rarely rank for the searches your customers make.' },
+  { q: 'Can one piece of content serve both?', a: 'Yes. A how-to guide on your website can become a carousel, a short video and a few tips on social, each linking back to the full guide.' },
+  { q: 'Which should a small business do first?', a: 'If people search for what you sell, start with a few strong service pages and answers to common questions on your site, then share them on social. If your product is visual or impulse-driven, start with social.' },
+  { q: 'How much does each cost?', a: 'See our <a href="/seo-cost-canada/">SEO cost guide</a> and <a href="/social-media-marketing-cost-canada/">social media marketing cost guide</a>. Our plans start at $499/month (CAD).' },
+];
+---
+<Article
+  path="/guides/content-vs-social-media-marketing/"
+  h1="Content Marketing vs Social Media Marketing: Which Do You Need?"
+  kicker="Guide"
+  lead="<strong>Content marketing</strong> creates useful material (pages, guides, videos, tools) that attracts customers over months or years, while <strong>social media marketing</strong> distributes and promotes your business on social platforms day to day; the strongest small-business setup uses content as the asset and social as the delivery."
+  faqs={faqs}
+  formName="Guide: content vs social media marketing"
+  formHeading="Want help with content and social?"
+  formIntro="Send your website and what you sell. Free audit, then a fixed monthly quote from $499/month (CAD)."
+  isArticle
+>
+  <h2 id="table">1. Side-by-side comparison</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Content marketing</th><th>Social media marketing</th></tr></thead>
+      <tbody>
+        <tr><td>Goal</td><td>Attract and educate with useful material</td><td>Reach, engage and stay visible</td></tr>
+        <tr><td>Lives on</td><td>Mostly your website (also YouTube, email)</td><td>Social platforms</td></tr>
+        <tr><td>Lifespan</td><td>Months to years (pages can keep ranking)</td><td>Hours to days per post</td></tr>
+        <tr><td>Main traffic source</td><td>Google search</td><td>Feeds, followers, shares</td></tr>
+        <tr><td>Who owns the audience</td><td>You (your site, your email list)</td><td>The platform</td></tr>
+        <tr><td>Main metrics</td><td>Rankings, organic traffic, leads from pages</td><td>Reach, engagement, clicks, messages</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="content">2. Content marketing examples for small businesses</h2>
+  <ul>
+    <li>A price guide: “How much does a new furnace cost?”</li>
+    <li>A checklist: “What to bring to your first appointment.”</li>
+    <li>A comparison: “Laminate vs vinyl flooring for basements.”</li>
+    <li>A free tool or template, like our <a href="/tools/social-media-marketing-plan/">social media plan template</a>.</li>
+    <li>Answers to the 10 questions customers ask most.</li>
+  </ul>
+
+  <h2 id="social">3. Social media marketing examples</h2>
+  <ul>
+    <li>A weekly behind-the-scenes video.</li>
+    <li>A before-and-after carousel.</li>
+    <li>A poll in stories.</li>
+    <li>A boosted post with a limited offer.</li>
+  </ul>
+  <p>More: <a href="/guides/social-media-marketing-ideas/">36 social media marketing ideas</a>.</p>
+
+  <h2 id="together">4. How to use them together</h2>
+  <ol>
+    <li><strong>Create one useful piece</strong> on your website (a guide, price page or tool).</li>
+    <li><strong>Cut it into social posts:</strong> a carousel of the key steps, a 30-second video, a quote graphic.</li>
+    <li><strong>Link back</strong> to the full piece from each post.</li>
+    <li><strong>Measure</strong> visits and leads from those links, not just likes.</li>
+  </ol>
+
+  <h2 id="choose">5. Which to start with</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Situation</th><th>Start with</th></tr></thead>
+      <tbody>
+        <tr><td>Customers search before buying</td><td>Content (service pages, answers, price guides) + <a href="/seo-services/">SEO</a></td></tr>
+        <tr><td>Visual or impulse products</td><td><a href="/social-media-management/">Social media marketing</a></td></tr>
+        <tr><td>Long, considered purchases</td><td>Content first, then share it on social and by email</td></tr>
+        <tr><td>Very little time</td><td>A few strong pages on your site + one social platform</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <CtaBand title="Want us to do it?" text="Content, SEO and social plans from $499/month (CAD). Free audit first." />
+  <p>Related: <a href="/guides/digital-vs-social-media-marketing/">digital marketing vs social media marketing</a>.</p>
+</Article>

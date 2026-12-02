@@ -1,0 +1,70 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const faqs = [
+  { q: 'What are local PPC ads?', a: 'Pay-per-click ads (usually Google Ads) shown only to people in or searching for your service area, so a local business pays only for clicks from people it can actually serve.' },
+  { q: 'What is the smallest radius Google Ads allows?', a: 'Google Ads Help says radius targeting requires at least 1 km around a location.' },
+  { q: 'Presence or interest: which location option should I use?', a: 'For most local service businesses, “Presence” (people in or regularly in your area). The default “Presence or interest” can also show ads to people elsewhere who are interested in your area.' },
+  { q: 'How much should a local business spend on PPC?', a: 'Work backwards from your cost per lead and how many leads you need. Our free <a href="/tools/ppc-ad-spend-calculator/">PPC ad spend calculator</a> does the maths with industry benchmarks.' },
+  { q: 'Do you manage local Google Ads?', a: 'Yes. Google Ads management starts at $499/month (CAD); ad spend is paid directly to Google.' },
+];
+---
+<Article
+  path="/guides/local-ppc-ads/"
+  h1="Local PPC Ads: How to Set Up Google Ads for a Local Business"
+  kicker="Guide"
+  lead="Local PPC ads work when you <strong>target only the area you serve, bid on searches with local intent, show your phone number and location in the ad, and track calls</strong>; this guide covers the 6 settings that matter most for a local business in Canada."
+  faqs={faqs}
+  formName="Guide: local PPC ads"
+  formHeading="Want your local ads checked?"
+  formIntro="Send your website and service area. Free Google Ads audit, then a fixed monthly quote from $499/month (CAD)."
+  isArticle
+>
+  <h2 id="location">1. Set location targeting to the area you serve</h2>
+  <p>In Google Ads you can target cities, regions, postal-code areas or a radius around your address. Radius targeting needs at least 1 km <Cite id="google-location" />.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Option</th><th>Who sees ads</th><th>Use when</th></tr></thead>
+      <tbody>
+        <tr><td>Presence</td><td>People in or regularly in your locations</td><td>You serve people on site (most trades, clinics, restaurants)</td></tr>
+        <tr><td>Presence or interest (default)</td><td>Also people elsewhere interested in your locations</td><td>Tourism, or people planning a move or visit</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Google says “Presence or interest” can reach people who “have shown an interest in your targeted locations” <Cite id="google-location" />. For a plumber who only works in one region, that means paying for clicks from outside it. Check this setting first.</p>
+
+  <h2 id="keywords">2. Choose keywords with local intent</h2>
+  <ul>
+    <li><strong>Service + area:</strong> “furnace repair [your city]”.</li>
+    <li><strong>“Near me” searches:</strong> location targeting already handles who sees them.</li>
+    <li><strong>Urgent terms:</strong> “emergency”, “24 hour”, “same day” (only if you offer it).</li>
+    <li><strong>Negative keywords:</strong> “jobs”, “salary”, “DIY”, “course”, and areas you don’t serve.</li>
+  </ul>
+
+  <h2 id="assets">3. Add local ad assets</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Asset</th><th>What it adds</th></tr></thead>
+      <tbody>
+        <tr><td>Call asset</td><td>Your phone number, tappable on mobile</td></tr>
+        <tr><td>Location asset</td><td>Address and distance, from a linked Google Business Profile</td></tr>
+        <tr><td>Sitelinks</td><td>Links to services, pricing, booking</td></tr>
+        <tr><td>Callouts</td><td>Short facts: licensed, free estimates, open Saturdays</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Write the ads themselves with our free <a href="/tools/google-ads-copy-generator/">Google Ads copy generator</a>.</p>
+
+  <h2 id="schedule">4. Schedule ads for when you can answer</h2>
+  <p>If most leads are calls, run call-focused ads only when someone can pick up. Out of hours, send people to a form instead.</p>
+
+  <h2 id="tracking">5. Track calls and forms</h2>
+  <p>Local businesses often get most leads by phone. Without call tracking, Google Ads can’t tell which keywords work. See <a href="/guides/track-ppc-conversions/">how to track PPC conversions</a>.</p>
+
+  <h2 id="budget">6. Set a budget from your cost per lead</h2>
+  <p>Benchmark cost per lead varies widely by industry <Cite id="localiq-bench" />. Use the <a href="/tools/ppc-ad-spend-calculator/">PPC ad spend calculator</a> to estimate the monthly budget for the number of leads you want, and see <a href="/google-ads-management-cost-canada/">Google Ads management cost in Canada</a> for management fees.</p>
+  <CtaBand title="Want local ads run for you?" text="Google Ads management from $499/month (CAD). Free audit first." />
+  <p>More on the service: <a href="/google-ads-management/">Google Ads management</a>.</p>
+</Article>

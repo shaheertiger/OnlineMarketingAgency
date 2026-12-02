@@ -1,0 +1,64 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const faqs = [
+  { q: 'What is a PPC conversion?', a: 'An action you count as valuable after someone clicks your ad: a call, a form, a booking or a purchase.' },
+  { q: 'How do I track phone calls from Google Ads?', a: 'Use a call asset to count calls from the ad itself, and website call tracking, which uses Google forwarding numbers that replace your number on your site, to count calls after a click. Set a minimum call length so short calls don’t count.' },
+  { q: 'How do I track form submissions?', a: 'Install the Google tag on your site and create a conversion action that fires on your thank-you page or the form-submit event.' },
+  { q: 'What are enhanced conversions?', a: 'A Google Ads feature that improves measurement accuracy by sending hashed (SHA256) first-party data, such as an email address from a form.' },
+  { q: 'How do I track Facebook ad conversions?', a: 'Install the Meta Pixel on your website; Meta recommends pairing it with the Conversions API. For lead ads, the form lives inside Facebook or Instagram.' },
+  { q: 'Do you set up conversion tracking?', a: 'Yes, as part of Google Ads and Facebook ads management, from $499/month (CAD).' },
+];
+---
+<Article
+  path="/guides/track-ppc-conversions/"
+  h1="How to Track PPC Conversions: Calls, Forms and Sales"
+  kicker="Guide"
+  lead="To track PPC conversions, <strong>install the Google tag, create a conversion action for each lead type (calls, forms, bookings), track calls with a minimum duration, and import offline sales</strong> where you can; here are the 7 steps, including the Meta Pixel for Facebook ads."
+  faqs={faqs}
+  formName="Guide: track PPC conversions"
+  formHeading="Not sure your tracking works?"
+  formIntro="Free audit: we check what your ad accounts count as a conversion. Then a fixed monthly quote from $499/month (CAD)."
+  isArticle
+>
+  <h2 id="list">1. List what counts as a lead</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Lead type</th><th>How to track it</th></tr></thead>
+      <tbody>
+        <tr><td>Call from the ad</td><td>Call asset with call reporting</td></tr>
+        <tr><td>Call from your website</td><td>Website call conversion (Google forwarding number)</td></tr>
+        <tr><td>Form submission</td><td>Google tag + thank-you page or submit event</td></tr>
+        <tr><td>Online booking</td><td>Booking confirmation page or tool integration</td></tr>
+        <tr><td>Sale closed later</td><td>Offline conversion import</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="tag">2. Install the Google tag and create conversion actions</h2>
+  <p>In Google Ads, go to Goals, then Summary, and choose “+ Create conversion action”; Google can scan your site and suggest how to connect. If you don’t have a Google tag yet, you activate one during setup <Cite id="google-conversions" />.</p>
+
+  <h2 id="calls">3. Track phone calls</h2>
+  <p>Google counts calls “that last longer than a minimum duration you set” <Cite id="google-calls" />. For calls after a click, website call tracking uses “dynamically-generated Google forwarding numbers that replace your business number on your site” <Cite id="google-calls" />. Set the minimum length to roughly how long a real enquiry takes, so wrong numbers don’t count.</p>
+
+  <h2 id="enhanced">4. Turn on enhanced conversions</h2>
+  <p>Enhanced conversions “can improve the accuracy of your conversion measurement” by sending first-party data such as an email address, hashed with SHA256 <Cite id="google-enhanced" />. Mention it in your privacy policy.</p>
+
+  <h2 id="offline">5. Import offline sales</h2>
+  <p>Many local leads become sales “at your office or over the phone” <Cite id="google-offline" />. Saving the Google Click ID (GCLID) with each lead and uploading closed sales lets Google Ads learn which clicks became customers. Google is changing the upload method in 2026, so check the current help page before you set it up.</p>
+
+  <h2 id="meta">6. Facebook and Instagram ads: Meta Pixel</h2>
+  <p>The Meta Pixel is “a piece of JavaScript code that you add to your website to track website activity”, and Meta says pairing it with the Conversions API “further improves event coverage and match quality” <Cite id="meta-pixel" />. Lead ads keep the form inside Facebook or Instagram <Cite id="meta-leadads" />, so download or connect those leads quickly.</p>
+
+  <h2 id="check">7. Check it works</h2>
+  <ul>
+    <li>Submit a test form and call from your phone; confirm both appear within a day.</li>
+    <li>Make sure only real leads are “primary” conversions, not page views.</li>
+    <li>Compare the account’s lead count with your inbox and call log once a month.</li>
+  </ul>
+  <p><strong>Following up by email?</strong> Under Canada’s anti-spam law, an enquiry gives implied consent that may be valid for only 6 months <Cite id="casl-consent" />.</p>
+  <CtaBand title="Want tracking set up properly?" text="Google Ads and Facebook ads management from $499/month (CAD). Free audit first." />
+  <p>Related: <a href="/guides/local-ppc-ads/">local PPC ads</a> · <a href="/google-ads-management/">Google Ads management</a> · <a href="/facebook-ads-management/">Facebook ads management</a>.</p>
+</Article>
