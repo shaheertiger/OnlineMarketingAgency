@@ -1,0 +1,9 @@
+---
+// Internal link that renders only when the target page exists in the registry.
+// Lets a page mention a page from a later wave without a broken link.
+import { PAGES } from '../data/pages';
+interface Props { href: string }
+const { href } = Astro.props;
+const live = PAGES.some((p) => p.path === href.split('#')[0]);
+---
+{live ? <a href={href}><slot /></a> : <slot />}

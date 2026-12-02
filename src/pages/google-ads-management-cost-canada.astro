@@ -1,0 +1,139 @@
+---
+import Article from '../layouts/Article.astro';
+import Cite from '../components/Cite.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { OWNER } from '../config/owner';
+import L from '../components/L.astro';
+import { lnk } from '../lib/schema';
+
+const faqs = [
+  {
+    q: 'How much does Google Ads management cost in Canada?',
+    a: 'Published figures put agency management fees at typically 10–20% of ad spend, or around US$1,000–$3,000 a month as a flat fee (WebFX, 2026). Our Google Ads management starts at $499/month (CAD).',
+  },
+  {
+    q: 'How much should I spend on Google Ads as a small business?',
+    a: 'Ad spend = leads you want × cost per click ÷ conversion rate. LocaliQ’s 2026 benchmarks report an average search CPC of US$5.42 and an average conversion rate of 8.18%, so 20 leads at those averages needs about US$1,325 a month. Use our ' + lnk('/tools/ppc-ad-spend-calculator/', 'PPC ad spend calculator') + ' for your numbers.',
+  },
+  {
+    q: 'Is a percentage-of-spend fee or a flat fee better?',
+    a: 'A flat fee is predictable and does not reward the agency for spending more of your money. A percentage scales with the work on large accounts. For most small budgets, a flat fee is simpler.',
+  },
+  {
+    q: 'What is the average cost per lead on Google Ads?',
+    a: 'LocaliQ reports an average cost per lead of US$66.69 across industries in 2026, from US$30.57 for restaurants and food to US$131.63 for attorneys and legal.',
+  },
+  {
+    q: 'Does the management fee include ad spend?',
+    a: OWNER.adSpend === 'included'
+      ? 'In our plan, yes: the ad spend set out in your quote is included.'
+      : OWNER.adSpend === 'separate'
+        ? 'Not in our plan: our fee covers management, and ad spend is paid separately to Google. Most agencies work the same way.'
+        : 'Usually not: most agencies charge a fee and you pay Google for clicks. Our written quote states exactly how ad spend is handled.',
+  },
+  {
+    q: 'Can I run Google Ads myself?',
+    a: 'Yes, many small businesses start that way. The usual costly mistakes are missing conversion tracking, broad keywords without negatives, and sending ads to the home page. Our free <a href="/tools/google-ads-copy-generator/">ad copy generator</a> helps with the ads themselves.',
+  },
+];
+---
+<Article
+  path="/google-ads-management-cost-canada/"
+  h1="How Much Does Google Ads Management Cost in Canada? (10–20% of Ad Spend)"
+  kicker="Cost guide · 2026"
+  lead="Google Ads management typically costs <strong>10–20% of your ad spend</strong>, or around <strong>US$1,000–$3,000 a month</strong> as a flat agency fee (WebFX, 2026), on top of what you pay Google for clicks; our Google Ads management starts at <strong>$499/month (CAD)</strong>."
+  faqs={faqs}
+  formName="Google Ads management cost guide"
+  formHeading="Get a fixed Google Ads quote"
+  isArticle
+>
+  <p class="note"><strong>How to read this page:</strong> market figures come only from the named, dated sources linked here and listed on our <a href="/methodology/">methodology</a> page, shown in <strong>US$</strong> as published. Figures marked <strong>“ours”</strong> are our own prices in Canadian dollars.</p>
+
+  <h2 id="summary">1. The two costs: management fee and ad spend</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Cost</th><th>Who you pay</th><th>Published figure</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Management fee (% model)</td><td>Agency</td><td>Typically 10–20% of ad spend</td><td><Cite id="webfx-ppc" /></td></tr>
+        <tr><td>Management fee (flat)</td><td>Agency</td><td>Around US$1,000–$3,000 / month</td><td><Cite id="webfx-ppc" /></td></tr>
+        <tr><td>Total monthly cost (fee + spend)</td><td>Both</td><td>US$1,000–$10,000 / month</td><td><Cite id="webfx-ppc" /></td></tr>
+        <tr><td>Average PPC project (Clutch-listed agencies)</td><td>Both</td><td>US$7,165 / month</td><td><Cite id="clutch-ppc" /></td></tr>
+        <tr><td><strong>Our management (ours)</strong></td><td>Us</td><td><strong>From CA$499 / month</strong></td><td><a href="/google-ads-management/">Google Ads management</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="by-provider">2. Cost by provider type</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Provider</th><th>Typical cost</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>PPC agency (Clutch-listed)</td><td>US$100–$149 / hour</td><td><Cite id="clutch-ppc" /></td></tr>
+        <tr><td>Agency, flat monthly fee</td><td>US$1,000–$3,000 / month</td><td><Cite id="webfx-ppc" /></td></tr>
+        <tr><td>Agency, % of spend</td><td>10–20% of ad spend</td><td><Cite id="webfx-ppc" /></td></tr>
+        <tr><td>Do it yourself</td><td>Your time + ad spend</td><td>n/a</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="by-tier">3. Fee by ad budget (percentage model)</h2>
+  <div class="tbl">
+    <table>
+      <caption>Our arithmetic using the 10–20% range from WebFX (2026). Flat-fee agencies may charge more or less.</caption>
+      <thead><tr><th>Monthly ad spend</th><th>Fee at 10%</th><th>Fee at 20%</th><th>Total at 10–20%</th></tr></thead>
+      <tbody>
+        <tr><td>$1,000</td><td>$100</td><td>$200</td><td>$1,100 – $1,200</td></tr>
+        <tr><td>$2,500</td><td>$250</td><td>$500</td><td>$2,750 – $3,000</td></tr>
+        <tr><td>$5,000</td><td>$500</td><td>$1,000</td><td>$5,500 – $6,000</td></tr>
+        <tr><td>$10,000</td><td>$1,000</td><td>$2,000</td><td>$11,000 – $12,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Many agencies set a minimum fee, so small budgets often pay more than the percentage suggests.</p>
+
+  <h2 id="ad-spend">4. What ad spend to expect by industry</h2>
+  <div class="tbl">
+    <table>
+      <caption>LocaliQ 2026 search advertising benchmarks, US$ (mostly US advertisers). Your Canadian costs may differ.</caption>
+      <thead><tr><th>Industry</th><th>Average CPC</th><th>Average cost per lead</th></tr></thead>
+      <tbody>
+        <tr><td>All industries</td><td>$5.42</td><td>$66.69</td></tr>
+        <tr><td>Attorneys &amp; legal</td><td>$9.87</td><td>$131.63</td></tr>
+        <tr><td>Home &amp; home improvement</td><td>$8.33</td><td>$90.92</td></tr>
+        <tr><td>Dentists</td><td>$8.00</td><td>$72.97</td></tr>
+        <tr><td>Health &amp; fitness</td><td>$6.17</td><td>$67.36</td></tr>
+        <tr><td>Business services</td><td>$5.87</td><td>$93.69</td></tr>
+        <tr><td>Physicians &amp; surgeons</td><td>$4.76</td><td>$40.04</td></tr>
+        <tr><td>Finance &amp; insurance</td><td>$3.39</td><td>$74.44</td></tr>
+        <tr><td>Real estate</td><td>$3.22</td><td>$102.51</td></tr>
+        <tr><td>Restaurants &amp; food</td><td>$2.05</td><td>$30.57</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Source: <Cite id="localiq-bench" />. Estimate your own budget with the <L href="/tools/ppc-ad-spend-calculator/">PPC ad spend calculator</L>.</p>
+
+  <h2 id="scenarios">5. Realistic scenarios</h2>
+  <div class="tbl">
+    <table>
+      <caption>Illustrative. Ad spend = leads × CPC ÷ conversion rate; fees from the sources above.</caption>
+      <thead><tr><th>Situation</th><th>Inputs</th><th>Monthly cost (market)</th></tr></thead>
+      <tbody>
+        <tr><td>Dentist wanting 20 new-patient leads</td><td>20 × US$72.97 average cost per lead <Cite id="localiq-bench" /></td><td>≈ US$1,460 ad spend + fee (10–20% = US$146–$292)</td></tr>
+        <tr><td>Contractor wanting 15 quote requests</td><td>15 × US$90.92 <Cite id="localiq-bench" /></td><td>≈ US$1,364 ad spend + fee</td></tr>
+        <tr><td>Restaurant wanting 40 bookings</td><td>40 × US$30.57 <Cite id="localiq-bench" /></td><td>≈ US$1,223 ad spend + fee</td></tr>
+        <tr><td>Law firm wanting 10 consultations</td><td>10 × US$131.63 <Cite id="localiq-bench" /></td><td>≈ US$1,316 ad spend + fee</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ours:</strong> management from CA$499/month for any of these; your quote states how ad spend is handled.</p>
+
+  <h2 id="what">6. What the fee should cover</h2>
+  <ul>
+    <li>Conversion tracking for calls, forms and bookings (see our guide to <L href="/guides/track-ppc-conversions/">tracking PPC conversions</L>).</li>
+    <li>Keyword research, negative keywords and campaign structure.</li>
+    <li>Ad writing and testing.</li>
+    <li>Bid, budget and location changes (see <L href="/guides/local-ppc-ads/">local PPC ads</L>).</li>
+    <li>A monthly report with cost per lead.</li>
+  </ul>
+  <CtaBand title="Want a fixed Google Ads price?" text="Free audit of your account or idea, then a fixed monthly quote from $499/month (CAD)." />
+</Article>

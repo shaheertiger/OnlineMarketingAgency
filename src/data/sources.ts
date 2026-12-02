@@ -119,6 +119,7 @@ export const SOURCES: Source[] = [
     figures: [
       'Management fees “typically 10% – 20% of your ad spend”',
       'Agency fees “around $1,000 to $3,000 per month”',
+      'Total monthly cost “$1,000 to $10,000 per month”',
     ],
     caveat: 'WebFX sells PPC management.',
   },
@@ -146,6 +147,7 @@ export const SOURCES: Source[] = [
       '“$501–$1,000 per month is the most popular monthly retainer rate for SEOs, with 20.4% of respondents charging this rate.”',
       '“On average, agencies charge $3,209 per month, while freelancers charge $1,348.”',
       '“Looking at U.S. and Canada data in isolation, 79.1% charge at least $1,001 per month”',
+      '“Local SEO costs $1,557 per month on average.”',
     ],
     caveat: 'The survey predates the 2024 update; some figures on the page conflict with each other.',
   },
@@ -171,7 +173,9 @@ export const SOURCES: Source[] = [
     checked: C,
     figures: [
       '“For a brochure website in Canada, you can expect to pay between $170 for an AI-built site to $5,000 for a bespoke website.”',
-      'Small-to-medium e-commerce “$5,000 - $10,000”',
+      'Small-to-medium e-commerce “$5,000 - $10,000”; large e-commerce “$10,000 - $50,000+”',
+      'Website builders “between $170 and $336 a year”; landing page “$250 to $1,500”',
+      'Maintenance retainer “several hundred dollars to over a thousand dollars per month”',
     ],
     caveat: 'GoDaddy sells website builders.',
   },
@@ -184,7 +188,11 @@ export const SOURCES: Source[] = [
     currency: 'USD',
     scope: 'Projects reviewed on Clutch (global)',
     checked: C,
-    figures: ['“Most web design projects reviewed on Clutch usually cost less than $10,000.”', 'Hourly rate “$100–$149/hour”'],
+    figures: [
+      '“Most web design projects reviewed on Clutch usually cost less than $10,000.”',
+      '“the average cost of web design projects is $38,105.39”',
+      'Hourly rate “$100–$149/hour”; agencies “typically charge $2,000 to $100,000”',
+    ],
   },
   {
     id: 'localiq-bench',
@@ -197,6 +205,7 @@ export const SOURCES: Source[] = [
     checked: C,
     figures: [
       'Average CPC “$5.42”; average CTR “6.64%”; average conversion rate “8.18%”; average cost per lead “$66.69”',
+      'By industry (CPC / cost per lead): Home & home improvement $8.33 / $90.92; Attorneys & legal $9.87 / $131.63; Dentists $8.00 / $72.97; Physicians & surgeons $4.76 / $40.04; Health & fitness $6.17 / $67.36; Restaurants & food $2.05 / $30.57; Business services $5.87 / $93.69; Real estate $3.22 / $102.51; Finance & insurance $3.39 / $74.44',
     ],
   },
   {

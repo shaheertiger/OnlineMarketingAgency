@@ -1,4 +1,5 @@
 ---
+import { PAGES } from '../data/pages';
 import Article from '../layouts/Article.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { OWNER } from '../config/owner';
@@ -95,9 +96,7 @@ const faqs = [
   <h2 id="market">How our prices compare</h2>
   <p>We publish what other providers charge, using only named, dated sources. Read the cost guides:</p>
   <ul>
-    <li><a href="/marketing-agency-cost-canada/">How much does a marketing agency cost in Canada?</a></li>
-    <li><a href="/social-media-marketing-cost-canada/">How much does social media marketing cost in Canada?</a></li>
-    <li><a href="/social-media-marketing-packages/">Social media marketing packages compared</a></li>
+    {PAGES.filter((p) => p.parent === '/pricing/').map((p) => <li><a href={p.path}>{p.title}</a></li>)}
   </ul>
   <p>Every market figure comes from a source listed on our <a href="/methodology/">methodology</a> page.</p>
   <CtaBand title="Get your exact price" text="Free audit, then one fixed monthly quote from $499/month (CAD)." />

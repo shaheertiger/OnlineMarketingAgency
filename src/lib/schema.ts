@@ -167,3 +167,7 @@ export function breadcrumbList(meta: PageMeta) {
 }
 
 export const stripTags = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
+/** String version of <L>: an <a> only when the target page exists. For FAQ answer strings. */
+export const lnk = (href: string, text: string) =>
+  PAGES.some((p) => p.path === href.split('#')[0]) ? `<a href="${href}">${text}</a>` : text;

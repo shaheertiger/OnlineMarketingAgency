@@ -1,0 +1,116 @@
+---
+import Article from '../layouts/Article.astro';
+import Cite from '../components/Cite.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const faqs = [
+  {
+    q: 'How much does SEO cost per month in Canada?',
+    a: 'In Ahrefs’ survey of SEO providers, US$501–$1,000 a month was the most popular retainer, and 79.1% of providers in the US and Canada charge at least US$1,001 a month. Our SEO plans start at $499/month (CAD).',
+  },
+  {
+    q: 'How much does local SEO cost?',
+    a: 'Ahrefs reports that local SEO costs US$1,557 per month on average. For a single-location small business, a smaller scope (Google Business Profile, reviews, a few location-relevant pages) is often enough to start.',
+  },
+  {
+    q: 'Why is SEO so expensive?',
+    a: 'Most of the cost is skilled time: technical fixes, writing pages that answer real searches, and earning links. It compounds slowly, which is why most providers work on monthly retainers.',
+  },
+  {
+    q: 'Is cheap SEO worth it?',
+    a: 'Low-cost SEO is fine if the scope is clear and honest. Avoid anyone who guarantees #1 rankings, sells bulk links, or will not tell you exactly what they will do each month.',
+  },
+  {
+    q: 'How long before SEO pays off?',
+    a: 'Technical and Google Business Profile fixes can show up within weeks; new pages usually take months to rank. Budget for at least six months before judging results.',
+  },
+  {
+    q: 'Freelancer or agency for SEO?',
+    a: 'Ahrefs found freelancers average US$1,348 a month and agencies US$3,209. A freelancer can suit one site with a clear scope; an agency adds more people and continuity.',
+  },
+];
+---
+<Article
+  path="/seo-cost-canada/"
+  h1="How Much Does SEO Cost in Canada? (US$501–$1,000/Month Most Common)"
+  kicker="Cost guide · 2026"
+  lead="SEO most commonly costs <strong>US$501–$1,000 a month</strong> on retainer, while agencies average <strong>US$3,209</strong> and freelancers <strong>US$1,348</strong> a month (Ahrefs SEO pricing survey); our SEO plans start at <strong>$499/month (CAD)</strong>."
+  faqs={faqs}
+  formName="SEO cost guide"
+  formHeading="Get a fixed SEO quote"
+  isArticle
+>
+  <p class="note"><strong>How to read this page:</strong> market figures come only from the named, dated sources linked here and on our <a href="/methodology/">methodology</a> page, shown in <strong>US$</strong> as published. Figures marked <strong>“ours”</strong> are our prices in Canadian dollars.</p>
+
+  <h2 id="summary">1. SEO cost at a glance</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Measure</th><th>Figure</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Most popular monthly retainer</td><td>US$501–$1,000 (20.4% of respondents)</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td>US and Canada providers charging ≥ US$1,001 / month</td><td>79.1%</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td>Local SEO average</td><td>US$1,557 / month</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td>SEO range (agency view)</td><td>US$500–$5,000 / month</td><td><Cite id="webfx-dm" /></td></tr>
+        <tr><td>Average SEO project (Clutch-listed agencies)</td><td>US$3,199 / month</td><td><Cite id="clutch-seo" /></td></tr>
+        <tr><td><strong>Our SEO plans (ours)</strong></td><td><strong>From CA$499 / month</strong></td><td><a href="/seo-services/">SEO services</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="by-provider">2. Cost by provider type</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Provider</th><th>Typical cost</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Freelancer</td><td>US$1,348 / month average</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td>Agency</td><td>US$3,209 / month average</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td>Agency (Clutch-listed), hourly</td><td>US$100–$149 / hour</td><td><Cite id="clutch-seo" /></td></tr>
+        <tr><td>In-house marketer, Canada</td><td>CA$36.42 / hour median (NOC 11202)</td><td><Cite id="jobbank-11202" /></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="by-tier">3. What you get at each level</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Tier</th><th>Usually includes</th><th>Where it sits in published ranges</th></tr></thead>
+      <tbody>
+        <tr><td>Starter / local</td><td>Technical fixes, Google Business Profile, a few service pages, monthly report</td><td>Around the most popular US$501–$1,000 retainer</td></tr>
+        <tr><td>Growth</td><td>Regular new content, link outreach, more locations or services</td><td>US$1,001–$5,000 (most US and Canada providers charge at least US$1,001)</td></tr>
+        <tr><td>Competitive</td><td>National or e-commerce sites, large content programmes, digital PR</td><td>US$5,000+ / month</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="scenarios">4. Realistic scenarios</h2>
+  <div class="tbl">
+    <table>
+      <caption>Illustrative, based on the sources above.</caption>
+      <thead><tr><th>Situation</th><th>Inputs</th><th>Monthly cost (market)</th></tr></thead>
+      <tbody>
+        <tr><td>Single-location clinic, local SEO</td><td>Local SEO average <Cite id="ahrefs-seo" /></td><td>≈ US$1,557</td></tr>
+        <tr><td>Trades business, starter retainer</td><td>Most popular retainer <Cite id="ahrefs-seo" /></td><td>US$501–$1,000</td></tr>
+        <tr><td>Regional service firm with an agency</td><td>Agency average <Cite id="ahrefs-seo" /></td><td>≈ US$3,209</td></tr>
+        <tr><td>Our starting plan</td><td>Scope in your fixed quote</td><td><strong>From CA$499 (ours)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="drivers">5. What drives SEO pricing</h2>
+  <ul>
+    <li><strong>Competition:</strong> “plumber Toronto” takes more work than “plumber Moncton”.</li>
+    <li><strong>Site condition:</strong> a slow or broken site needs fixing before content pays off.</li>
+    <li><strong>Content volume:</strong> pages and articles per month.</li>
+    <li><strong>Links:</strong> outreach and digital PR are time-intensive.</li>
+    <li><strong>Locations:</strong> each extra location adds a profile and pages to manage.</li>
+  </ul>
+
+  <h2 id="red-flags">6. Red flags in SEO quotes</h2>
+  <ul>
+    <li>Guaranteed rankings or “page 1 in 30 days”.</li>
+    <li>Bulk link packages or private blog networks.</li>
+    <li>No written monthly scope or reporting.</li>
+    <li>Dozens of near-identical city pages.</li>
+  </ul>
+  <CtaBand title="Want a fixed SEO price?" text="Free SEO audit, then a fixed monthly quote from $499/month (CAD)." />
+</Article>

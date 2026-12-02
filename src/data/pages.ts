@@ -154,6 +154,43 @@ export const PAGES: PageMeta[] = [
     money: true,
   },
 
+  {
+    path: '/google-ads-management-cost-canada/',
+    parent: '/pricing/',
+    title: 'Google Ads Management Cost in Canada: 10–20% of Ad Spend',
+    description:
+      'Google Ads management costs 10–20% of ad spend or about US$1,000–$3,000 a month, plus clicks. Fees, CPC by industry and scenarios. Ours: from $499/month.',
+    crumb: 'Google Ads management cost',
+    section: 'pricing',
+    target: 'google ads management cost / ppc management cost',
+    updated: '2026-12-02',
+    money: true,
+  },
+  {
+    path: '/seo-cost-canada/',
+    parent: '/pricing/',
+    title: 'SEO Cost in Canada: US$501–$1,000/Month Most Common',
+    description:
+      'SEO most often costs US$501–$1,000 a month; agencies average US$3,209 and freelancers US$1,348. Sourced tables and scenarios. Our SEO starts at $499/month.',
+    crumb: 'SEO cost',
+    section: 'pricing',
+    target: 'how much does seo cost / seo cost canada',
+    updated: '2026-12-02',
+    money: true,
+  },
+  {
+    path: '/website-design-cost-canada/',
+    parent: '/pricing/',
+    title: 'Website Design Cost in Canada: CA$170–$5,000 Small Site',
+    description:
+      'A small business website in Canada costs CA$170–$5,000; e-commerce CA$5,000–$10,000. Costs by type, provider and ongoing fees, from dated sources. Free quote.',
+    crumb: 'Website design cost',
+    section: 'pricing',
+    target: 'website design cost canada',
+    updated: '2026-12-02',
+    money: true,
+  },
+
   // ── Free tools ────────────────────────────────────────────────────────────
   {
     path: '/tools/',

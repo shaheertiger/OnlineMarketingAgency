@@ -2,6 +2,7 @@
 import { PHONE, ALL_SERVICES } from '../config/site';
 import { OWNER, BRAND } from '../config/owner';
 import Email from './Email.astro';
+import { PAGES } from '../data/pages';
 const year = new Date().getFullYear();
 const cols = [
   { h: 'Services', links: ALL_SERVICES.map((s) => ({ label: s.name, href: s.href })) },
@@ -9,20 +10,14 @@ const cols = [
     h: 'Pricing',
     links: [
       { label: 'Pricing (from $499/mo)', href: '/pricing/' },
-      { label: 'Marketing agency cost in Canada', href: '/marketing-agency-cost-canada/' },
-      { label: 'Social media marketing cost', href: '/social-media-marketing-cost-canada/' },
-      { label: 'Social media marketing packages', href: '/social-media-marketing-packages/' },
+      ...PAGES.filter((p) => p.parent === '/pricing/').map((p) => ({ label: p.crumb, href: p.path })),
     ],
   },
   {
     h: 'Free tools & guides',
     links: [
-      { label: 'All free tools', href: '/tools/' },
-      { label: 'Google Ads copy generator', href: '/tools/google-ads-copy-generator/' },
-      { label: 'Social media plan template', href: '/tools/social-media-marketing-plan/' },
-      { label: 'All guides', href: '/guides/' },
-      { label: 'Social media marketing plan', href: '/guides/social-media-marketing-plan/' },
-      { label: 'Organic social media marketing', href: '/guides/organic-social-media-marketing/' },
+      ...PAGES.filter((p) => p.section === 'tools').map((p) => ({ label: p.path === '/tools/' ? 'All free tools' : p.crumb, href: p.path })),
+      ...PAGES.filter((p) => p.section === 'guides').map((p) => ({ label: p.path === '/guides/' ? 'All guides' : p.crumb, href: p.path })),
     ],
   },
   {

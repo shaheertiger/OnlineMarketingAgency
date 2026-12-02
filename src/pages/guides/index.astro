@@ -21,9 +21,7 @@ const guides = PAGES.filter((p) => p.section === 'guides' && p.path !== '/guides
   </div>
   <h2 id="more">Cost guides</h2>
   <ul>
-    <li><a href="/marketing-agency-cost-canada/">How much does a marketing agency cost in Canada?</a></li>
-    <li><a href="/social-media-marketing-cost-canada/">How much does social media marketing cost in Canada?</a></li>
-    <li><a href="/social-media-marketing-packages/">Social media marketing packages compared</a></li>
+    {PAGES.filter((p) => p.parent === '/pricing/').map((p) => <li><a href={p.path}>{p.title}</a></li>)}
   </ul>
   <p>How we write these: see our <a href="/editorial-policy/">editorial policy</a>.</p>
 </Article>
