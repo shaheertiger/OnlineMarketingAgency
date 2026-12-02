@@ -1,8 +1,7 @@
 ---
-// Plain HTML POST: works with JavaScript turned off.
-// With JS (scripts/site.ts) the form validates inline and sends via fetch, so the
-// visitor never waits on the form provider or sees its interstitial pages.
-import { FORM_ENDPOINT, FORM_AJAX_ENDPOINT, FORM_PROVIDER, WEB3FORMS_KEY, THANK_YOU_URL, SITE_URL, PHONE } from '../config/site';
+// Posts to our relay /api/lead (api/lead.js). Works with JavaScript turned off;
+// with JS (scripts/site.ts) it validates inline and sends with fetch.
+import { FORM_ENDPOINT, SITE_URL, PHONE } from '../config/site';
 import TrustStrip from './TrustStrip.astro';
 interface Props {
   /** Used in the email subject: "New lead: {pageName}". */
@@ -33,26 +32,13 @@ const fid = (n: string) => `${id}-${n}`;
       <p class="mt-5 text-white/80">Prefer to talk? Call <a href={PHONE.href} class="display text-xl font-extrabold text-white" data-track="phone">{PHONE.display}</a></p>
       <TrustStrip />
     </div>
-    <form action={FORM_ENDPOINT} method="POST" class="lead-form grid gap-4 rounded-lg bg-white p-6 text-ink shadow-[10px_10px_0_0_var(--color-maple)] sm:grid-cols-2 sm:p-8" data-page={path} data-ajax={FORM_AJAX_ENDPOINT} data-provider={FORM_PROVIDER} data-next="/thank-you/">
-      {FORM_PROVIDER === 'web3forms' ? (
-        <>
-          <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
-          <input type="hidden" name="subject" value={`New lead: ${pageName}`} />
-          <input type="hidden" name="from_name" value="OnlineMarketingAgency.ca" />
-          <input type="hidden" name="redirect" value={THANK_YOU_URL} />
-        </>
-      ) : (
-        <>
-          <input type="hidden" name="_subject" value={`New lead: ${pageName}`} />
-          <input type="hidden" name="_next" value={THANK_YOU_URL} />
-          <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_captcha" value="false" />
-        </>
-      )}
+    <form action={FORM_ENDPOINT} method="POST" class="lead-form grid gap-4 rounded-lg bg-white p-6 text-ink shadow-[10px_10px_0_0_var(--color-maple)] sm:grid-cols-2 sm:p-8" data-page={path} data-next="/thank-you/">
+      <input type="hidden" name="_subject" value={`New lead: ${pageName}`} />
+      <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="page" value={`${SITE_URL}${path}`} />
       <div class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
         <label for={fid('honey')}>Leave this field empty</label>
-        <input type="text" id={fid('honey')} name={FORM_PROVIDER === 'web3forms' ? 'botcheck' : '_honey'} tabindex="-1" autocomplete="off" />
+        <input type="text" id={fid('honey')} name="_honey" tabindex="-1" autocomplete="off" />
       </div>
 
       <div class="field">

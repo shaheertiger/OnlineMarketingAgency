@@ -25,8 +25,8 @@ The build fails if any rendered page contains the text `TODO:`, so never type pl
 
 ## One-time setup steps (manual)
 
-1. **Fast form (recommended): get a Web3Forms key.** Go to https://web3forms.com, enter the inbox that should receive leads, and copy the access key they email you. Paste it into `src/config/site.ts`: `export const WEB3FORMS_KEY: string | null = '<your-key>';`. Forms then deliver in under a second. (The key is meant to be public.)
-2. **Until then (formsubmit fallback):** formsubmit.co has sent an activation email to shaheertiger1@gmail.com; click "Activate Form" or no leads arrive. formsubmit is slow (55–66 s per submission when we tested), so the site sends in the background and shows the thank-you page immediately.
+1. **Lead form:** every form posts to `/api/lead` on this site (a small Vercel Function, `api/lead.js`). It answers the visitor immediately and forwards the lead to formsubmit.co in the background, because formsubmit takes about a minute to respond. formsubmit is already activated for shaheertiger1@gmail.com; check the spam folder for the first leads and mark them "not spam".
+2. **If a lead seems missing:** Vercel → project → Logs, filter for `[lead]`. Each submission logs `formsubmit attempt 1: 200 ok`; a failure logs `LEAD NOT DELIVERED` with the visitor's details so nothing is lost.
 3. **Google Search Console:** add/verify the `https://www.onlinemarketingagency.ca` property (or the Domain property), submit `https://www.onlinemarketingagency.ca/sitemap.xml`, and use URL Inspection on `/` → Request indexing.
 4. **Bing Webmaster Tools:** "Import from Google Search Console", then submit the sitemap.
 5. **Vercel:** keep `www.onlinemarketingagency.ca` as the primary domain with `onlinemarketingagency.ca` redirecting to it (as set up now). In Settings → Git, set the **Production Branch** to `main`. Enable **Web Analytics** (custom events need a Pro plan).

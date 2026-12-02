@@ -82,27 +82,13 @@ document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
       (firstBad as HTMLInputElement).focus();
       return;
     }
-    const url = form.dataset.ajax;
-    if (!url || !window.fetch) return form.submit();
+    if (!window.fetch) return form.submit();
     if (button) {
       button.disabled = true;
       button.textContent = 'Sending…';
     }
-    const body = new FormData(form);
-    const req = fetch(url, { method: 'POST', body, headers: { Accept: 'application/json' }, keepalive: true })
-      .then((r) => r.json().catch(() => ({})))
-      .then((j: { success?: boolean | string }) => j.success === true || j.success === 'true');
-
-    if (form.dataset.provider === 'web3forms') {
-      // Fast provider: wait for the real answer.
-      req.then((ok) => (ok ? done() : fail())).catch(fail);
-    } else {
-      // formsubmit takes up to a minute to answer. The request carries on in the
-      // background (keepalive), so move on after a short wait unless it fails fast.
-      let settled = false;
-      req.then((ok) => { if (!settled) { settled = true; ok ? done() : fail(); } })
-        .catch(() => { if (!settled) { settled = true; fail(); } });
-      setTimeout(() => { if (!settled) { settled = true; done(); } }, 1500);
-    }
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then((r) => r.json().then((j: { ok?: boolean }) => (r.ok && j.ok ? done() : fail())))
+      .catch(fail);
   });
 });
