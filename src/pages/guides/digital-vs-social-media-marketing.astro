@@ -1,0 +1,73 @@
+---
+import Article from '../../layouts/Article.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const faqs = [
+  { q: 'Is social media marketing part of digital marketing?', a: 'Yes. Digital marketing is the umbrella term for all marketing through digital channels; social media marketing is one of those channels, alongside search ads, SEO, email and your website.' },
+  { q: 'Which is better for a small business: digital marketing or social media marketing?', a: 'It is not either/or. Start with the channel closest to buying intent: if people search for what you sell, search (Google Ads and SEO) usually comes first; if they need to discover it, social media often works better.' },
+  { q: 'What does a digital marketing agency do that a social media agency does not?', a: 'A digital marketing agency typically covers several channels: search ads, SEO, social, email and websites. A social media agency focuses on content, community and paid social on platforms like Instagram, Facebook, TikTok and LinkedIn.' },
+  { q: 'How much do they cost?', a: 'See our <a href="/marketing-agency-cost-canada/">marketing agency cost guide</a> and <a href="/social-media-marketing-cost-canada/">social media marketing cost guide</a>. Our plans for each service start at $499/month (CAD).' },
+  { q: 'Can I do social media marketing without a website?', a: 'You can, but you rent the audience from the platform. A simple website and a Google Business Profile give you a place you control, and somewhere to send people who are ready to buy.' },
+];
+---
+<Article
+  path="/guides/digital-vs-social-media-marketing/"
+  h1="Digital Marketing vs Social Media Marketing: What's the Difference?"
+  kicker="Guide"
+  lead="<strong>Digital marketing</strong> is all marketing through digital channels (search ads, SEO, email, websites and social media), while <strong>social media marketing</strong> is the part of it that happens on social platforms; most small businesses need a small mix of both, starting with the channel closest to buying intent."
+  faqs={faqs}
+  formName="Guide: digital vs social media marketing"
+  formHeading="Not sure which channel to start with?"
+  formIntro="Send your website and what you sell. The free audit recommends a starting channel and gives a fixed monthly quote from $499/month (CAD)."
+  isArticle
+>
+  <h2 id="table">1. Side-by-side comparison</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Digital marketing</th><th>Social media marketing</th></tr></thead>
+      <tbody>
+        <tr><td>Scope</td><td>All digital channels</td><td>Social platforms only</td></tr>
+        <tr><td>Channels</td><td>Search ads, SEO, email, website, display, social</td><td>Instagram, Facebook, TikTok, LinkedIn, YouTube, Pinterest</td></tr>
+        <tr><td>Buyer intent</td><td>High on search (people are looking), lower on display</td><td>Mostly discovery: people are scrolling, not searching</td></tr>
+        <tr><td>Best for</td><td>Capturing demand, measurable leads</td><td>Creating demand, trust, community, visual products</td></tr>
+        <tr><td>Speed</td><td>Search ads: fast; SEO: slow</td><td>Organic: slow; paid social: fast</td></tr>
+        <tr><td>Main metrics</td><td>Leads, cost per lead, sales, rankings</td><td>Reach, engagement, clicks, messages</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="digital">2. What digital marketing includes</h2>
+  <ul>
+    <li><a href="/google-ads-management/">Search advertising (Google Ads)</a>: ads shown to people searching for what you sell.</li>
+    <li><a href="/seo-services/">SEO</a>: earning free clicks from Google search and Maps.</li>
+    <li><a href="/website-design/">Your website</a>: where most leads finally convert.</li>
+    <li>Email marketing: staying in touch with past customers (with consent under Canada's anti-spam law).</li>
+    <li><a href="/social-media-management/">Social media marketing</a>, organic and paid.</li>
+  </ul>
+
+  <h2 id="social">3. What social media marketing includes</h2>
+  <ul>
+    <li><strong>Organic posting:</strong> content on your own profiles. See <a href="/guides/organic-social-media-marketing/">organic social media marketing</a>.</li>
+    <li><strong>Community management:</strong> replies to comments and messages.</li>
+    <li><strong>Paid social:</strong> ads on Facebook, Instagram and other platforms. See <a href="/facebook-ads-management/">Facebook ads management</a>.</li>
+    <li><strong>Creators and partnerships:</strong> working with people your customers follow.</li>
+  </ul>
+
+  <h2 id="choose">4. Which to start with</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>If your customers…</th><th>Start with</th></tr></thead>
+      <tbody>
+        <tr><td>Search when they need you (plumber, dentist, lawyer, accountant)</td><td>Google Ads + Google Business Profile, then SEO</td></tr>
+        <tr><td>Buy with their eyes (food, beauty, fashion, home décor, fitness)</td><td>Instagram/Facebook, organic first, then paid</td></tr>
+        <tr><td>Are other businesses</td><td>SEO + LinkedIn</td></tr>
+        <tr><td>Already know you and buy again</td><td>Email + social to stay in touch</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="together">5. How they work together</h2>
+  <p>A typical small-business path: someone sees your post or ad on Instagram, later searches your name on Google, reads reviews on your Google Business Profile, and calls from your website. Each channel does a different job, which is why tracking calls and forms matters more than counting likes.</p>
+  <CtaBand title="Want a plan across channels?" text="Free audit, then a fixed monthly quote from $499/month (CAD)." />
+  <p>Related: <a href="/guides/content-vs-social-media-marketing/">content marketing vs social media marketing</a>.</p>
+</Article>

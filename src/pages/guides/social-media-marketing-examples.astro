@@ -1,0 +1,80 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const faqs = [
+  { q: 'What is a good example of social media marketing?', a: 'WestJet’s 2013 “Christmas Miracle” is a classic: a simple real-world surprise for passengers, filmed and posted to YouTube, which CBS News reported passed 27 million views in under a week against a goal of 200,000.' },
+  { q: 'Are these campaigns by our clients?', a: 'No. Every example on this page is a public campaign by another business, described in our own words from the named sources. We have no connection to these brands.' },
+  { q: 'Can a small business copy big-brand campaigns?', a: 'Copy the idea, not the budget. Most of these work because of one simple mechanic (a surprise, a direct message, a behind-the-scenes video) that a small business can run with a phone.' },
+  { q: 'Do I need to disclose paid influencer posts in Canada?', a: 'Yes. The Competition Bureau says influencers should disclose material connections so consumers will see and understand them, and that advertisers may be liable for what influencers say.' },
+  { q: 'Are the results on this page verified?', a: 'No. Results come from the sources named next to each example. Award entries and platform case studies are written by the brand, the agency or the platform, so we label them as reported.' },
+];
+---
+<Article
+  path="/guides/social-media-marketing-examples/"
+  h1="8 Social Media Marketing Examples from Canadian Brands"
+  kicker="Guide"
+  lead="The best social media marketing examples use <strong>one simple, repeatable idea</strong>: a filmed surprise, a well-timed direct message, a creator studio or a behind-the-scenes video; here are 8 public campaigns from Canadian brands and small businesses, with the lesson a small business can use from each."
+  faqs={faqs}
+  formName="Guide: social media marketing examples"
+  formHeading="Want a campaign idea for your business?"
+  formIntro="Send your website and social accounts. Free audit, then a fixed monthly quote from $499/month (CAD)."
+  isArticle
+>
+  <p class="note"><strong>About these examples:</strong> all are public campaigns by other businesses, described in our own words. None are our clients. Results are as reported by the named source; award entries and platform case studies are written by the brand, agency or platform.</p>
+
+  <h2 id="westjet">1. WestJet: a filmed surprise (2013)</h2>
+  <p><strong>What they did:</strong> passengers at two Calgary-bound gates told a video “Santa” what they wanted for Christmas. Staff bought and wrapped the gifts during the flight, and they came down the baggage carousel on arrival. The film went on YouTube.</p>
+  <p><strong>Reported result:</strong> more than 27 million YouTube views in under a week, against an original goal of 200,000 <Cite id="cbs-westjet" />.</p>
+  <p><strong>Small-business lesson:</strong> a small real-world surprise for customers, filmed on a phone, is often more shareable than an ad.</p>
+
+  <h2 id="canadian-tire-instagram">2. Canadian Tire “Own the Water”: a creator studio (2019)</h2>
+  <p><strong>What they did:</strong> instead of paying each influencer per post, Canadian Tire set up a backyard “float studio” in Toronto with dozens of pool inflatables, and invited creators to shoot there for free and post with a campaign hashtag.</p>
+  <p><strong>Reported result:</strong> 82 pieces of earned social content; the entry says a typical paid post cost about $1,200 versus about $700 for studio posts <Cite id="shorty-canadiantire" />.</p>
+  <p><strong>Small-business lesson:</strong> give local creators or customers a great place to make content (your shop, a styled corner, a tasting) rather than paying for each post.</p>
+
+  <h2 id="ikea">3. IKEA Canada “U up?”: a well-timed DM (2025)</h2>
+  <p><strong>What they did:</strong> IKEA sent late-night “U up?” Instagram messages to people still scrolling, offering a mattress discount to those who replied.</p>
+  <p><strong>Reported result:</strong> messages went to more than 500 users in Canada between 10 p.m. and 5 a.m. <Cite id="adweek-ikea" />.</p>
+  <p><strong>Small-business lesson:</strong> match the message to the moment. A bakery posting at 6 a.m. or a locksmith at midnight can do the same.</p>
+
+  <h2 id="canadian-tire-live">4. Canadian Tire: shoppable TikTok LIVE</h2>
+  <p><strong>What they did:</strong> a month of awareness ads, then a 3-hour live shopping stream for Black Friday with two creators, followed by short cut-downs of the stream.</p>
+  <p><strong>Reported result:</strong> billed as the first shoppable TikTok LIVE in Canada, with 120K engagements and 71K unique views <Cite id="tiktok-canadiantire" />.</p>
+  <p><strong>Small-business lesson:</strong> a live Q&amp;A or product demo can be reused as a week of short clips.</p>
+
+  <h2 id="wecook">5. WeCook: a regional push for a Montreal SME</h2>
+  <p><strong>What they did:</strong> the Montreal meal-kit company ran TikTok-style video on Toronto street screens alongside Ontario-targeted conversion ads.</p>
+  <p><strong>Reported result:</strong> a 27% more efficient cost per acquisition, and Ontario brand recognition rising from 1% to 11% in four months, according to WeCook <Cite id="tiktok-wecook" />.</p>
+  <p><strong>Small-business lesson:</strong> when you expand to a new region, target ads tightly to it and measure cost per customer, not views.</p>
+
+  <h2 id="edison">6. Edison Motors: build videos (organic)</h2>
+  <p><strong>What they did:</strong> this B.C. company posted the story of building its trucks, taking followers along for the ride.</p>
+  <p><strong>Reported result:</strong> one video passed 7.6 million views <Cite id="bcbusiness-tiktok" />.</p>
+  <p><strong>Small-business lesson:</strong> the process is the content. Show the work, the problems and the fixes.</p>
+
+  <h2 id="4gen">7. 4 Generations Creations: founder story (organic)</h2>
+  <p><strong>What they did:</strong> a B.C. maker shared her products and story on TikTok.</p>
+  <p><strong>Reported result:</strong> nearly 180K followers, helping her open a 6,200-square-foot retail space <Cite id="bcbusiness-tiktok" />.</p>
+  <p><strong>Small-business lesson:</strong> a real person behind the brand builds a following faster than a logo.</p>
+
+  <h2 id="lessons">8. What the examples have in common</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Mechanic</th><th>Example</th><th>Small-business version</th></tr></thead>
+      <tbody>
+        <tr><td>Filmed surprise</td><td>WestJet</td><td>Surprise a regular customer and film their reaction (with permission)</td></tr>
+        <tr><td>Content space for creators</td><td>Canadian Tire</td><td>Invite local creators to shoot in your shop</td></tr>
+        <tr><td>Right message, right moment</td><td>IKEA</td><td>Post when your customers need you</td></tr>
+        <tr><td>Live, then cut down</td><td>Canadian Tire LIVE</td><td>Monthly live Q&amp;A → 5 short clips</td></tr>
+        <tr><td>Process as content</td><td>Edison Motors</td><td>Weekly behind-the-scenes video</td></tr>
+        <tr><td>Founder story</td><td>4 Generations Creations</td><td>Why you started, in 30 seconds</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>If you work with influencers:</strong> Canada’s Competition Bureau says influencers should disclose their connection to a business so consumers see and understand it, and that advertisers may be liable for what influencers say <Cite id="cb-influencer" />.</p>
+  <p>More ideas: <a href="/guides/social-media-marketing-ideas/">36 social media marketing ideas</a> · <a href="/tools/social-media-marketing-plan/">free plan template</a>.</p>
+  <CtaBand title="Want us to run it?" text="Social media marketing from $499/month (CAD). Free audit first." />
+  <p>More on the service: <a href="/social-media-management/">social media marketing for small business</a>.</p>
+</Article>

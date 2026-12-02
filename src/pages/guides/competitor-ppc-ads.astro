@@ -1,0 +1,68 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const faqs = [
+  { q: 'Can I bid on a competitor’s name in Google Ads?', a: 'Google’s trademark policy lists using trademarks as keywords among the uses it will not restrict. Using a competitor’s trademark in the ad text itself can be restricted if the owner complains. This is Google policy, not legal advice.' },
+  { q: 'Can I put a competitor’s name in my ad text?', a: 'Generally avoid it. Google may restrict “using trademarks in an ad from a direct competitor” after a trademark owner complains, and misleading comparisons can raise issues under Canada’s Competition Act.' },
+  { q: 'Do competitor ads work?', a: 'They can, but people searching a brand name often want that brand, so these clicks may convert less often than searches for your own services. Test with a small budget and track conversions.' },
+  { q: 'What if a competitor bids on my name?', a: 'Run a low-cost ad on your own brand name so you appear first, and make sure your Google Business Profile and website rank for your name.' },
+  { q: 'Do you run competitor campaigns?', a: 'We can, as part of Google Ads management from $499/month (CAD), when the numbers make sense for your business.' },
+];
+---
+<Article
+  path="/guides/competitor-ppc-ads/"
+  h1="Competitor PPC Ads: Bidding on Competitor Keywords"
+  kicker="Guide"
+  lead="Bidding on competitor keywords is allowed under Google’s trademark policy, but <strong>using a competitor’s trademark in your ad text can be restricted</strong> if they complain; competitor campaigns work best with honest, differentiated ads, a small test budget and strict conversion tracking."
+  faqs={faqs}
+  formName="Guide: competitor PPC ads"
+  formHeading="Want to know what competitors are doing?"
+  formIntro="Send your website and main competitors. Free Google Ads audit, then a fixed monthly quote from $499/month (CAD)."
+  isArticle
+>
+  <p class="note"><strong>Not legal advice.</strong> This page summarizes Google’s advertising policy. Trademark and advertising law are separate; ask a lawyer about your situation.</p>
+
+  <h2 id="rules">1. What Google’s trademark policy allows</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Use</th><th>Google policy</th></tr></thead>
+      <tbody>
+        <tr><td>Competitor name as a <strong>keyword</strong></td><td>Listed among uses Google will not restrict</td></tr>
+        <tr><td>Competitor trademark in <strong>ad text</strong></td><td>Can be restricted if the owner complains (“Using trademarks in an ad from a direct competitor”)</td></tr>
+        <tr><td>Trademark only on your landing page</td><td>Not covered: “The trademark must be used in the ad, not only on the ad’s landing page.”</td></tr>
+        <tr><td>Confusing or misleading use</td><td>Restricted</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Source: <Cite id="google-trademark" />.</p>
+
+  <h2 id="when">2. When competitor ads make sense</h2>
+  <ul>
+    <li>You have a <strong>real difference</strong>: price, availability, warranty, service area.</li>
+    <li>The competitor is <strong>well known</strong> and searched often in your area.</li>
+    <li>Your <strong>core campaigns already work</strong> and you have budget left to test.</li>
+  </ul>
+
+  <h2 id="ads">3. How to write the ads</h2>
+  <ol>
+    <li><strong>Don’t use their name in the ad.</strong> Talk about your own offer.</li>
+    <li><strong>Lead with the difference:</strong> “Same-day service”, “Fixed price, no call-out fee”.</li>
+    <li><strong>Be accurate.</strong> Canada’s Competition Act prohibits false or misleading representations.</li>
+    <li><strong>Send people to a page</strong> that explains your offer clearly, not your home page.</li>
+  </ol>
+  <p>Draft headlines with the free <a href="/tools/google-ads-copy-generator/">Google Ads copy generator</a>.</p>
+
+  <h2 id="measure">4. Measure and cut fast</h2>
+  <p>Use a separate campaign with its own budget so competitor clicks don’t eat your main budget. Track calls and forms (see <a href="/guides/track-ppc-conversions/">tracking PPC conversions</a>) and stop terms that don’t produce leads at an acceptable cost.</p>
+
+  <h2 id="defend">5. Protect your own brand name</h2>
+  <ul>
+    <li>Run a small campaign on your own business name.</li>
+    <li>Keep your Google Business Profile complete, with reviews.</li>
+    <li>If a competitor uses your registered trademark in their ad text, Google accepts complaints from trademark owners <Cite id="google-trademark" />.</li>
+  </ul>
+  <CtaBand title="Want competitor campaigns tested?" text="Google Ads management from $499/month (CAD). Free audit first." />
+  <p>More on the service: <a href="/google-ads-management/">Google Ads management</a> · <a href="/guides/local-ppc-ads/">local PPC ads</a>.</p>
+</Article>
