@@ -1,0 +1,51 @@
+---
+import Article from '../layouts/Article.astro';
+import { SOURCES } from '../data/sources';
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Article
+  path="/methodology/"
+  h1="Methodology: Where Our Price Ranges and Benchmarks Come From"
+  kicker="Sources"
+  lead={`Every market price range and benchmark on this site comes from one of the <strong>${SOURCES.length} named, dated sources</strong> below; our own prices (from $499/month CAD) are always labelled as ours.`}
+  wide
+>
+  <h2 id="rules">1. Our rules</h2>
+  <ol>
+    <li><strong>Named and dated only.</strong> A market figure appears only if we can name the publisher, link the page and give the date the page shows.</li>
+    <li><strong>Quoted as published.</strong> We use the figures as the source states them. We don't average sources together or adjust them.</li>
+    <li><strong>Currency as published.</strong> Most pricing studies are American or global and are in US dollars; we show them as <strong>US$</strong> and do not convert them. Canadian sources (Job Bank, Statistics Canada, GoDaddy Canada) are in Canadian dollars.</li>
+    <li><strong>Our arithmetic is labelled.</strong> Where we turn an hourly wage into a monthly figure, we say so and show the formula: hourly × 37.5 hours × 52 weeks ÷ 12, wages only.</li>
+    <li><strong>Seller sources are flagged.</strong> Some publishers sell the services they price. We note that next to the source.</li>
+    <li><strong>Our prices are marked “ours”.</strong> Our monthly plans start at $499/month (CAD); website design is a fixed quote.</li>
+    <li><strong>Examples are illustrative.</strong> Worked examples and scenarios use inputs you can change; they are not quotes.</li>
+  </ol>
+
+  <h2 id="sources">2. Sources</h2>
+  <div class="tbl">
+    <table>
+      <caption>“Checked” is the date we last opened the page and re-read the figures.</caption>
+      <thead><tr><th>Publisher and page</th><th>Date shown</th><th>Currency / scope</th><th>Figures we use</th><th>Checked</th></tr></thead>
+      <tbody>
+        {SOURCES.map((s) => (
+          <tr id={`src-${s.id}`}>
+            <td><a href={s.url} rel="noopener nofollow">{s.publisher}: {s.title}</a>{s.caveat && <p class="!mt-2 text-sm text-ink-soft">Note: {s.caveat}</p>}</td>
+            <td>{s.dated}</td>
+            <td>{s.currency === 'n/a' ? '' : `${s.currency} · `}{s.scope}</td>
+            <td><ul class="!my-0">{s.figures.map((f) => <li>{f}</li>)}</ul></td>
+            <td class="whitespace-nowrap">{fmt(s.checked)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="tools">3. How the free tools work</h2>
+  <ul>
+    <li><strong><a href="/tools/google-ads-copy-generator/">Google Ads copy generator</a>:</strong> fills templates with your inputs and keeps only lines within Google's limits (30 characters per headline, 90 per description), as stated in Google Ads Help.</li>
+    <li><strong><a href="/tools/social-media-marketing-plan/">Social media plan template</a>:</strong> spreads your posts per week evenly across the week, rotates your platforms and content pillars, and adds generic post ideas. Benchmarks shown beside it are from Quid and Hootsuite.</li>
+  </ul>
+
+  <h2 id="updates">4. Updates and corrections</h2>
+  <p>When we re-check a source, we update the “Checked” date. If a source changes its figures, we update every page that uses them and the page's “Updated” date. Spotted an error? <a href="/contact/">Contact us</a>. See also our <a href="/editorial-policy/">editorial policy</a>.</p>
+</Article>

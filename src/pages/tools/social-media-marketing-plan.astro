@@ -1,0 +1,208 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { webApplication } from '../../lib/schema';
+import { pageByPath } from '../../data/pages';
+
+const path = '/tools/social-media-marketing-plan/';
+const meta = pageByPath(path);
+const faqs = [
+  {
+    q: 'What is a social media marketing plan template?',
+    a: 'A fill-in framework that turns your goals, audience, platforms and content themes into a written plan and a posting calendar. This one fits on one printable page plus a 4-week calendar.',
+  },
+  {
+    q: 'What should a social media strategy template include?',
+    a: 'At minimum: a goal you can measure, who you are talking to, which platforms, 3–5 content pillars, how often you post, who does the work, a budget and the numbers you will check each month.',
+  },
+  {
+    q: 'How many posts per week should I plan?',
+    a: 'Quid’s 2026 benchmark found medians of 3.69 Instagram posts and just under three Facebook posts per week across industries. Hootsuite recommends 3–5 Instagram posts a week. Plan what you can keep up for a year.',
+  },
+  {
+    q: 'Is my data saved or sent anywhere?',
+    a: 'No. The plan is built in your browser. Print it or save it as a PDF from the print dialog.',
+  },
+  {
+    q: 'Can you run the plan for me?',
+    a: 'Yes. Our <a href="/social-media-management/">social media marketing</a> plans start at $499/month (CAD), starting with a free audit of your accounts.',
+  },
+];
+const platforms = ['Instagram', 'Facebook', 'LinkedIn', 'TikTok', 'Google Business Profile', 'YouTube'];
+---
+<Article
+  path={path}
+  h1="Free Social Media Marketing Plan Template (1 Page + 4-Week Calendar)"
+  kicker="Free tool · printable"
+  lead="Answer <strong>8 questions</strong> and this free social media marketing plan template builds a <strong>one-page plan</strong> and a <strong>4-week posting calendar</strong> you can print or save as a PDF. It runs in your browser; nothing is sent anywhere."
+  faqs={faqs}
+  formName="Social media plan template"
+  formHeading="Want us to run this plan for you?"
+  formIntro="From $499/month (CAD). Send your website and social accounts for a free audit and a fixed monthly quote."
+  schema={[webApplication({ name: 'Social Media Marketing Plan Template', path, description: meta.description })]}
+  wide
+>
+  <noscript><p class="note">This tool needs JavaScript to build the printable plan. You can still follow the 7 steps in our <a href="/guides/social-media-marketing-plan/">social media marketing plan guide</a>.</p></noscript>
+
+  <div class="not-prose grid gap-8 lg:grid-cols-[1fr_1.3fr]">
+    <div id="sp-form" class="card grid gap-4 self-start">
+      <h2 class="!m-0 text-xl font-extrabold text-ink">Your answers</h2>
+      <div class="field"><label for="sp-biz">1. Business name</label><input id="sp-biz" value="Maple Street Bakery" /></div>
+      <div class="field"><label for="sp-what">2. What you sell</label><input id="sp-what" value="Sourdough, pastries and custom cakes" /></div>
+      <div class="field"><label for="sp-aud">3. Who your best customers are</label><input id="sp-aud" value="Local families and offices within 10 km" /></div>
+      <div class="field"><label for="sp-goal">4. Main goal for the next 90 days</label>
+        <select id="sp-goal">
+          <option>Get more enquiries and bookings</option>
+          <option selected>Bring more people into the store</option>
+          <option>Sell more online</option>
+          <option>Build awareness in a new area</option>
+          <option>Hire staff</option>
+        </select>
+      </div>
+      <fieldset class="field"><legend class="mb-1 text-sm font-semibold">5. Platforms (pick 1–3)</legend>
+        <div class="flex flex-wrap gap-x-4 gap-y-2">
+          {platforms.map((p, i) => (
+            <label class="!mb-0 flex items-center gap-2 !font-normal"><input type="checkbox" class="sp-plat !w-auto" value={p} checked={i < 2} /> {p}</label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="field"><label for="sp-freq">6. Posts per week (all platforms)</label><input id="sp-freq" type="number" min="1" max="21" value="4" /></div>
+      <div class="field"><label for="sp-pillars">7. Content pillars: 3–5 themes, comma-separated</label><input id="sp-pillars" value="Behind the scenes, Product of the week, Customer stories, Tips and recipes" /></div>
+      <div class="field"><label for="sp-budget">8. Monthly budget for ads/boosts (optional, $)</label><input id="sp-budget" type="number" min="0" step="50" value="200" /></div>
+      <button id="sp-go" type="button" class="btn-primary">Build my plan</button>
+    </div>
+
+    <div>
+      <div id="sp-out" class="card text-ink" aria-live="polite"></div>
+      <div class="mt-4 flex gap-3">
+        <button id="sp-print" type="button" class="btn-ghost text-sm">Print or save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <CtaBand title="Want us to do it?" text="From $499/mo, free audit →" />
+
+  <h2 id="how">How to use this social media plan template</h2>
+  <ol>
+    <li><strong>Be specific about the goal.</strong> “More bookings” is better than “more followers”, because you can count it.</li>
+    <li><strong>Pick fewer platforms.</strong> One or two you can keep up beat five you abandon.</li>
+    <li><strong>Choose 3–5 content pillars.</strong> Rotating themes keeps posts varied without starting from zero each week.</li>
+    <li><strong>Set a pace you can sustain.</strong> Quid's 2026 benchmark found a median of 3.69 Instagram posts and just under three Facebook posts per week <Cite id="quid-bench" />.</li>
+    <li><strong>Batch the work.</strong> Plan and create a week (or a month) of posts in one sitting.</li>
+    <li><strong>Review monthly.</strong> Keep what brought clicks and messages; drop what did not.</li>
+  </ol>
+  <p>For the full method, read our <a href="/guides/social-media-marketing-plan/">7-step social media marketing plan guide</a> and the guide to <a href="/guides/organic-social-media-marketing/">organic social media marketing</a>.</p>
+
+  <h2 id="template">What's in the plan (the strategy template)</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Section</th><th>What it answers</th></tr></thead>
+      <tbody>
+        <tr><td>Goal</td><td>What success looks like in 90 days, and the number that proves it.</td></tr>
+        <tr><td>Audience</td><td>Who you are talking to, and what they care about.</td></tr>
+        <tr><td>Platforms</td><td>Where you will post, and why there.</td></tr>
+        <tr><td>Content pillars</td><td>The 3–5 themes every post fits into.</td></tr>
+        <tr><td>Cadence</td><td>How many posts a week, on which days.</td></tr>
+        <tr><td>Budget</td><td>What you will spend on boosts or ads, if anything.</td></tr>
+        <tr><td>KPIs</td><td>The numbers you will check each month.</td></tr>
+        <tr><td>4-week calendar</td><td>Day, platform, pillar and a post idea for every post.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="print-root" slot="after"></div>
+</Article>
+
+<style is:global>
+  #print-root { display: none; }
+  @media print {
+    body.printing * { visibility: hidden !important; }
+    body.printing #print-root, body.printing #print-root * { visibility: visible !important; }
+    body.printing #print-root { display: block !important; position: absolute; left: 0; top: 0; width: 100%; }
+    #print-root table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    #print-root th, #print-root td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; }
+  }
+</style>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const v = (id: string) => ($<HTMLInputElement>(id).value || '').trim();
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  let first = true;
+
+  const KPIS: Record<string, string[]> = {
+    'Get more enquiries and bookings': ['Messages and form enquiries from social', 'Link clicks to your booking or contact page', 'Calls from your profiles'],
+    'Bring more people into the store': ['Direction requests and profile visits', 'Saves and shares of offer posts', 'In-store mentions (“I saw it on Instagram”)'],
+    'Sell more online': ['Link clicks to product pages', 'Sales attributed to social (UTM links)', 'Cost per sale on any boosted posts'],
+    'Build awareness in a new area': ['Reach in the new area', 'Follower growth from that area', 'Profile visits'],
+    'Hire staff': ['Applications that mention social', 'Clicks to your careers page', 'Shares of hiring posts'],
+  };
+  const IDEAS: string[] = [
+    'Photo or short video of the work in progress',
+    'One product or service, its price and who it is for',
+    'A customer question answered in 30 seconds',
+    'Before and after, or a finished result',
+    'Meet the team: who does what',
+    'A tip your customers can use today',
+    'An offer or seasonal reminder with a clear call to action',
+    'A customer story (with their permission)',
+  ];
+  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  function build() {
+    const biz = v('sp-biz') || 'Your business';
+    const plats = [...document.querySelectorAll<HTMLInputElement>('.sp-plat:checked')].map((c) => c.value);
+    const platforms = plats.length ? plats : ['Instagram'];
+    const freq = Math.min(21, Math.max(1, parseInt(v('sp-freq')) || 3));
+    const pillars = v('sp-pillars').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 5);
+    const pil = pillars.length ? pillars : ['Behind the scenes', 'Products and services', 'Tips'];
+    const goal = v('sp-goal');
+    const budget = parseFloat(v('sp-budget')) || 0;
+
+    // Spread posts across the week as evenly as possible.
+    const slots: number[] = [];
+    for (let i = 0; i < freq; i++) slots.push(Math.floor((i * 7) / freq));
+    let n = 0;
+    const rows: string[] = [];
+    for (let w = 1; w <= 4; w++) {
+      slots.forEach((d) => {
+        const p = platforms[n % platforms.length];
+        const pi = pil[n % pil.length];
+        const idea = IDEAS[(n + w) % IDEAS.length];
+        rows.push(`<tr><td>Week ${w}</td><td>${DAYS[d]}</td><td>${esc(p)}</td><td>${esc(pi)}</td><td>${esc(idea)}</td></tr>`);
+        n++;
+      });
+    }
+    const kpis = KPIS[goal] || KPIS['Get more enquiries and bookings'];
+    const html = `
+      <p class="kicker">Social media marketing plan</p>
+      <h2 class="mt-1 text-2xl font-extrabold">${esc(biz)}: 90-day plan</h2>
+      <dl class="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[9rem_1fr]">
+        <dt class="font-bold">Goal</dt><dd>${esc(goal)}</dd>
+        <dt class="font-bold">What we sell</dt><dd>${esc(v('sp-what'))}</dd>
+        <dt class="font-bold">Audience</dt><dd>${esc(v('sp-aud'))}</dd>
+        <dt class="font-bold">Platforms</dt><dd>${platforms.map(esc).join(', ')}</dd>
+        <dt class="font-bold">Content pillars</dt><dd>${pil.map(esc).join(' · ')}</dd>
+        <dt class="font-bold">Cadence</dt><dd>${freq} posts per week (${freq * 4} in 4 weeks)</dd>
+        <dt class="font-bold">Budget</dt><dd>${budget > 0 ? `$${budget.toLocaleString('en-CA')} per month for boosts/ads, spent on the best-performing organic posts` : 'Organic only (no ad budget)'}</dd>
+        <dt class="font-bold">KPIs (check monthly)</dt><dd><ul class="list-disc pl-5">${kpis.map((k) => `<li>${esc(k)}</li>`).join('')}</ul></dd>
+        <dt class="font-bold">Every post</dt><dd>One clear call to action: call, message, book or visit.</dd>
+      </dl>
+      <h3 class="mt-6 text-lg font-bold">4-week posting calendar</h3>
+      <div class="tbl !my-3"><table><thead><tr><th>Week</th><th>Day</th><th>Platform</th><th>Pillar</th><th>Post idea</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+      <p class="text-xs text-ink-soft">Made with the free plan template at onlinemarketingagency.ca/tools/social-media-marketing-plan/</p>`;
+    $('sp-out').innerHTML = html;
+    if (!first) (window as any).omaTrack?.('tool_used', { tool: 'social-media-marketing-plan' });
+    first = false;
+  }
+
+  $('sp-go').addEventListener('click', build);
+  $('sp-print').addEventListener('click', () => {
+    $('print-root').innerHTML = $('sp-out').innerHTML;
+    document.body.classList.add('printing');
+    (window as any).omaTrack?.('tool_used', { tool: 'social-media-marketing-plan', action: 'print' });
+    window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
+  build();
+</script>

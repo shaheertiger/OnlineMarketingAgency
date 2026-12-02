@@ -1,0 +1,15 @@
+---
+import { PHONE } from '../config/site';
+interface Props { title?: string; text?: string }
+const { title = 'Want us to do it for you?', text = 'Plans from $499/month (CAD). Start with a free audit and a fixed monthly quote.' } = Astro.props;
+---
+<aside class="no-print my-10 rounded-2xl bg-ink p-7 text-white sm:flex sm:items-center sm:justify-between sm:gap-6">
+  <div>
+    <p class="text-xl font-extrabold">{title}</p>
+    <p class="mt-1 text-white/80">{text}</p>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-3 sm:mt-0 sm:shrink-0">
+    <a href="#audit-form" class="btn-primary">Free audit →</a>
+    <a href={PHONE.href} class="btn border border-white/30 text-white" data-track="phone">Call {PHONE.display}</a>
+  </div>
+</aside>

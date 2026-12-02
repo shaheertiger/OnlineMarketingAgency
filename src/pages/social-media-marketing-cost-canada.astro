@@ -1,0 +1,114 @@
+---
+import Article from '../layouts/Article.astro';
+import Cite from '../components/Cite.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const monthly = (h: number) => Math.round((h * 37.5 * 52) / 12).toLocaleString('en-CA');
+
+const faqs = [
+  {
+    q: 'How much does social media marketing cost per month?',
+    a: 'WebFX’s 2026 guide puts monthly social media services from an agency or freelancer at US$500–$5,000. Clutch reports an average of US$5,107 a month for projects reviewed on its platform. Our plans start at $499/month (CAD).',
+  },
+  {
+    q: 'How much do social media marketing packages cost?',
+    a: 'Packages usually fall within the same US$500–$5,000 monthly range (WebFX, 2026). The price moves with the number of platforms, posts per week, video, ads management and reporting. See our <a href="/social-media-marketing-packages/">packages comparison</a>.',
+  },
+  {
+    q: 'How much does a social media manager cost in Canada?',
+    a: 'Job Bank’s national median for a social media manager (NOC 10022) is $57.69/hour, and for a social media coordinator (NOC 11202) $36.42/hour (reference period 2024–2025). Full time, that is roughly $' + monthly(57.69) + ' and $' + monthly(36.42) + ' a month in wages before benefits.',
+  },
+  {
+    q: 'How much do social media freelancers charge?',
+    a: 'WebFX reports freelancer rates of US$35–$150 per hour (2026). Clutch reports US$25–$49 per hour as the most common rate for social media agencies listed on its site.',
+  },
+  {
+    q: 'Is social media marketing package pricing per platform?',
+    a: 'Often. WebFX quotes US$500–$5,000 per month per platform. Ask whether a package price covers one platform or several, and whether content is created separately for each.',
+  },
+  {
+    q: 'Does the price include paid ads?',
+    a: 'Usually not. Organic posting and paid ads are often priced separately, and ad spend is paid to Meta, TikTok or LinkedIn. See <a href="/facebook-ads-management/">Facebook ads management</a>.',
+  },
+];
+---
+<Article
+  path="/social-media-marketing-cost-canada/"
+  h1="How Much Does Social Media Marketing Cost in Canada? (US$500–$5,000/Month)"
+  kicker="Cost guide · 2026"
+  lead={`Social media marketing typically costs <strong>US$500 to US$5,000 per month</strong> from an agency or freelancer (WebFX, 2026), while hiring a social media coordinator in Canada costs a median of CA$36.42/hour in wages; our social media plans start at <strong>$499/month (CAD)</strong>.`}
+  faqs={faqs}
+  formName="Social media marketing cost guide"
+  formHeading="Get a fixed social media quote"
+  isArticle
+>
+  <p class="note"><strong>How to read this page:</strong> market figures come only from the named, dated sources linked below and listed on our <a href="/methodology/">methodology</a> page. US sources are shown in <strong>US$</strong> as published; Canadian wage data is in CA$. Figures marked <strong>“ours”</strong> are our own prices.</p>
+
+  <h2 id="summary">1. Social media marketing cost at a glance</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Option</th><th>Cost</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Agency or freelancer monthly services</td><td>US$500 – $5,000 / month</td><td><Cite id="webfx-smm" /></td></tr>
+        <tr><td>Per platform</td><td>US$500 – $5,000 / month per platform</td><td><Cite id="webfx-smm" /></td></tr>
+        <tr><td>Average monthly project cost (Clutch-listed agencies)</td><td>US$5,107 / month</td><td><Cite id="clutch-smm" /></td></tr>
+        <tr><td><strong>Our plans (ours)</strong></td><td><strong>From CA$499 / month</strong></td><td><a href="/social-media-management/">Social media marketing</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="by-provider">2. Cost by provider type</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Provider</th><th>Cost</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Freelancer</td><td>US$35 – $150 / hour</td><td><Cite id="webfx-smm" /></td></tr>
+        <tr><td>Agency (Clutch-listed)</td><td>US$25 – $49 / hour most common; US$5,107 / month average</td><td><Cite id="clutch-smm" /></td></tr>
+        <tr><td>In-house coordinator, Canada (NOC 11202)</td><td>CA$21.35 low · CA$36.42 median · CA$60.10 high / hour</td><td><Cite id="jobbank-11202" /></td></tr>
+        <tr><td>In-house manager, Canada (NOC 10022)</td><td>CA$36.06 low · CA$57.69 median · CA$88.94 high / hour</td><td><Cite id="jobbank-10022" /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Full time at the median, that is about CA${monthly(36.42)} a month for a coordinator and CA${monthly(57.69)} for a manager, in wages alone (our arithmetic: hourly × 37.5 × 52 ÷ 12). Benefits, software, design tools and ad spend are extra. Job Bank notes the NOC 11202 wages cover the whole occupational group, not only social media roles.</p>
+
+  <h2 id="by-tier">3. Social media marketing package cost by tier</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Tier</th><th>Typical scope</th><th>Where it sits in the US$500–$5,000 range</th></tr></thead>
+      <tbody>
+        <tr><td>Starter</td><td>1–2 platforms, a few posts a week, basic graphics, monthly report</td><td>Lower end</td></tr>
+        <tr><td>Growth</td><td>2–3 platforms, more posts, short videos, comment monitoring</td><td>Middle</td></tr>
+        <tr><td>Full service</td><td>3+ platforms, regular video, community management, paid ads management, detailed reporting</td><td>Upper end, or above it</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Tier scopes describe how packages are commonly built; the price band comes from <Cite id="webfx-smm" />.</p>
+
+  <h2 id="drivers">4. What drives the price</h2>
+  <ul>
+    <li><strong>Platforms:</strong> each platform needs its own format and community attention.</li>
+    <li><strong>Posting frequency:</strong> Quid's 2026 benchmark found a median of 3.69 Instagram posts and just under three Facebook posts per week across industries <Cite id="quid-bench" />.</li>
+    <li><strong>Content type:</strong> video costs more to make than graphics and captions.</li>
+    <li><strong>Community management:</strong> answering comments and messages takes daily time.</li>
+    <li><strong>Paid ads:</strong> management fee plus ad spend, usually priced separately.</li>
+    <li><strong>Reporting:</strong> simple monthly numbers versus full analytics and strategy calls.</li>
+  </ul>
+
+  <h2 id="scenarios">5. Realistic scenarios</h2>
+  <div class="tbl">
+    <table>
+      <caption>Illustrative, based on the sources above.</caption>
+      <thead><tr><th>Situation</th><th>Inputs</th><th>Monthly cost</th></tr></thead>
+      <tbody>
+        <tr><td>Café posting on Instagram</td><td>1 platform, agency or freelancer <Cite id="webfx-smm" /></td><td>US$500 – $5,000 (market)</td></tr>
+        <tr><td>Contractor using a freelancer 10 hours a month</td><td>10 h × US$35–$150 <Cite id="webfx-smm" /></td><td>US$350 – $1,500 (market)</td></tr>
+        <tr><td>Clinic hiring a part-time coordinator (20 h/week)</td><td>Median CA$36.42/h × 20 × 52 ÷ 12 <Cite id="jobbank-11202" /></td><td>≈ CA${Math.round(36.42 * 20 * 52 / 12).toLocaleString('en-CA')} in wages (market)</td></tr>
+        <tr><td>Our starting plan</td><td>Scope in your fixed quote</td><td><strong>From CA$499 (ours)</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="cheap">6. Is cheap social media marketing worth it?</h2>
+  <p>Low-cost plans can work if the posts are specific to your business and someone measures the results. Warning signs: generic stock posts, no plan, no report, and a long contract. Ask for a sample month before you sign. To plan your own, use our free <a href="/tools/social-media-marketing-plan/">social media marketing plan template</a>.</p>
+  <CtaBand title="Want a fixed social media price?" text="Free audit of your accounts, then a fixed monthly quote from $499/month (CAD)." />
+</Article>

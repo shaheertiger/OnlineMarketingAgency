@@ -1,0 +1,133 @@
+---
+import Article from '../layouts/Article.astro';
+import Cite from '../components/Cite.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+// In-house monthly wage = median hourly × 37.5 h × 52 weeks ÷ 12 (our arithmetic, wages only).
+const monthly = (h: number) => Math.round((h * 37.5 * 52) / 12).toLocaleString('en-CA');
+
+const faqs = [
+  {
+    q: 'How much does a marketing agency cost per month in Canada?',
+    a: 'Published ranges run from about US$1,000 to US$20,000+ per month (WebFX, 2026), and US$5,000–$50,000 for agencies listed on Clutch (2026). Single-service retainers for small businesses often start lower: in Ahrefs’ SEO survey, US$501–$1,000 a month was the most common retainer. Our plans start at $499/month (CAD).',
+  },
+  {
+    q: 'Why are most agency price guides in US dollars?',
+    a: 'The largest published pricing studies (Clutch, WebFX, Ahrefs) are American or global. We show their figures exactly as published, in US$, and use Canadian sources (Job Bank, GoDaddy Canada) where they exist.',
+  },
+  {
+    q: 'Is a freelancer cheaper than an agency?',
+    a: 'Usually per month, yes. In Ahrefs’ SEO survey, freelancers averaged US$1,348 a month versus US$3,209 for agencies. An agency gives you more people and continuity; a freelancer gives you one specialist.',
+  },
+  {
+    q: 'Is it cheaper to hire in-house?',
+    a: 'Only if you have enough work for a full-time person. Job Bank’s national median wage for a social media coordinator (NOC 11202) is $36.42/hour, about $' + monthly(36.42) + ' a month in wages before benefits, software and training.',
+  },
+  {
+    q: 'What is a reasonable marketing budget for a small business?',
+    a: 'Start from what a lead or customer is worth to you, then budget for one channel you can measure well. Our <a href="/free-audit/">free audit</a> gives you a fixed monthly quote to compare.',
+  },
+  {
+    q: 'Do agency fees include ad spend?',
+    a: 'Usually not. Most agencies charge a management fee, and ad spend is paid to Google or Meta. WebFX reports PPC management fees of typically 10–20% of ad spend. Always ask whether a quote includes ad spend.',
+  },
+];
+---
+<Article
+  path="/marketing-agency-cost-canada/"
+  h1="How Much Does a Marketing Agency Cost in Canada? (US$1,000–$20,000+/Month)"
+  kicker="Cost guide · 2026"
+  lead={`A marketing agency typically costs <strong>US$1,000 to US$20,000+ per month</strong> according to WebFX's 2026 pricing guide, while single-service retainers for small businesses often start around US$500–$1,000 a month; our own plans start at <strong>$499/month (CAD)</strong>.`}
+  faqs={faqs}
+  formName="Marketing agency cost guide"
+  formHeading="Get a fixed quote to compare"
+  isArticle
+>
+  <p class="note"><strong>How to read this page:</strong> market figures come only from the named, dated sources linked in each table and listed on our <a href="/methodology/">methodology</a> page. Most are US sources and are shown in <strong>US$</strong> as published. Figures marked <strong>“ours”</strong> are our own prices in Canadian dollars.</p>
+
+  <h2 id="summary">1. The short answer</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>What you buy</th><th>Published range</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>Digital marketing, all channels</td><td>US$1,000 – $20,000+ / month</td><td><Cite id="webfx-dm" /></td></tr>
+        <tr><td>Digital marketing agencies listed on Clutch</td><td>US$5,000 – $50,000 / month</td><td><Cite id="clutch-dm" /></td></tr>
+        <tr><td>Most popular SEO retainer</td><td>US$501 – $1,000 / month</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td><strong>Our plans (ours)</strong></td><td><strong>From CA$499 / month per service</strong></td><td><a href="/pricing/">Our pricing</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="by-service">2. Cost by service</h2>
+  <div class="tbl">
+    <table>
+      <caption>Monthly ranges from WebFX (modified September 2026), US$. Web design is a one-time cost.</caption>
+      <thead><tr><th>Service</th><th>Market range (US$)</th><th>Our plan (CA$, ours)</th></tr></thead>
+      <tbody>
+        <tr><td><a href="/seo-services/">SEO</a></td><td>$500 – $5,000 / month</td><td>From $499 / month</td></tr>
+        <tr><td><a href="/google-ads-management/">PPC / Google Ads</a></td><td>$1,500 – $15,000 / month</td><td>From $499 / month</td></tr>
+        <tr><td><a href="/social-media-management/">Social media</a></td><td>$750 – $7,000 / month</td><td>From $499 / month</td></tr>
+        <tr><td><a href="/facebook-ads-management/">Facebook ads</a></td><td>Included in social/PPC ranges above</td><td>From $499 / month</td></tr>
+        <tr><td><a href="/website-design/">Website design</a></td><td>$5,000 – $100,000+ one-time</td><td>Fixed quote</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Source: <Cite id="webfx-dm" />. WebFX sells these services, and its own FAQ quotes a different overall range, so treat these as one provider's view. For websites, GoDaddy Canada gives a lower Canadian range: CA$170–$5,000 for a brochure site <Cite id="godaddy-ca-web" />.</p>
+
+  <h2 id="by-provider">3. Cost by provider type: freelancer, agency or in-house</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Provider</th><th>Typical cost</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>SEO freelancer</td><td>US$1,348 / month average</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td>SEO agency</td><td>US$3,209 / month average</td><td><Cite id="ahrefs-seo" /></td></tr>
+        <tr><td>Social media freelancer</td><td>US$35 – $150 / hour</td><td><Cite id="webfx-smm" /></td></tr>
+        <tr><td>Digital marketing agency (Clutch-listed)</td><td>US$25 – $49 / hour (most common)</td><td><Cite id="clutch-dm" /></td></tr>
+        <tr><td>In-house social media coordinator, Canada</td><td>CA$36.42 / hour median (≈ CA${monthly(36.42)} / month in wages)</td><td><Cite id="jobbank-11202" /></td></tr>
+        <tr><td>In-house social media manager, Canada</td><td>CA$57.69 / hour median (≈ CA${monthly(57.69)} / month in wages)</td><td><Cite id="jobbank-10022" /></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Monthly in-house figures are our arithmetic: median hourly wage × 37.5 hours × 52 weeks ÷ 12. They exclude benefits, payroll taxes, software, training and management time.</p>
+
+  <h2 id="by-tier">4. Cost by tier</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Tier</th><th>Usually means</th><th>Where it sits in published ranges</th></tr></thead>
+      <tbody>
+        <tr><td>Starter</td><td>One service, one platform or campaign, monthly report</td><td>Low end: around US$500–$1,000 / month for a single service (WebFX SEO and social ranges start at US$500–$750; Ahrefs’ most common SEO retainer is US$501–$1,000)</td></tr>
+        <tr><td>Growth</td><td>Two or three services, more content, more campaigns</td><td>Middle: low thousands of US$ / month (WebFX PPC agency fees around US$1,000–$3,000)</td></tr>
+        <tr><td>Full service</td><td>All channels, video, multiple locations, a dedicated team</td><td>High end: US$5,000–$50,000 / month for Clutch-listed agencies</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="scenarios">5. Realistic scenarios</h2>
+  <div class="tbl">
+    <table>
+      <caption>Illustrative. Market costs are from the sources above; ad spend is an example input you choose.</caption>
+      <thead><tr><th>Situation</th><th>Inputs</th><th>Monthly cost (market)</th></tr></thead>
+      <tbody>
+        <tr><td>Local service business, Google Ads only</td><td>US$2,000 ad spend; fee at 10–20% of spend <Cite id="webfx-ppc" /></td><td>US$2,200 – $2,400 including ad spend</td></tr>
+        <tr><td>Clinic wanting to rank on Google</td><td>SEO retainer at the most popular rate <Cite id="ahrefs-seo" /></td><td>US$501 – $1,000</td></tr>
+        <tr><td>Shop posting on Instagram and Facebook</td><td>Agency or freelancer package <Cite id="webfx-smm" /></td><td>US$500 – $5,000</td></tr>
+        <tr><td>Hiring a coordinator in-house (Canada)</td><td>Median wage, full time <Cite id="jobbank-11202" /></td><td>≈ CA${monthly(36.42)} in wages alone</td></tr>
+        <tr><td>Multi-channel agency retainer</td><td>Clutch-listed agency <Cite id="clutch-dm" /></td><td>US$5,000 – $50,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Ours:</strong> each of these single-channel scenarios starts at <strong>CA$499/month</strong> with us (for ads, your quote states how ad spend is handled). <a href="/pricing/">See our pricing</a>.</p>
+
+  <h2 id="ad-spend">6. Management fee vs ad spend</h2>
+  <p>For paid ads there are two costs: the management fee (what the agency charges) and the ad spend (what Google or Meta charges for clicks). WebFX reports PPC management fees of “typically 10% – 20% of your ad spend”, or agency fees around US$1,000–$3,000 a month <Cite id="webfx-ppc" />. Clutch reports an average monthly cost of US$7,165 for PPC projects on its platform <Cite id="clutch-ppc" />. Always check which of the two a quote covers.</p>
+
+  <h2 id="choose">7. How to compare agency quotes</h2>
+  <ol>
+    <li><strong>Scope in writing:</strong> number of campaigns, posts, pages or platforms each month.</li>
+    <li><strong>Ad spend:</strong> included or separate, and who owns the ad account.</li>
+    <li><strong>Term:</strong> month to month, or a minimum.</li>
+    <li><strong>Reporting:</strong> leads and cost per lead, not only clicks and likes.</li>
+    <li><strong>Proof:</strong> real case studies with numbers and dates.</li>
+  </ol>
+  <CtaBand title="Want a number for your business?" text="Free audit, then a fixed monthly quote from $499/month (CAD)." />
+</Article>

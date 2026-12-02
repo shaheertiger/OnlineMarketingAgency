@@ -1,0 +1,81 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import Cite from '../components/Cite.astro';
+import { OWNER } from '../config/owner';
+
+const faqs = [
+  {
+    q: 'How much does website design cost for a small business in Canada?',
+    a: (OWNER.websitePrice ? `Our website design is ${OWNER.websitePrice.label}. ` : 'Our website design is priced as a fixed quote after a free audit. ') +
+      'GoDaddy Canada puts a brochure website at $170 (AI-built) to $5,000 (bespoke) and small-to-medium e-commerce at $5,000–$10,000 (CAD, April 2026).',
+  },
+  {
+    q: 'How long does it take to build a small business website?',
+    a: 'It depends mostly on how quickly the content (text, photos, logo) is ready. Your quote includes a timeline once we know the number of pages and features.',
+  },
+  {
+    q: 'Will my website be mobile-friendly?',
+    a: 'Yes. We design for phones first, because that is where most local searches and calls happen, then make sure it works on desktop.',
+  },
+  {
+    q: 'Do you write the website content?',
+    a: 'We can. Clear content that answers what customers ask is what makes a site rank and convert. Whether content writing is part of your project is set out in the quote.',
+  },
+  {
+    q: 'Can you redesign my existing website?',
+    a: 'Yes. We start by checking what already works (pages that rank, pages that bring leads) so a redesign does not lose them.',
+  },
+  {
+    q: 'Do you include SEO with the website?',
+    a: 'Every site we build has the SEO basics: fast pages, clean titles and descriptions, headings, schema and a sitemap. Ongoing SEO is a separate <a href="/seo-services/">monthly service</a>.',
+  },
+];
+---
+<ServiceLayout
+  path="/website-design/"
+  h1="Website Design for Small Businesses in Canada"
+  lead={`We design fast, mobile-first websites for small businesses across Canada, built to turn visitors into calls and quote requests, ${OWNER.websitePrice ? `<strong>${OWNER.websitePrice.label}</strong>` : 'with <strong>one fixed price in writing</strong> before any work starts'}. Send your current site (or your idea) for a free audit.`}
+  serviceName="Website design"
+  serviceType="Website design and development"
+  short="website"
+  monthly={false}
+  faqs={faqs}
+  related={[
+    { label: 'SEO services', href: '/seo-services/' },
+    { label: 'Google Ads management', href: '/google-ads-management/' },
+    { label: 'Free marketing audit', href: '/free-audit/' },
+    { label: 'Pricing', href: '/pricing/' },
+  ]}
+>
+  <h2 id="what">What a small business website needs</h2>
+  <ul>
+    <li><strong>Your phone number and a clear call to action</strong> at the top of every page, with click-to-call on mobile.</li>
+    <li><strong>One page per service,</strong> each answering what it is, who it's for, the price (or how pricing works) and how to start.</li>
+    <li><strong>Speed:</strong> pages that load quickly on a phone.</li>
+    <li><strong>Trust:</strong> real photos, real people, real reviews and case studies, never stock “team” photos.</li>
+    <li><strong>A simple contact form</strong> that actually reaches your inbox, plus tracking so you know where leads came from.</li>
+    <li><strong>SEO basics:</strong> titles, descriptions, headings, schema and a sitemap.</li>
+  </ul>
+
+  <h2 id="how">How our website design process works</h2>
+  <ol>
+    <li><strong>Audit:</strong> your current site (if any), your competitors and what your customers search for.</li>
+    <li><strong>Fixed quote:</strong> pages, features and timeline in writing.</li>
+    <li><strong>Design and content:</strong> page structure first, then design, then copy.</li>
+    <li><strong>Build and test:</strong> on real phones, with forms and tracking tested end to end.</li>
+    <li><strong>Launch:</strong> redirects from old URLs that still matter, Search Console set up and the sitemap submitted.</li>
+  </ol>
+
+  <h2 id="cost">What websites cost in Canada</h2>
+  <div class="tbl">
+    <table>
+      <caption>Source: GoDaddy Canada, published April 22, 2026 (CAD). GoDaddy sells website builders.</caption>
+      <thead><tr><th>Type of site</th><th>Typical one-time cost (CAD)</th></tr></thead>
+      <tbody>
+        <tr><td>Brochure website (AI-built to bespoke)</td><td>$170 – $5,000</td></tr>
+        <tr><td>Small-to-medium e-commerce</td><td>$5,000 – $10,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Source: <Cite id="godaddy-ca-web" />. Clutch reports that most web design projects reviewed on its site cost less than US$10,000 <Cite id="clutch-web" />. Your price depends on the number of pages, custom features, content writing and integrations.</p>
+</ServiceLayout>

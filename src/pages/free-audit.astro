@@ -1,0 +1,42 @@
+---
+import Article from '../layouts/Article.astro';
+import { OWNER } from '../config/owner';
+import { PHONE } from '../config/site';
+const faqs = [
+  { q: 'Is the free marketing audit really free?', a: 'Yes. There is no charge and no obligation. If you like the plan, you get a fixed monthly quote; if not, keep the review.' },
+  { q: 'What do I need to send?', a: 'Your website address and a sentence on what you sell and who your customers are. If you run ads or social accounts, mention them.' },
+  { q: 'What do I get back?', a: 'A written review of your website, Google presence, ads and social accounts (whatever applies), what we would change first, and a fixed monthly quote starting at $499/month (CAD).' },
+  { q: 'How long does it take?', a: OWNER.auditTurnaround ? `Usually ${OWNER.auditTurnaround}.` : 'We will tell you when to expect it when we confirm we have your request.' },
+  { q: 'Do I have to give you access to my accounts?', a: 'No. The first review uses what is public. For a deeper look inside a Google Ads or Meta account, you can choose to give access later.' },
+];
+---
+<Article
+  path="/free-audit/"
+  h1="Free Marketing Audit: A Written Review and a Fixed Monthly Quote"
+  kicker="Free · no obligation"
+  lead={`Send your website and what you sell; you get a <strong>written review</strong> of your marketing and a <strong>fixed monthly quote</strong>, with plans from $499/month (CAD). Fill in the form below or call <a href="${PHONE.href}" data-track="phone">${PHONE.display}</a>.`}
+  faqs={faqs}
+  formName="Free audit"
+  formHeading="Request your free audit"
+>
+  <h2 id="what">What we review</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Area</th><th>What we look at</th></tr></thead>
+      <tbody>
+        <tr><td>Website</td><td>Speed on mobile, clarity of your offer, calls to action, contact form and tracking</td></tr>
+        <tr><td>Google search</td><td>What you rank for, your Google Business Profile, technical SEO issues</td></tr>
+        <tr><td>Google Ads (if any)</td><td>Tracking, wasted spend, keywords and ads</td></tr>
+        <tr><td>Social media</td><td>Profiles, posting pace, content and what competitors do</td></tr>
+        <tr><td>Facebook/Instagram ads (if any)</td><td>Tracking, audiences, offers and creative</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2 id="get">What you get</h2>
+  <ol>
+    <li>A written review: what works, what doesn't, and what to fix first.</li>
+    <li>A plan: which services we would recommend for your goal, and why.</li>
+    <li>A fixed monthly quote from $499/month (CAD), with the scope in writing.</li>
+  </ol>
+  <p>Want to compare first? See <a href="/pricing/">pricing</a> or our <a href="/marketing-agency-cost-canada/">agency cost guide</a>.</p>
+</Article>

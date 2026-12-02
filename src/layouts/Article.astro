@@ -1,0 +1,49 @@
+---
+// Long-form pages: pricing, cost guides, guides, tools, trust pages.
+import Base from './Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import { pageByPath } from '../data/pages';
+import { article } from '../lib/schema';
+import { BRAND, OWNER } from '../config/owner';
+
+interface Props {
+  path: string;
+  h1: string;
+  /** Answer-first opening sentence(s), HTML allowed. */
+  lead?: string;
+  kicker?: string;
+  faqs?: { q: string; a: string }[];
+  /** Name used for "New lead: …"; omit to hide the form. */
+  formName?: string;
+  formHeading?: string;
+  formIntro?: string;
+  /** Add Article schema + "Updated" byline. */
+  isArticle?: boolean;
+  schema?: Record<string, unknown>[];
+  wide?: boolean;
+}
+const { path, h1, lead, kicker, faqs, formName, formHeading, formIntro, isArticle = false, schema = [], wide = false } = Astro.props;
+const meta = pageByPath(path);
+const nodes = [...(isArticle ? [article(meta, { headline: h1 })] : []), ...schema];
+const updated = new Date(meta.updated + 'T12:00:00Z').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const author = OWNER.people[0]?.name ?? `the ${BRAND} team`;
+---
+<Base path={path} schema={nodes}>
+  <header class:list={[wide ? 'wrap' : 'narrow', 'pt-8 pb-2']}>
+    {kicker && <p class="kicker">{kicker}</p>}
+    <h1 class="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">{h1}</h1>
+    {lead && <p class="mt-5 text-lg leading-relaxed text-ink-soft sm:text-xl" set:html={lead} />}
+    {isArticle && (
+      <p class="mt-4 text-sm text-ink-soft">
+        By {author} · Updated <time datetime={meta.updated}>{updated}</time> · <a href="/editorial-policy/" class="underline">Editorial policy</a> · <a href="/methodology/" class="underline">Sources</a>
+      </p>
+    )}
+  </header>
+  <div class:list={[wide ? 'wrap' : 'narrow', 'prose pb-6']}>
+    <slot />
+  </div>
+  <slot name="after" />
+  {faqs && faqs.length > 0 && <Faq faqs={faqs} />}
+  {formName && <LeadForm pageName={formName} path={path} heading={formHeading} intro={formIntro} />}
+</Base>

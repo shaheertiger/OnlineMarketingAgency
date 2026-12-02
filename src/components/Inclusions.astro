@@ -1,0 +1,19 @@
+---
+// "What's included at $499" table. Rows come ONLY from src/config/owner.ts.
+// Until the owner confirms them, a short honest note is shown instead.
+import type { Inclusions } from '../config/owner';
+import { OWNER } from '../config/owner';
+interface Props { data: Inclusions | null; service: string }
+const { data, service } = Astro.props;
+---
+{data ? (
+  <div class="tbl">
+    <table>
+      <caption>What's included in the {service} plan at $499/month (CAD){OWNER.minimumTerm ? `. Term: ${OWNER.minimumTerm}.` : '.'}</caption>
+      <thead><tr><th scope="col">Included</th><th scope="col">Details</th></tr></thead>
+      <tbody>{data.rows.map(([a, b]) => <tr><td class="font-semibold text-ink">{a}</td><td>{b}</td></tr>)}</tbody>
+    </table>
+  </div>
+) : (
+  <p class="note">The exact scope at $499/month (for example how many campaigns, posts or pages, and how often we report) is written into your fixed quote after the free audit, so you know what you get before you pay anything.</p>
+)}

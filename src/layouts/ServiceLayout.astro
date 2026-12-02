@@ -1,0 +1,95 @@
+---
+import Base from './Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import Inclusions from '../components/Inclusions.astro';
+import { OWNER, hasCaseStudies, type Inclusions as Inc } from '../config/owner';
+import { PHONE } from '../config/site';
+import { pageByPath } from '../data/pages';
+import { service } from '../lib/schema';
+
+interface Props {
+  path: string;
+  h1: string;
+  /** Answer-first opening sentence(s), HTML allowed. */
+  lead: string;
+  serviceName: string;
+  serviceType: string;
+  /** Short name used in "New lead: …" and the case-study filter. */
+  short: string;
+  inclusions?: Inc | null;
+  /** Monthly service at $499 (false for website design). */
+  monthly?: boolean;
+  /** Ads pages show the ad-spend section once the owner confirms the model. */
+  ads?: boolean;
+  faqs: { q: string; a: string }[];
+  related: { label: string; href: string }[];
+}
+const { path, h1, lead, serviceName, serviceType, short, inclusions = null, monthly = true, ads = false, faqs, related } = Astro.props;
+const meta = pageByPath(path);
+const cases = OWNER.caseStudies.filter((c) => c.services.some((s) => s.toLowerCase().includes(short.toLowerCase())));
+const priceLabel = monthly ? 'From $499/month (CAD)' : (OWNER.websitePrice?.label ?? 'Fixed quote after a free audit');
+---
+<Base path={path} schema={[service({ name: serviceName, serviceType, path, description: meta.description, monthly: monthly || !!OWNER.websitePrice })]}>
+  <section class="border-b border-line">
+    <div class="wrap grid gap-10 py-10 md:py-14 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+      <div>
+        <p class="kicker">{priceLabel}</p>
+        <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">{h1}</h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink-soft sm:text-xl" set:html={lead} />
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#audit-form" class="btn-primary text-lg">Get a free audit</a>
+          <a href={PHONE.href} class="btn-ghost text-lg" data-track="phone">Call {PHONE.display}</a>
+        </div>
+      </div>
+      <div class="card">
+        <p class="text-sm font-bold uppercase tracking-widest text-ink-soft">Price</p>
+        <p class="mt-1 text-3xl font-extrabold">{monthly ? '$499' : (OWNER.websitePrice ? OWNER.websitePrice.label : 'Fixed quote')}{monthly && <span class="text-base font-semibold text-ink-soft">/month CAD</span>}</p>
+        <p class="mt-2 text-sm text-ink-soft">{monthly ? 'Starting price. Bigger scopes get a custom quote. You see the fixed monthly price before you agree to anything.' : 'You get one fixed price in writing after the free audit, before any work starts.'}</p>
+        <a href="/pricing/" class="mt-3 inline-block text-sm font-semibold text-maple">Compare all prices →</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="narrow prose py-6">
+    <slot />
+
+    <h2 id="included">{monthly ? `What's included at $499/month` : 'What you get'}</h2>
+    <Inclusions data={inclusions} service={serviceName} />
+
+    <h2 id="pricing">Pricing</h2>
+    {monthly ? (
+      <>
+        <p>{serviceName} starts at <strong>$499/month (CAD)</strong>. Higher tiers (more campaigns, more platforms, more content or more locations) are a custom quote, written down before any work starts.{OWNER.minimumTerm && ` Term: ${OWNER.minimumTerm}.`}</p>
+        <p>To see every service side by side, go to <a href="/pricing/">pricing</a>. For what other providers charge, see our <a href="/marketing-agency-cost-canada/">marketing agency cost guide</a>, built from named, dated sources.</p>
+      </>
+    ) : (
+      <p>{OWNER.websitePrice ? `${OWNER.websitePrice.label}.` : 'Website design is priced as a fixed quote for your project.'} The quote lists every page and feature, so there are no surprises. See also <a href="/pricing/">pricing</a>.</p>
+    )}
+
+    {ads && OWNER.adSpend && (
+      <>
+        <h2 id="ad-spend">Ad spend vs management fee</h2>
+        <p>Two different costs: <strong>ad spend</strong> is what the ad platform charges for clicks or views; the <strong>management fee</strong> is what you pay us to run the account.</p>
+        {OWNER.adSpend === 'separate'
+          ? <p>Our $499/month is the management fee only. Your ad spend is separate and is paid to the ad platform (Google or Meta).</p>
+          : <p>Our $499/month plan includes the ad spend set out in your quote.</p>}
+      </>
+    )}
+
+    <h2 id="proof">Proof</h2>
+    {cases.length ? (
+      <ul>{cases.map((c) => <li><a href={`/case-studies/${c.slug}/`}>{c.title}</a>: {c.summary}</li>)}</ul>
+    ) : (
+      <p>We only publish results from real clients who have given permission, with real numbers and dates. {hasCaseStudies() ? <>See all <a href="/case-studies/">case studies</a>.</> : <>Our first {short} case study is on its way. Until then, the <a href="/free-audit/">free audit</a> is the best proof: it shows you exactly what we would change, in writing, before you pay anything.</>}</p>
+    )}
+
+    <h2 id="related">Related</h2>
+    <ul>
+      {related.map((r) => <li><a href={r.href}>{r.label}</a></li>)}
+    </ul>
+  </div>
+
+  <Faq faqs={faqs} />
+  <LeadForm pageName={serviceName} path={path} heading={`Get a free ${short} audit`} />
+</Base>

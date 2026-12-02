@@ -1,0 +1,50 @@
+---
+import { PHONE, ALL_SERVICES } from '../config/site';
+import { BRAND } from '../config/owner';
+interface Props { current: string }
+const { current } = Astro.props;
+const nav = [
+  { label: 'Pricing', href: '/pricing/' },
+  { label: 'Free Tools', href: '/tools/' },
+  { label: 'Case Studies', href: '/case-studies/' },
+  { label: 'About', href: '/about/' },
+];
+const isCurrent = (href: string) => current === href || (href !== '/' && current.startsWith(href));
+---
+<header class="site sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+  <div class="wrap flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2 font-extrabold tracking-tight text-ink no-underline" aria-label={`${BRAND} home`}>
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#c8102e"/><path d="M9 21.5 14 15l3.5 3.5L23 11" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="hidden sm:inline">{BRAND}</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-6 text-[0.95rem] font-medium lg:flex">
+      <details class="group relative">
+        <summary class="flex cursor-pointer list-none items-center gap-1 hover:text-maple">Services <span aria-hidden="true" class="text-xs">▾</span></summary>
+        <ul class="absolute left-0 top-8 w-64 rounded-xl border border-line bg-white p-2 shadow-lg">
+          {ALL_SERVICES.map((s) => (
+            <li><a href={s.href} class="block rounded-lg px-3 py-2 no-underline hover:bg-sand" aria-current={current === s.href ? 'page' : undefined}>{s.name}</a></li>
+          ))}
+        </ul>
+      </details>
+      {nav.map((n) => (
+        <a href={n.href} class:list={['no-underline hover:text-maple', isCurrent(n.href) && 'text-maple']} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href={PHONE.href} class="font-semibold text-ink no-underline hover:text-maple" data-track="phone"><span class="text-sm sm:text-base">{PHONE.display}</span></a>
+      <a href="/free-audit/" class="btn-primary !px-3 !py-2 text-sm sm:!px-4"><span class="sm:hidden">Free Audit</span><span class="hidden sm:inline">Get a Free Audit</span></a>
+      <details class="relative lg:hidden">
+        <summary class="cursor-pointer list-none rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold" aria-label="Menu">Menu</summary>
+        <div class="absolute right-0 top-12 w-72 rounded-xl border border-line bg-white p-3 shadow-lg">
+          <p class="px-3 pb-1 pt-2 text-xs font-bold uppercase tracking-widest text-ink-soft">Services</p>
+          {ALL_SERVICES.map((s) => <a href={s.href} class="block rounded-lg px-3 py-2 no-underline hover:bg-sand">{s.name}</a>)}
+          <hr class="my-2 border-line" />
+          {nav.map((n) => <a href={n.href} class="block rounded-lg px-3 py-2 no-underline hover:bg-sand">{n.label}</a>)}
+          <a href={PHONE.href} class="mt-2 block rounded-lg bg-sand px-3 py-2 font-semibold no-underline" data-track="phone">Call {PHONE.display}</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

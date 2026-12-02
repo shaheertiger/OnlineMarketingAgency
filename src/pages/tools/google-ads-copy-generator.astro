@@ -1,0 +1,229 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { webApplication } from '../../lib/schema';
+import { pageByPath } from '../../data/pages';
+
+const path = '/tools/google-ads-copy-generator/';
+const meta = pageByPath(path);
+const faqs = [
+  {
+    q: 'What are the Google Ads character limits?',
+    a: 'For responsive search ads, headlines can be up to 30 characters, descriptions up to 90 characters and each of the two display paths up to 15 characters. You need at least 3 headlines (up to 15) and at least 2 descriptions (up to 4). Source: Google Ads Help, “About responsive search ads”.',
+  },
+  {
+    q: 'How many headlines should I write?',
+    a: 'Google requires at least 3 and allows up to 15. More good, different headlines give Google more combinations to test. This tool drafts 5 to start; add your own until you have 8–15.',
+  },
+  {
+    q: 'Is this PPC ad generator free?',
+    a: 'Yes. It runs in your browser, needs no sign-up, and nothing you type is sent to us.',
+  },
+  {
+    q: 'Does the preview show exactly how my ad will look?',
+    a: 'No preview can. Google chooses which headlines and descriptions to show, and in what order, based on the search and the device. Use the preview to check that any combination reads well.',
+  },
+  {
+    q: 'What makes a good PPC ad?',
+    a: 'Match the search (put the keyword in a headline), say where you work, give a concrete reason to choose you (price, speed, guarantee you actually offer) and tell people what to do next.',
+  },
+  {
+    q: 'Can you write and run the ads for me?',
+    a: 'Yes. Our <a href="/google-ads-management/">Google Ads management</a> starts at $499/month (CAD), and starts with a free audit.',
+  },
+];
+---
+<Article
+  path={path}
+  h1="Free Google Ads Copy Generator (with Ad Preview)"
+  kicker="Free tool · runs in your browser"
+  lead="Type what you sell and where, and this free PPC ad generator drafts <strong>5 headlines (up to 30 characters)</strong> and <strong>3 descriptions (up to 90 characters)</strong> for a Google responsive search ad, with live character counters and a search-ad preview you can edit."
+  faqs={faqs}
+  formName="Google Ads copy generator"
+  formHeading="Want us to run your Google Ads?"
+  formIntro="From $499/month (CAD). Send your website for a free audit and a fixed monthly quote."
+  schema={[webApplication({ name: 'Google Ads Copy Generator', path, description: meta.description })]}
+  wide
+>
+  <noscript><p class="note">This tool needs JavaScript. The guide below explains how to write the ads by hand.</p></noscript>
+
+  <div id="adgen" class="not-prose grid gap-8 lg:grid-cols-2">
+    <div id="adgen-form" class="card grid gap-4 self-start">
+      <h2 class="!m-0 text-xl font-extrabold text-ink">1. Your business</h2>
+      <div class="field"><label for="g-biz">Business name</label><input id="g-biz" value="Northside Plumbing" maxlength="40" /></div>
+      <div class="field"><label for="g-svc">Main service or keyword</label><input id="g-svc" value="Plumber" maxlength="40" /></div>
+      <div class="field"><label for="g-loc">City or area (optional)</label><input id="g-loc" value="Halifax" maxlength="30" /></div>
+      <div class="field"><label for="g-usp">What makes you different (comma-separated)</label><input id="g-usp" value="Licensed and insured, Upfront pricing, Open 7 days" maxlength="160" /></div>
+      <div class="field"><label for="g-cta">Call to action</label>
+        <select id="g-cta"><option>Call Now</option><option>Book Online</option><option selected>Get a Free Quote</option><option>Request a Visit</option><option>Shop Now</option><option>Learn More</option></select>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class="field sm:col-span-1"><label for="g-url">Website</label><input id="g-url" value="northsideplumbing.ca" maxlength="60" /></div>
+        <div class="field"><label for="g-p1">Path 1</label><input id="g-p1" value="plumber" maxlength="15" /></div>
+        <div class="field"><label for="g-p2">Path 2</label><input id="g-p2" value="halifax" maxlength="15" /></div>
+      </div>
+      <button id="g-go" type="button" class="btn-primary">Generate ad copy</button>
+      <p class="text-xs text-ink-soft">Nothing you type leaves your browser. The example values are fictional.</p>
+    </div>
+
+    <div class="grid gap-6">
+      <div class="card">
+        <h2 class="!m-0 text-xl font-extrabold text-ink">2. Edit your copy</h2>
+        <p class="mt-1 text-sm text-ink-soft">Headlines max 30 characters · descriptions max 90 characters <Cite id="google-rsa" /></p>
+        <div id="g-heads" class="mt-4 grid gap-2"></div>
+        <div id="g-descs" class="mt-4 grid gap-2"></div>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button id="g-shuffle" type="button" class="btn-ghost !py-2 text-sm">Shuffle options</button>
+          <button id="g-copy" type="button" class="btn-ghost !py-2 text-sm">Copy all</button>
+          <span id="g-copied" class="hidden self-center text-sm font-semibold text-pine" role="status">Copied</span>
+        </div>
+      </div>
+      <div class="card" aria-live="polite">
+        <h2 class="!m-0 text-xl font-extrabold text-ink">3. Search ad preview</h2>
+        <div class="mt-4 rounded-lg border border-line p-4 font-[arial,sans-serif]">
+          <p class="text-xs text-ink"><strong>Sponsored</strong></p>
+          <p class="mt-1 text-sm text-[#202124]"><span id="pv-url"></span></p>
+          <p id="pv-head" class="mt-1 text-xl leading-snug text-[#1a0dab]"></p>
+          <p id="pv-desc" class="mt-1 text-sm text-[#4d5156]"></p>
+        </div>
+        <p class="mt-2 text-xs text-ink-soft">Illustration only. Google decides which headlines and descriptions to show.</p>
+      </div>
+    </div>
+  </div>
+
+  <CtaBand title="Want us to do it?" text="From $499/mo, free audit →" />
+
+  <h2 id="limits">Google Ads character limits</h2>
+  <div class="tbl">
+    <table>
+      <caption>Responsive search ads. Source: Google Ads Help, “About responsive search ads” (checked December 2, 2026).</caption>
+      <thead><tr><th>Field</th><th>Max characters</th><th>How many</th></tr></thead>
+      <tbody>
+        <tr><td>Headline</td><td>30</td><td>3 to 15</td></tr>
+        <tr><td>Description</td><td>90</td><td>2 to 4</td></tr>
+        <tr><td>Display path (×2)</td><td>15 each</td><td>Optional</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Source: <Cite id="google-rsa" />.</p>
+
+  <h2 id="how">How to write PPC ad copy that gets clicks</h2>
+  <ol>
+    <li><strong>Repeat the search.</strong> Put the main keyword in at least one headline, so the ad visibly matches what was searched.</li>
+    <li><strong>Say where.</strong> “Plumber in Halifax” beats “Plumber” for a local search.</li>
+    <li><strong>Give a real reason.</strong> Upfront pricing, licensing, opening hours, a guarantee: only what you really offer.</li>
+    <li><strong>One action.</strong> End with a clear call to action: call, book or get a quote.</li>
+    <li><strong>Write different headlines.</strong> Google combines them, so avoid near-duplicates.</li>
+    <li><strong>Check the landing page.</strong> The page should repeat the promise in the ad.</li>
+  </ol>
+
+  <h2 id="examples">PPC ad examples</h2>
+  <div class="tbl">
+    <table>
+      <caption>Fictional businesses, written to the 30/90 limits.</caption>
+      <thead><tr><th>Business</th><th>Headlines</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Dental clinic</td><td>Dentist in Kelowna · New Patients Welcome · Evening Appointments</td><td>Cleanings, fillings and emergency visits. Direct billing to most insurers. Book online.</td></tr>
+        <tr><td>Accountant</td><td>Small Business Accountant · Fixed Monthly Fees · Bookkeeping and Tax</td><td>Bookkeeping, payroll and year-end for Canadian small businesses. Get a free quote today.</td></tr>
+        <tr><td>Landscaper</td><td>Landscaping in Ottawa · Free On-Site Estimates · Patios, Sod and Gardens</td><td>Design and installation for Ottawa homes. Written quotes, clean job sites. Call today.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Read more about <a href="/google-ads-management/">Google Ads management</a>, or compare costs in our <a href="/marketing-agency-cost-canada/">agency cost guide</a>.</p>
+</Article>
+
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const val = (id: string) => ($<HTMLInputElement>(id).value || '').trim();
+  const H = 30, D = 90;
+  let seed = 0;
+  let used = false;
+
+  const SMALL = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to']);
+  const tc = (s: string) =>
+    s.replace(/\s+/g, ' ').trim().split(' ')
+      .map((w, i) => (i > 0 && SMALL.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)))
+      .join(' ');
+
+  function candidates() {
+    const biz = val('g-biz'), svc = val('g-svc'), loc = val('g-loc'), cta = val('g-cta');
+    const usps = val('g-usp').split(',').map((s) => s.trim()).filter(Boolean);
+    const heads = [
+      loc && `${svc} in ${loc}`, `${svc} ${loc}`.trim(), loc && `${loc} ${svc}`, `Trusted ${svc}`, biz,
+      ...usps, cta, `${cta} Today`, loc && `Serving ${loc}`, `Local ${svc}`, `${svc} Near You`, `Call ${biz}`,
+      `${biz} ${loc}`.trim(), `Top-Rated ${svc}`.replace('Top-Rated', 'Experienced'), `${svc} Services`,
+    ].filter(Boolean).map((s) => tc(s as string));
+    const u = (i: number) => usps[i] || usps[0] || '';
+    const descs = [
+      `${biz}: ${svc.toLowerCase()} ${loc ? `in ${loc}` : 'near you'}. ${u(0)}. ${cta}.`,
+      `${u(0)}. ${u(1)}. ${cta} from ${biz}.`,
+      `Looking for a ${svc.toLowerCase()}${loc ? ` in ${loc}` : ''}? ${u(1) || u(0)}. ${cta} today.`,
+      `${u(2) || u(0)}. Friendly, local ${svc.toLowerCase()} service. ${cta}.`,
+      `${biz} makes it easy. ${usps.slice(0, 2).join(', ')}. ${cta}.`,
+      `${svc} ${loc ? `in ${loc}` : ''}: ${usps.join(', ')}.`,
+    ].map((s) => s.replace(/\s+/g, ' ').replace(/\s\./g, '.').replace(/\.\./g, '.').trim());
+    const uniq = (a: string[], max: number) => [...new Set(a)].filter((s) => s.length > 3 && s.length <= max);
+    return { heads: uniq(heads, H), descs: uniq(descs, D) };
+  }
+
+  function rotate<T>(a: T[], n: number) {
+    if (!a.length) return a;
+    const k = n % a.length;
+    return [...a.slice(k), ...a.slice(0, k)];
+  }
+
+  function row(kind: 'h' | 'd', i: number, text: string) {
+    const max = kind === 'h' ? H : D;
+    const id = `${kind}${i}`;
+    const label = kind === 'h' ? `Headline ${i + 1}` : `Description ${i + 1}`;
+    return `<div class="field"><label for="${id}" class="flex justify-between"><span>${label}</span><span class="cnt font-mono text-xs" data-for="${id}"></span></label>
+      ${kind === 'h' ? `<input id="${id}" data-max="${max}" />` : `<textarea id="${id}" rows="2" data-max="${max}"></textarea>`}</div>`;
+  }
+
+  function render() {
+    const { heads, descs } = candidates();
+    const hs = rotate(heads, seed).slice(0, 5);
+    const ds = rotate(descs, seed).slice(0, 3);
+    $('g-heads').innerHTML = hs.map((t, i) => row('h', i, t)).join('');
+    $('g-descs').innerHTML = ds.map((t, i) => row('d', i, t)).join('');
+    hs.forEach((t, i) => ($<HTMLInputElement>(`h${i}`).value = t));
+    ds.forEach((t, i) => ($<HTMLTextAreaElement>(`d${i}`).value = t));
+    document.querySelectorAll<HTMLInputElement>('#adgen [data-max]').forEach((el) => el.addEventListener('input', update));
+    update();
+    if (used) (window as any).omaTrack?.('tool_used', { tool: 'google-ads-copy-generator' });
+    used = true;
+  }
+
+  function update() {
+    document.querySelectorAll<HTMLInputElement>('#adgen [data-max]').forEach((el) => {
+      const n = el.value.length, max = Number(el.dataset.max);
+      const c = document.querySelector<HTMLElement>(`.cnt[data-for="${el.id}"]`)!;
+      c.textContent = `${n}/${max}`;
+      c.style.color = n > max ? '#a00d25' : '#33415c';
+      el.style.borderColor = n > max ? '#c8102e' : '';
+    });
+    const get = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value.trim() || '';
+    const url = val('g-url').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+    const p = [val('g-p1'), val('g-p2')].filter(Boolean).map((s) => s.slice(0, 15));
+    $('pv-url').textContent = [url || 'example.ca', ...p].join(' › ');
+    $('pv-head').textContent = [get('h0'), get('h1'), get('h2')].filter(Boolean).join(' | ');
+    $('pv-desc').textContent = [get('d0'), get('d1')].filter(Boolean).join(' ');
+  }
+
+  $('g-go').addEventListener('click', () => { seed = 0; render(); });
+  $('g-shuffle').addEventListener('click', () => { seed++; render(); });
+  ['g-url', 'g-p1', 'g-p2'].forEach((id) => $(id).addEventListener('input', update));
+  $('g-copy').addEventListener('click', async () => {
+    const lines: string[] = [];
+    document.querySelectorAll<HTMLInputElement>('#g-heads [data-max]').forEach((el, i) => lines.push(`Headline ${i + 1}: ${el.value}`));
+    document.querySelectorAll<HTMLInputElement>('#g-descs [data-max]').forEach((el, i) => lines.push(`Description ${i + 1}: ${el.value}`));
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      $('g-copied').classList.remove('hidden');
+      setTimeout(() => $('g-copied').classList.add('hidden'), 1500);
+    } catch { /* clipboard blocked */ }
+    (window as any).omaTrack?.('tool_used', { tool: 'google-ads-copy-generator', action: 'copy' });
+  });
+  render();
+</script>

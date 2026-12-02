@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Faq from '../components/Faq.astro';
+import { PHONE } from '../config/site';
+import { OWNER, hasCaseStudies } from '../config/owner';
+import { organization } from '../lib/schema';
+
+const services = [
+  { name: 'Google Ads management', href: '/google-ads-management/', price: 'From $499/mo', text: 'Search ads that show when people in your area look for what you sell. We set up tracking so you can see which ads bring calls and forms.' },
+  { name: 'Social media marketing', href: '/social-media-management/', price: 'From $499/mo', text: 'A monthly plan, posts written and scheduled for you, and a short report on what is working.' },
+  { name: 'SEO services', href: '/seo-services/', price: 'From $499/mo', text: 'Technical fixes, pages that answer the searches your customers make, and a Google Business Profile that is complete.' },
+  { name: 'Facebook ads management', href: '/facebook-ads-management/', price: 'From $499/mo', text: 'Facebook and Instagram ads aimed at the people most likely to buy, with lead forms or calls tracked.' },
+  { name: 'Website design', href: '/website-design/', price: OWNER.websitePrice?.label ?? 'Fixed quote', text: 'A fast, mobile-first website that makes it easy to call you or ask for a quote.' },
+];
+
+const faqs = [
+  {
+    q: 'What do your online marketing services include?',
+    a: 'Our online marketing services are Google Ads management, social media marketing, SEO, Facebook and Instagram ads, and website design. Monthly services start at $499/month (CAD). The exact scope for your business is set out in a fixed monthly quote after the <a href="/free-audit/">free audit</a>.',
+  },
+  {
+    q: 'How do I choose an online marketing company?',
+    a: 'Ask four questions: what exactly is included each month, whether ad spend is part of the fee or paid separately, who will do the work, and what proof they have from real clients. A good online marketing company answers all four in writing before you sign. Our <a href="/pricing/">pricing page</a> shows our starting prices in one table.',
+  },
+  {
+    q: 'Is online digital marketing worth it for a small business?',
+    a: 'It is worth it when you can measure it. Before spending anything, decide what a lead is worth to you (a call, a booking, a quote request) and track it. With tracking in place, online digital marketing becomes a cost per lead you can compare to your other options, instead of a guess.',
+  },
+  {
+    q: 'What are online advertising services?',
+    a: 'Online advertising services are the setup and day-to-day management of paid ads on platforms like Google and Facebook/Instagram: choosing keywords or audiences, writing ads, setting budgets, tracking leads and improving results each month. See <a href="/google-ads-management/">Google Ads management</a> and <a href="/facebook-ads-management/">Facebook ads management</a>.',
+  },
+  {
+    q: 'What is the cheapest way to do online business promotion?',
+    a: 'The lowest-cost options are free: a complete Google Business Profile, a clear website, and regular <a href="/guides/organic-social-media-marketing/">organic social media</a>. Paid ads cost more but bring results faster. Our free <a href="/tools/">marketing tools</a> help you do the basics yourself.',
+  },
+  {
+    q: 'How much does an online marketing agency cost in Canada?',
+    a: 'Published market ranges vary a lot; we collect named, dated sources on our <a href="/marketing-agency-cost-canada/">marketing agency cost guide</a>. Our own monthly plans start at $499/month (CAD) per service.',
+  },
+  {
+    q: 'Do you work with businesses outside Ontario?',
+    a: 'Yes. We work with small and medium businesses across Canada. Everything is done online and by phone.',
+  },
+];
+---
+<Base path="/" schema={[organization()]} hideCrumbs>
+  <section class="border-b border-line bg-gradient-to-b from-white to-paper">
+    <div class="wrap grid gap-10 py-14 md:py-20 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+      <div>
+        <p class="kicker">Canada-wide · plans from $499/month</p>
+        <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Online Marketing for Canadian Small Businesses: From $499 a Month</h1>
+        <p class="mt-5 text-lg leading-relaxed text-ink-soft sm:text-xl">
+          We run Google Ads, social media, SEO and Facebook ads, and build websites, for small and medium businesses across Canada, with monthly plans from $499 a month: start with a <a href="/free-audit/" class="font-semibold text-maple">free marketing audit</a> or call <a href={PHONE.href} class="font-semibold text-ink" data-track="phone">{PHONE.display}</a>.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#audit-form" class="btn-primary text-lg">Get a free audit</a>
+          <a href="/pricing/" class="btn-ghost text-lg">See pricing</a>
+        </div>
+      </div>
+      <div class="card">
+        <p class="font-bold">The free marketing audit</p>
+        <p class="mt-2 text-ink-soft">Send your website and what you sell. You get a <strong class="text-ink">written review</strong> and a <strong class="text-ink">fixed monthly quote</strong>.</p>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li>✓ No obligation and no sales script</li>
+          <li>✓ Prices in Canadian dollars</li>
+          <li>✓ Google Ads, social, SEO, Facebook ads, websites</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16" aria-labelledby="services-h">
+    <h2 id="services-h" class="text-3xl font-extrabold tracking-tight">Online marketing services, priced up front</h2>
+    <p class="mt-2 max-w-2xl text-ink-soft">Pick one service or combine them. Each monthly service starts at $499/month (CAD).</p>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {services.map((s) => (
+        <a href={s.href} class="card group block no-underline transition hover:border-ink">
+          <p class="text-sm font-bold text-maple">{s.price}</p>
+          <h3 class="mt-1 text-xl font-bold group-hover:underline">{s.name}</h3>
+          <p class="mt-2 text-ink-soft">{s.text}</p>
+        </a>
+      ))}
+      <a href="/pricing/" class="card group block bg-sand no-underline hover:border-ink">
+        <p class="text-sm font-bold text-maple">Compare</p>
+        <h3 class="mt-1 text-xl font-bold group-hover:underline">All prices in one table</h3>
+        <p class="mt-2 text-ink-soft">What each plan starts at, what changes the price, and how quotes work.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-white py-16" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h" class="text-3xl font-extrabold tracking-tight">How it works: 3 steps</h2>
+      <ol class="mt-8 grid gap-6 md:grid-cols-3">
+        <li class="card">
+          <p class="text-4xl font-extrabold text-maple">1</p>
+          <h3 class="mt-2 text-xl font-bold">Free audit</h3>
+          <p class="mt-2 text-ink-soft">You send your website and what you sell. We review your site, your Google presence, your ads and your social accounts, and write up what we find.</p>
+        </li>
+        <li class="card">
+          <p class="text-4xl font-extrabold text-maple">2</p>
+          <h3 class="mt-2 text-xl font-bold">Plan and fixed price</h3>
+          <p class="mt-2 text-ink-soft">You get a plan and one fixed monthly price, starting at $499/month. You see what's included before you agree to anything.</p>
+        </li>
+        <li class="card">
+          <p class="text-4xl font-extrabold text-maple">3</p>
+          <h3 class="mt-2 text-xl font-bold">We run it, you get a monthly report</h3>
+          <p class="mt-2 text-ink-soft">We do the work each month and send a plain-English report: what we did, what it cost, and the calls and forms it brought in.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {hasCaseStudies() && (
+    <section class="wrap py-16" aria-labelledby="cases-h">
+      <h2 id="cases-h" class="text-3xl font-extrabold tracking-tight">Case studies</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {OWNER.caseStudies.slice(0, 3).map((c) => (
+          <a href={`/case-studies/${c.slug}/`} class="card block no-underline hover:border-ink">
+            <p class="text-sm font-bold text-maple">{c.industry}</p>
+            <h3 class="mt-1 text-lg font-bold">{c.title}</h3>
+            <p class="mt-2 text-ink-soft">{c.summary}</p>
+          </a>
+        ))}
+      </div>
+      <p class="mt-6"><a href="/case-studies/" class="font-semibold text-maple">All case studies →</a></p>
+    </section>
+  )}
+
+  <section class="wrap py-16" aria-labelledby="tools-h">
+    <h2 id="tools-h" class="text-3xl font-extrabold tracking-tight">Free tools for online business promotion</h2>
+    <p class="mt-2 max-w-2xl text-ink-soft">Do it yourself first. These run in your browser, with no sign-up.</p>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <a href="/tools/google-ads-copy-generator/" class="card block no-underline hover:border-ink">
+        <h3 class="text-xl font-bold">Google Ads copy generator</h3>
+        <p class="mt-2 text-ink-soft">5 headlines and 3 descriptions within Google's character limits, with live counters and an ad preview.</p>
+      </a>
+      <a href="/tools/social-media-marketing-plan/" class="card block no-underline hover:border-ink">
+        <h3 class="text-xl font-bold">Social media marketing plan template</h3>
+        <p class="mt-2 text-ink-soft">Answer 8 questions and print a one-page plan with a 4-week posting calendar.</p>
+      </a>
+    </div>
+    <p class="mt-6"><a href="/guides/" class="font-semibold text-maple">Read our marketing guides →</a></p>
+  </section>
+
+  <Faq faqs={faqs} heading="Online marketing company FAQ" />
+  <LeadForm pageName="Home" path="/" />
+</Base>

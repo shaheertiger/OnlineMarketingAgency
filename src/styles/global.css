@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0f1b2d;
+  --color-ink-soft: #33415c;
+  --color-paper: #fbfaf7;
+  --color-sand: #f2efe8;
+  --color-line: #e3ded3;
+  --color-maple: #c8102e;
+  --color-maple-dark: #a00d25;
+  --color-pine: #0d5c4a;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body { @apply bg-paper text-ink antialiased; }
+  a { @apply underline-offset-2; }
+  :focus-visible { outline: 3px solid var(--color-maple); outline-offset: 2px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .narrow { @apply mx-auto w-full max-w-3xl px-4 sm:px-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold no-underline transition-colors; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold no-underline transition-colors bg-maple text-white hover:bg-maple-dark; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold no-underline transition-colors border border-ink/20 bg-white text-ink hover:border-ink; }
+  .kicker { @apply text-xs font-bold uppercase tracking-widest text-maple; }
+  .card { @apply rounded-xl border border-line bg-white p-5; }
+
+  /* Long-form content */
+  .prose { @apply text-[1.05rem] leading-relaxed text-ink-soft; }
+  .prose h2 { @apply mt-12 mb-4 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl; }
+  .prose h3 { @apply mt-8 mb-2 text-xl font-bold text-ink; }
+  .prose p { @apply my-4; }
+  .prose ul { @apply my-4 list-disc space-y-2 pl-6; }
+  .prose ol { @apply my-4 list-decimal space-y-2 pl-6; }
+  .prose a { @apply font-medium text-maple underline; }
+  .prose strong { @apply text-ink; }
+  .prose .note { @apply my-6 rounded-lg border-l-4 border-pine bg-white p-4 text-base; }
+
+  .tbl { @apply my-6 w-full overflow-x-auto rounded-xl border border-line bg-white; }
+  .tbl table { @apply w-full border-collapse text-left text-sm sm:text-base; }
+  .tbl th { @apply bg-sand px-4 py-3 font-bold text-ink; }
+  .tbl td { @apply border-t border-line px-4 py-3 align-top; }
+  .tbl caption { @apply px-4 pt-3 text-left text-sm text-ink-soft; caption-side: bottom; padding-bottom: .75rem; }
+
+  .field label { @apply mb-1 block text-sm font-semibold text-ink; }
+  .field input, .field select, .field textarea {
+    @apply w-full rounded-lg border border-ink/25 bg-white px-3 py-2.5 text-base text-ink;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { @apply border-ink outline-none ring-2 ring-maple/40; }
+  .field .err { @apply mt-1 hidden text-sm font-medium text-maple-dark; }
+  .field.invalid .err { @apply block; }
+  .field.invalid input { @apply border-maple; }
+}
+
+@media print {
+  header.site, footer.site, .sticky-bar, .no-print { display: none !important; }
+  body { background: #fff; }
+}

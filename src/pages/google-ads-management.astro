@@ -1,0 +1,106 @@
+---
+import ServiceLayout from '../layouts/ServiceLayout.astro';
+import Cite from '../components/Cite.astro';
+import { OWNER } from '../config/owner';
+
+const faqs = [
+  {
+    q: 'How much does PPC ad management cost?',
+    a: 'Our PPC ad management starts at $499/month (CAD). Published market figures for agency fees are often quoted as 10–20% of ad spend or a flat monthly fee; we list named, dated sources in our <a href="/marketing-agency-cost-canada/">agency cost guide</a> and on our <a href="/methodology/">methodology</a> page.',
+  },
+  {
+    q: 'What do PPC ad management services include?',
+    a: 'Typically: keyword research, campaign and ad group structure, ad writing, conversion tracking (calls and forms), bid and budget management, negative keywords, landing page advice and a monthly report. The exact scope in our $499 plan is written into your fixed quote.',
+  },
+  {
+    q: 'How much should a small business spend on Google Ads?',
+    a: 'Work backwards from leads: the number of leads you want × your cost per click ÷ your conversion rate. For example, 20 leads at a $3 CPC and a 5% conversion rate needs about $1,200 a month in ad spend. As a market reference, LocaliQ reports an average search CPC of US$5.42 across industries in 2026.',
+  },
+  {
+    q: 'Is ad spend included in the management fee?',
+    a: OWNER.adSpend === 'separate'
+      ? 'No. Our fee covers the management. Ad spend is separate and is paid to Google.'
+      : OWNER.adSpend === 'included'
+        ? 'Yes, the ad spend set out in your quote is included in the plan.'
+        : 'Your quote says exactly how ad spend is handled before you agree to anything. In general, ad spend is what Google charges for clicks; the management fee is what an agency charges to run the account.',
+  },
+  {
+    q: 'How long until Google Ads brings leads?',
+    a: 'Search ads can start showing on the day they are approved. The first few weeks are about learning which keywords and ads turn into calls and forms; most of the improvement comes from cutting wasted spend in that period.',
+  },
+  {
+    q: 'Can you run local PPC ads for my area only?',
+    a: 'Yes. Google Ads lets you target by city, by radius around an address, or by province, and to exclude areas you do not serve. For a local business this is usually the first thing to get right.',
+  },
+  {
+    q: 'Should I bid on competitor names?',
+    a: 'Competitor PPC ads can work, but they usually cost more per click and convert less than searches for your own service. You may not use a competitor’s trademark in your ad text without permission. We test them only after your core campaigns are profitable.',
+  },
+  {
+    q: 'Do you take over an existing Google Ads account?',
+    a: 'Yes. We start with an audit of the account you already have: tracking, search terms, wasted spend and ad quality.',
+  },
+];
+---
+<ServiceLayout
+  path="/google-ads-management/"
+  h1="Google Ads (PPC) Management for Canadian Small Businesses"
+  lead="We set up and manage Google Ads for small businesses across Canada, from <strong>$499/month (CAD)</strong>: the right keywords, ads that get clicked, and tracking that shows which clicks became calls and forms. Start with a free audit of your account or your idea."
+  serviceName="Google Ads management"
+  serviceType="Pay-per-click (PPC) advertising management"
+  short="Google Ads"
+  inclusions={OWNER.inclusions.googleAds}
+  ads
+  faqs={faqs}
+  related={[
+    { label: 'Free Google Ads copy generator', href: '/tools/google-ads-copy-generator/' },
+    { label: 'Facebook ads management', href: '/facebook-ads-management/' },
+    { label: 'SEO services', href: '/seo-services/' },
+    { label: 'Marketing agency cost in Canada', href: '/marketing-agency-cost-canada/' },
+  ]}
+>
+  <h2 id="what">What PPC ad management services cover</h2>
+  <p>Google Ads charges you when someone clicks your ad. PPC (pay-per-click) ad management is the work of making each of those clicks count. For a small business, that work usually looks like this:</p>
+  <ul>
+    <li><strong>Keyword research:</strong> the searches your customers actually type, sorted by intent (“emergency plumber near me” is worth more than “how to fix a tap”).</li>
+    <li><strong>Campaign structure:</strong> tight groups of keywords so each ad matches the search.</li>
+    <li><strong>Ad copy:</strong> responsive search ads with up to 15 headlines of 30 characters and up to 4 descriptions of 90 characters <Cite id="google-rsa" />.</li>
+    <li><strong>Conversion tracking:</strong> calls, forms and bookings recorded in Google Ads, so you can see cost per lead, not just clicks.</li>
+    <li><strong>Negative keywords:</strong> blocking searches that waste money, like “jobs”, “free” or “DIY”.</li>
+    <li><strong>Bids and budget:</strong> moving money to the keywords, times and areas that bring leads.</li>
+    <li><strong>Monthly report:</strong> spend, leads and cost per lead in plain English.</li>
+  </ul>
+
+  <h2 id="how">How our Google Ads PPC management works</h2>
+  <ol>
+    <li><strong>Audit.</strong> We look at your website, your offer and (if you have one) your Google Ads account, and write down what we would change.</li>
+    <li><strong>Plan and fixed price.</strong> You get a campaign plan and one fixed monthly price from $499.</li>
+    <li><strong>Build.</strong> Tracking first, then campaigns, keywords and ads.</li>
+    <li><strong>Manage.</strong> Search-term checks, bid and budget changes, and new ad tests, every month.</li>
+    <li><strong>Report.</strong> A monthly report: spend, leads, cost per lead and what we change next.</li>
+  </ol>
+
+  <h2 id="local">Local PPC ads: show up only where you work</h2>
+  <p>Most small businesses serve a specific area. Local PPC ads use location targeting (a city, a radius around your address, or a province) so you only pay for clicks from people you can serve. We also add location-specific wording to ads and use call ads during business hours when phone calls are what you want.</p>
+
+  <h2 id="spend">PPC ad spend: how much do you need?</h2>
+  <p>Your ad spend depends on three numbers: cost per click (CPC), conversion rate, and how many leads you want. As a market reference, LocaliQ's 2026 benchmarks report an average search CPC of US$5.42, an average conversion rate of 8.18% and an average cost per lead of US$66.69 across industries <Cite id="localiq-bench" />. Your numbers will differ by industry and area, which is why we estimate them in the audit.</p>
+  <div class="tbl">
+    <table>
+      <caption>Worked example (illustrative). Ad spend = leads × CPC ÷ conversion rate. Our management fee is separate from this table.</caption>
+      <thead><tr><th>Leads wanted / month</th><th>CPC</th><th>Conversion rate</th><th>Ad spend / month</th></tr></thead>
+      <tbody>
+        <tr><td>10</td><td>$3.00</td><td>5%</td><td>$600</td></tr>
+        <tr><td>20</td><td>$3.00</td><td>5%</td><td>$1,200</td></tr>
+        <tr><td>20</td><td>$6.00</td><td>8%</td><td>$1,500</td></tr>
+        <tr><td>40</td><td>$6.00</td><td>8%</td><td>$3,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="competitor">Competitor PPC ads</h2>
+  <p>Bidding on a competitor's brand name can win some customers who are comparing options. It usually costs more per click and converts less than searches for your service, and you may not use their trademark in your ad text. We treat competitor ads as a test after your main campaigns are working, with a separate budget you can switch off.</p>
+
+  <h2 id="examples">PPC ad examples for a small business</h2>
+  <p>A strong search ad says what you do, where, and why you. For a fictional Calgary furnace repair company, headlines could be: “Furnace Repair in Calgary”, “Same-Week Appointments”, “Upfront Written Quotes”. Try our free <a href="/tools/google-ads-copy-generator/">Google Ads copy generator</a> to draft yours with live character counts and a preview.</p>
+</ServiceLayout>

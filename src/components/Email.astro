@@ -1,0 +1,10 @@
+---
+// Email is assembled in the browser (see scripts/site.ts) so the full address
+// never appears in the HTML. Without JS, `fallback` text is shown.
+import { EMAIL } from '../config/site';
+interface Props { label?: string; class?: string; showFallback?: boolean }
+const { label, class: cls = '', showFallback = false } = Astro.props;
+---
+<a href="/contact/" class:list={['js-email', cls]} data-u={EMAIL.user} data-d={EMAIL.domain} data-label={label ?? ''}>
+  {showFallback ? EMAIL.fallback : (label ?? 'Email us')}
+</a>

@@ -1,0 +1,70 @@
+---
+import { PHONE, ALL_SERVICES } from '../config/site';
+import { OWNER, BRAND } from '../config/owner';
+import Email from './Email.astro';
+const year = new Date().getFullYear();
+const cols = [
+  { h: 'Services', links: ALL_SERVICES.map((s) => ({ label: s.name, href: s.href })) },
+  {
+    h: 'Pricing',
+    links: [
+      { label: 'Pricing (from $499/mo)', href: '/pricing/' },
+      { label: 'Marketing agency cost in Canada', href: '/marketing-agency-cost-canada/' },
+      { label: 'Social media marketing cost', href: '/social-media-marketing-cost-canada/' },
+      { label: 'Social media marketing packages', href: '/social-media-marketing-packages/' },
+    ],
+  },
+  {
+    h: 'Free tools & guides',
+    links: [
+      { label: 'All free tools', href: '/tools/' },
+      { label: 'Google Ads copy generator', href: '/tools/google-ads-copy-generator/' },
+      { label: 'Social media plan template', href: '/tools/social-media-marketing-plan/' },
+      { label: 'All guides', href: '/guides/' },
+      { label: 'Social media marketing plan', href: '/guides/social-media-marketing-plan/' },
+      { label: 'Organic social media marketing', href: '/guides/organic-social-media-marketing/' },
+    ],
+  },
+  {
+    h: 'Company',
+    links: [
+      { label: 'Free marketing audit', href: '/free-audit/' },
+      { label: 'About', href: '/about/' },
+      { label: 'Case studies', href: '/case-studies/' },
+      { label: 'Contact', href: '/contact/' },
+      { label: 'Methodology', href: '/methodology/' },
+      { label: 'Editorial policy', href: '/editorial-policy/' },
+      { label: 'Privacy', href: '/privacy/' },
+      { label: 'Terms', href: '/terms/' },
+    ],
+  },
+];
+const where = OWNER.baseTown
+  ? `Based in ${OWNER.baseTown}, serving businesses across Canada`
+  : 'Serving businesses across Canada';
+---
+<footer class="site mt-20 bg-ink text-white/80">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_repeat(4,1fr)]">
+    <div>
+      <p class="text-lg font-extrabold text-white">{BRAND}</p>
+      <p class="mt-2 text-sm">Online marketing for Canadian small businesses. Monthly plans from $499/month (CAD).</p>
+      <p class="mt-4 text-sm">{where}</p>
+      {OWNER.address && (
+        <p class="mt-1 text-sm">{OWNER.address.streetAddress}, {OWNER.address.addressLocality}, {OWNER.address.addressRegion} {OWNER.address.postalCode}</p>
+      )}
+      <p class="mt-4"><a href={PHONE.href} class="text-lg font-bold text-white no-underline hover:underline" data-track="phone">{PHONE.display}</a></p>
+      <p class="mt-1 text-sm"><Email label="Email us" class="text-white underline" /></p>
+    </div>
+    {cols.map((c) => (
+      <div>
+        <p class="text-sm font-bold uppercase tracking-widest text-white">{c.h}</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          {c.links.map((l) => <li><a href={l.href} class="text-white/80 no-underline hover:text-white hover:underline">{l.label}</a></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="border-t border-white/10">
+    <div class="wrap py-5 text-xs text-white/60">© {year} {BRAND}. Prices in Canadian dollars unless marked US$.</div>
+  </div>
+</footer>

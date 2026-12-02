@@ -1,0 +1,11 @@
+---
+// Inline citation: "(Clutch, updated September 21, 2026)" linking to the source.
+import { src } from '../data/sources';
+interface Props { id: string }
+const s = src(Astro.props.id);
+const checked = new Date(s.checked + 'T12:00:00Z').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const when = /^No date/.test(s.dated)
+  ? `checked ${checked}`
+  : s.dated.replace(/ \(.*\)$/, '').replace(/^(Published|Updated|Modified) /, (m) => m.toLowerCase());
+---
+<span class="whitespace-nowrap text-sm">(<a href={s.url} rel="noopener nofollow" target="_blank">{s.publisher}</a>, {when})</span>

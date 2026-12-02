@@ -1,0 +1,94 @@
+---
+import Article from '../../layouts/Article.astro';
+import Cite from '../../components/Cite.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const faqs = [
+  {
+    q: 'What is organic social media marketing?',
+    a: 'Organic social media marketing is everything you post and do on social platforms without paying for placement: posts, videos, stories, replies, groups and your profiles. Paid social is when you pay the platform to show content to people.',
+  },
+  {
+    q: 'Is organic social media marketing free?',
+    a: 'There is no platform fee, but it costs time (planning, creating, replying) or money if someone does it for you. See our <a href="/social-media-marketing-cost-canada/">social media cost guide</a>.',
+  },
+  {
+    q: 'Does organic reach still work?',
+    a: 'Yes, but reach per post is usually small, and engagement rates differ a lot by platform: Quid’s 2026 benchmark found median engagement per post of 2.01% on TikTok versus 0.30% on Instagram. Organic works best for building trust with people who already know you; paid helps reach new people.',
+  },
+  {
+    q: 'Should a small business use organic or paid social?',
+    a: 'Start organic so your profiles look active and trustworthy, then use a small paid budget to boost the posts that already work. See <a href="/facebook-ads-management/">Facebook ads management</a>.',
+  },
+  {
+    q: 'How long does organic social media take to work?',
+    a: 'Expect months, not weeks. Track enquiries and clicks monthly; follower counts move slowly at first.',
+  },
+];
+---
+<Article
+  path="/guides/organic-social-media-marketing/"
+  h1="Organic Social Media Marketing: 9 Steps for Small Businesses"
+  kicker="Guide"
+  lead="Organic social media marketing means growing your business on social platforms <strong>without paying for ads</strong>: complete profiles, useful posts on a steady schedule, and real conversations. For a small business, these 9 steps cover what matters most."
+  faqs={faqs}
+  formName="Guide: organic social media marketing"
+  formHeading="Want us to handle your organic social?"
+  formIntro="Social media marketing from $499/month (CAD). Send your accounts for a free audit."
+  isArticle
+>
+  <h2 id="vs-paid">Organic vs paid social media: the difference</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th></th><th>Organic</th><th>Paid</th></tr></thead>
+      <tbody>
+        <tr><td>Cost</td><td>Time (or a provider's fee)</td><td>Ad spend plus time or a management fee</td></tr>
+        <tr><td>Who sees it</td><td>Mostly followers and their networks</td><td>Anyone you target</td></tr>
+        <tr><td>Speed</td><td>Slow, builds over months</td><td>Immediate while you pay</td></tr>
+        <tr><td>Best for</td><td>Trust, loyalty, proof that you're active</td><td>Reaching new customers, promotions</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="step-1">1. Complete every profile</h2>
+  <p>Business name, category, phone, website, hours, service area and a clear one-line description. Many people check your profile before calling, so make the next step obvious.</p>
+
+  <h2 id="step-2">2. Start with your Google Business Profile</h2>
+  <p>It isn't a social network, but it shows on Google Search and Maps when people look for you. Post updates and offers there; Hootsuite recommends at least one post a week <Cite id="hootsuite-freq" />.</p>
+
+  <h2 id="step-3">3. Pick one or two platforms</h2>
+  <p>Go where your customers are. Statistics Canada reports that 78% of Canadians under 35 named social media as their most common source of news or information <Cite id="statcan-news" />, and 43.5% of Canadians aged 65 and over used social networking sites or apps <Cite id="statcan-seniors" />. Your audience's age is a good first filter.</p>
+
+  <h2 id="step-4">4. Choose 3–5 content pillars</h2>
+  <p>Recurring themes (behind the scenes, products, proof, tips, people) make it easy to plan. Our <a href="/guides/social-media-marketing-plan/">social media marketing plan guide</a> shows how.</p>
+
+  <h2 id="step-5">5. Post on a steady schedule</h2>
+  <p>A modest pace you keep beats bursts. Quid's 2026 benchmark found brands posted a median of 3.69 times a week on Instagram and just under three on Facebook <Cite id="quid-bench" />.</p>
+
+  <h2 id="step-6">6. Use short video</h2>
+  <p>Short, simple, vertical videos made on a phone (a quick tour, a before-and-after, a 20-second tip) are worth testing on most platforms. Engagement rates vary by platform: Quid's median engagement per post was 2.01% on TikTok and 0.30% on Instagram <Cite id="quid-bench" />.</p>
+
+  <h2 id="step-7">7. Reply to every comment and message</h2>
+  <p>Organic social is a conversation. A quick reply to a question in the comments is often the step between interest and a booking.</p>
+
+  <h2 id="step-8">8. Give every post a next step</h2>
+  <p>Call, message, book, visit or order: one clear action per post, with a link or button where the platform allows it. Use tagged (UTM) links so you can see visits from social in your analytics.</p>
+
+  <h2 id="step-9">9. Measure monthly, then boost what works</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Measure</th><th>Why it matters</th></tr></thead>
+      <tbody>
+        <tr><td>Enquiries (messages, calls, forms)</td><td>The real result</td></tr>
+        <tr><td>Link clicks</td><td>Interest beyond the scroll</td></tr>
+        <tr><td>Saves and shares</td><td>Content people value</td></tr>
+        <tr><td>Reach</td><td>How many people saw it</td></tr>
+        <tr><td>Follower growth</td><td>Slow, long-term signal</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>When a post performs well organically, it is usually a good candidate to boost with a small paid budget.</p>
+  <p>Plan it in five minutes with our free <a href="/tools/social-media-marketing-plan/">social media marketing plan template</a>.</p>
+  <CtaBand title="Want us to do it?" text="Social media marketing from $499/month (CAD). Free audit of your accounts first." />
+  <p>More on the service: <a href="/social-media-management/">social media marketing for small business</a>.</p>
+</Article>

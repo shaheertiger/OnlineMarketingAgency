@@ -1,0 +1,25 @@
+---
+import Article from '../layouts/Article.astro';
+import { PHONE } from '../config/site';
+import { OWNER, hasCaseStudies } from '../config/owner';
+---
+<Article
+  path="/thank-you/"
+  h1="Thank you: we have your message"
+  lead={OWNER.replyTime ? `We reply ${OWNER.replyTime}.` : "We'll reply soon."}
+>
+  <h2 id="next">What happens next</h2>
+  <ol>
+    <li>We read your message and look at your website.</li>
+    <li>We reply by email or phone{OWNER.replyTime ? ` ${OWNER.replyTime}` : ''}.</li>
+    <li>If you asked for the free audit, you get a written review and a fixed monthly quote from $499/month (CAD).</li>
+  </ol>
+  <p>Need us sooner? Call <a href={PHONE.href} data-track="phone"><strong>{PHONE.display}</strong></a>.</p>
+  <h2 id="meanwhile">Meanwhile</h2>
+  <ul>
+    <li><a href="/tools/google-ads-copy-generator/">Free Google Ads copy generator</a></li>
+    <li><a href="/tools/social-media-marketing-plan/">Free social media marketing plan template</a></li>
+    {hasCaseStudies() && <li><a href="/case-studies/">Case studies</a></li>}
+    <li><a href="/pricing/">Pricing</a></li>
+  </ul>
+</Article>

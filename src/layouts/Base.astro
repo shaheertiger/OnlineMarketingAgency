@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import { pageByPath, ogSlug } from '../data/pages';
+import { SITE_URL } from '../config/site';
+import { BRAND } from '../config/owner';
+import { breadcrumbList, breadcrumbTrail } from '../lib/schema';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyBar from '../components/StickyBar.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+interface Props {
+  path: string;
+  /** Extra JSON-LD nodes for this page. */
+  schema?: Record<string, unknown>[];
+  /** Hide the visible breadcrumb row (still emitted as schema). */
+  hideCrumbs?: boolean;
+}
+const { path, schema = [], hideCrumbs = false } = Astro.props;
+const meta = pageByPath(path);
+const canonical = `${SITE_URL}${meta.path}`;
+const ogImage = `${SITE_URL}/og/${ogSlug(meta.path)}.png`;
+const crumbs = breadcrumbTrail(meta);
+const bc = breadcrumbList(meta);
+const nodes = [...(bc ? [bc] : []), ...schema];
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="theme-color" content="#0f1b2d" />
+    <meta name="format-detection" content="telephone=yes" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:type" content={meta.section === 'guides' && meta.path !== '/guides/' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+    {nodes.map((n) => <JsonLd data={n} />)}
+  </head>
+  <body class="flex min-h-screen flex-col pb-16 md:pb-0">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Skip to content</a>
+    <Header current={meta.path} />
+    {!hideCrumbs && crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb" class="wrap pt-4 text-sm text-ink-soft">
+        <ol class="flex flex-wrap gap-1">
+          {crumbs.map((c, i) => (
+            <li class="flex items-center gap-1">
+              {i > 0 && <span aria-hidden="true">›</span>}
+              {i < crumbs.length - 1 ? <a href={c.path} class="hover:text-ink">{c.crumb}</a> : <span aria-current="page">{c.crumb}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <StickyBar />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
