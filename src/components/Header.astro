@@ -32,9 +32,9 @@ const isCurrent = (href: string) => current === href || (href !== '/' && current
       ))}
     </nav>
 
-    <div class="flex items-center gap-3">
-      <a href={PHONE.href} class="hidden font-semibold text-ink no-underline hover:text-maple md:inline" data-track="phone">{PHONE.display}</a>
-      <a href="/free-audit/" class="btn-primary !px-4 !py-2 text-sm">Get a Free Audit</a>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href={PHONE.href} class="font-semibold text-ink no-underline hover:text-maple" data-track="phone"><span class="text-sm sm:text-base">{PHONE.display}</span></a>
+      <a href="/free-audit/" class="btn-primary !px-3 !py-2 text-sm sm:!px-4"><span class="sm:hidden">Free Audit</span><span class="hidden sm:inline">Get a Free Audit</span></a>
       <details class="relative lg:hidden">
         <summary class="cursor-pointer list-none rounded-lg border border-ink/20 px-3 py-2 text-sm font-semibold" aria-label="Menu">Menu</summary>
         <div class="absolute right-0 top-12 w-72 rounded-xl border border-line bg-white p-3 shadow-lg">
