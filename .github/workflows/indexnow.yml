@@ -1,7 +1,7 @@
 # After each successful PRODUCTION deploy on Vercel, submit changed URLs
 # (sitemap lastmod within the last 2 days) to IndexNow.
 # Vercel's GitHub integration reports deployments to GitHub, which fires
-# `deployment_status`. Run it by hand (Actions → IndexNow → Run workflow) with "all" to resubmit everything.
+# `deployment_status`. Also submits URLs removed by the deploy (dead links, Bing Dec 2026). Run it by hand (Actions → IndexNow → Run workflow) with "all" to resubmit everything.
 name: IndexNow
 on:
   deployment_status:
@@ -19,7 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}
+      # --removed-since HEAD^ also submits URLs this deploy removed (new 410s in middleware.js, deleted
+      # pages): they're not in the sitemap and Bing keeps recrawling them until told (Dec 3, 2026).
+      - run: node scripts/indexnow.mjs --removed-since HEAD^ ${{ inputs.all && '--all' || '' }}
