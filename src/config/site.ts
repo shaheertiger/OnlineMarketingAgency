@@ -7,17 +7,18 @@
 export const SITE_URL = 'https://www.onlinemarketingagency.ca';
 
 /**
- * Lead forms. Every form posts to our own relay, /api/lead (api/lead.js), which
- * answers the visitor at once and forwards the lead to formsubmit.co in the
- * background. formsubmit is slow (55–67 seconds per submission when tested),
- * too slow for a browser to wait on.
- *
- * To change the inbox: update FORMSUBMIT_URL here AND in api/lead.js (the build
- * check fails if they differ). formsubmit emails an activation link the first
- * time a new address receives a submission.
+ * Lead forms post straight from the visitor's browser to formsubmit.co.
+ * formsubmit refuses submissions relayed from servers (it returned 403 to a
+ * Vercel Function), and it is slow: about a minute per submission when tested.
+ * With JavaScript on, the form waits for formsubmit's real answer, tells the
+ * visitor it is sending, and only then shows /thank-you/. Without JavaScript it
+ * is a plain POST and formsubmit redirects to _next.
+ * The build check verifies every <form> posts here.
  */
 export const FORMSUBMIT_URL = 'https://formsubmit.co/shaheertiger1@gmail.com';
-export const FORM_ENDPOINT = '/api/lead';
+export const FORM_ENDPOINT = FORMSUBMIT_URL;
+/** JSON endpoint used by the JavaScript submit. */
+export const FORM_AJAX_ENDPOINT = FORMSUBMIT_URL.replace('formsubmit.co/', 'formsubmit.co/ajax/');
 
 /** Where people land after a successful submission. */
 export const THANK_YOU_URL = `${SITE_URL}/thank-you/`;

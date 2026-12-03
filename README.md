@@ -1,6 +1,6 @@
 # onlinemarketingagency.ca
 
-Astro (static output, prerendered HTML) + Tailwind 4 on Vercel. Forms post to `/api/lead` (`api/lead.js`, one small Vercel Function), which replies instantly and forwards each lead to formsubmit.co in the background.
+Astro (static output, prerendered HTML) + Tailwind 4 on Vercel. Forms post straight to formsubmit.co from the browser (no backend). formsubmit blocks server-side relays and takes about a minute to confirm, so the form shows a sending message until it does.
 
 ```bash
 npm install

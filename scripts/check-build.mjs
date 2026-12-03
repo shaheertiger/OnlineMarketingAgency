@@ -18,10 +18,7 @@ import { join, relative } from 'node:path';
 const DIST = 'dist';
 const SITE = 'https://www.onlinemarketingagency.ca';
 const siteTs = readFileSync('src/config/site.ts', 'utf8');
-const FORM_ENDPOINT = siteTs.match(/export const FORM_ENDPOINT = '([^']+)'/)[1];
-const FORMSUBMIT_URL = siteTs.match(/export const FORMSUBMIT_URL = '([^']+)'/)[1];
-const relaySrc = readFileSync('api/lead.js', 'utf8');
-const relayUrl = relaySrc.match(/const FORMSUBMIT_URL = '([^']+)'/)?.[1];
+const FORM_ENDPOINT = siteTs.match(/export const FORMSUBMIT_URL = '([^']+)'/)[1];
 const TEL = 'tel:+19056269919';
 
 // Registry (parsed from source so this script needs no TS toolchain).
@@ -38,7 +35,6 @@ const registry = [...reg.matchAll(/\{\s*path: '([^']+)',([\s\S]*?)\n  \},/g)].ma
 const errors = [];
 const warn = [];
 const err = (page, msg) => errors.push(`${page}: ${msg}`);
-if (relayUrl !== FORMSUBMIT_URL) err('api/lead.js', `FORMSUBMIT_URL ${relayUrl} ≠ src/config/site.ts ${FORMSUBMIT_URL}`);
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((f) => {
@@ -144,7 +140,7 @@ for (const [path, html] of Object.entries(pages)) {
   const hasLeadForm = /<form[^>]*class="lead-form/.test(html);
   if (meta.money && !hasLeadForm) err(path, 'money page without the lead form');
   if (hasLeadForm) {
-    for (const f of ['_subject', '_template', '_honey', 'page', 'name', 'email']) {
+    for (const f of ['_subject', '_next', '_template', '_captcha', '_honey', 'page', 'name', 'email']) {
       if (!new RegExp(`name="${f}"`).test(html)) err(path, `lead form missing field ${f}`);
     }
   }

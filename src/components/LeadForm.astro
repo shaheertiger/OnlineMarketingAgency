@@ -1,7 +1,8 @@
 ---
-// Posts to our relay /api/lead (api/lead.js). Works with JavaScript turned off;
-// with JS (scripts/site.ts) it validates inline and sends with fetch.
-import { FORM_ENDPOINT, SITE_URL, PHONE } from '../config/site';
+// Posts straight to formsubmit.co. Works with JavaScript turned off; with JS
+// (scripts/site.ts) it validates inline and sends with fetch, waiting for
+// formsubmit's confirmation before showing /thank-you/.
+import { FORM_ENDPOINT, FORM_AJAX_ENDPOINT, THANK_YOU_URL, SITE_URL, PHONE } from '../config/site';
 import TrustStrip from './TrustStrip.astro';
 interface Props {
   /** Used in the email subject: "New lead: {pageName}". */
@@ -32,9 +33,11 @@ const fid = (n: string) => `${id}-${n}`;
       <p class="mt-5 text-white/80">Prefer to talk? Call <a href={PHONE.href} class="display text-xl font-extrabold text-white" data-track="phone">{PHONE.display}</a></p>
       <TrustStrip />
     </div>
-    <form action={FORM_ENDPOINT} method="POST" class="lead-form grid gap-4 rounded-lg bg-white p-6 text-ink shadow-[10px_10px_0_0_var(--color-maple)] sm:grid-cols-2 sm:p-8" data-page={path} data-next="/thank-you/">
+    <form action={FORM_ENDPOINT} method="POST" class="lead-form grid gap-4 rounded-lg bg-white p-6 text-ink shadow-[10px_10px_0_0_var(--color-maple)] sm:grid-cols-2 sm:p-8" data-page={path} data-ajax={FORM_AJAX_ENDPOINT} data-next="/thank-you/">
       <input type="hidden" name="_subject" value={`New lead: ${pageName}`} />
+      <input type="hidden" name="_next" value={THANK_YOU_URL} />
       <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="page" value={`${SITE_URL}${path}`} />
       <div class="hp" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
         <label for={fid('honey')}>Leave this field empty</label>
