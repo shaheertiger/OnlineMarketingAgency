@@ -82,13 +82,21 @@ document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
       (firstBad as HTMLInputElement).focus();
       return;
     }
-    if (!window.fetch) return form.submit();
+    const url = form.dataset.ajax;
+    if (!url || !window.fetch || !window.AbortController) return form.submit();
     if (button) {
       button.disabled = true;
       button.textContent = 'Sending…';
     }
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then((r) => r.json().then((j: { ok?: boolean }) => (r.ok && j.ok ? done() : fail())))
-      .catch(fail);
+    // formsubmit takes up to about a minute to confirm. Keep the visitor
+    // informed and only show the thank-you page once it really has the lead.
+    status(form, 'Sending your message. This can take up to a minute, so please keep this page open.', 'info');
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 150000);
+    fetch(url, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: ctrl.signal })
+      .then((r) => r.json().catch(() => ({})))
+      .then((j: { success?: boolean | string }) => (j.success === true || j.success === 'true' ? done() : fail()))
+      .catch(fail)
+      .finally(() => clearTimeout(timer));
   });
 });
